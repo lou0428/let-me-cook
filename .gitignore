@@ -20,3 +20,4 @@ bin-release/
 
 backend/config.ini
 backend/app/__pycache__/
+.DS_Store
