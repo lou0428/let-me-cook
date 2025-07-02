@@ -1,5 +1,17 @@
-import { Button, View } from "react-native";
+import { Text, Button, View } from "react-native";
 import { useRouter } from "expo-router";
+
+interface HorizontalScrollRecipesProps {
+  heading: string;
+}
+
+function HorizontalScrollRecipes({ heading }: HorizontalScrollRecipesProps) {
+  return (
+    <View>
+      <Text>{heading}</Text>
+    </View>
+  );
+}
 
 export default function Index() {
   const router = useRouter();
@@ -13,10 +25,7 @@ export default function Index() {
       }}
     >
       <Button onPress={() => router.push("/pantry")} title="Pantry" />
-      <Button
-        onPress={() => router.push("/add-ingredients")}
-        title="Add Ingredients"
-      />
+      <Button onPress={() => router.push("/scan")} title="Scan" />
       <Button onPress={() => router.push("/find")} title="Find" />
     </View>
   );
