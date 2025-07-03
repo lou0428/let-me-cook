@@ -1,3 +1,10 @@
+// NOTE: these are not final
+
+export interface Ingredient {
+  name: string;
+  quantity: number;
+}
+
 export interface Recipe {
   id: string;
   name: string;
@@ -6,6 +13,11 @@ export interface Recipe {
   difficulty: string;
   cookware: number;
   cooking_time: number;
+}
+
+export interface RecipeFull extends Recipe {
+  ingredients: Ingredient[];
+  instructions: string;
 }
 
 export interface Appliance {
