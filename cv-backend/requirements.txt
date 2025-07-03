@@ -1,0 +1,9 @@
+flask
+flask_cors
+opencv-python
+inference
+open_clip_torch
+faiss-cpu
+numpy<=1.26.4
+veryfi
+roboflow

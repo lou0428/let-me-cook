@@ -21,3 +21,8 @@ bin-release/
 backend/config.ini
 backend/app/__pycache__/
 .DS_Store
+cv-backend/app/__pycache__/
+
+**/__pycache__
+/cv-backend/cv-backend
+**/tmp*
