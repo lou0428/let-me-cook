@@ -2,19 +2,18 @@ import { StyleSheet, View } from "react-native";
 import { MultiSelect } from "react-native-element-dropdown";
 import { useState } from "react";
 
-const data = [
-  { label: "Item 1", value: "1" },
-  { label: "Item 2", value: "2" },
-  { label: "Item 3", value: "3" },
-  { label: "Item 4", value: "4" },
-  { label: "Item 5", value: "5" },
-  { label: "Item 6", value: "6" },
-  { label: "Item 7", value: "7" },
-  { label: "Item 8", value: "8" },
-];
+interface Props {
+  selected: string[];
+  setSelected: (selected: string[]) => void;
+  options: string[];
+}
 
-export default function MultiSelectComponent() {
-  const [selected, setSelected] = useState([]);
+export default function MultiSelectComponent({
+  selected,
+  options,
+  setSelected,
+}: Props) {
+  const data = options.map((item) => ({ value: item }));
 
   return (
     <View style={styles.container}>
@@ -26,9 +25,9 @@ export default function MultiSelectComponent() {
         iconStyle={styles.iconStyle}
         search
         data={data}
-        labelField="label"
+        labelField="value"
         valueField="value"
-        placeholder="Select item"
+        placeholder="Select"
         searchPlaceholder="Search..."
         value={selected}
         onChange={(item) => {
