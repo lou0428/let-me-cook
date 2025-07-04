@@ -100,4 +100,18 @@ for item in supermarket_items:
     ''', item)
 conn.commit()
 
+
+# Pantry
+cur.execute('''
+CREATE TABLE IF NOT EXISTS pantry (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER NOT NULL,
+    item_id TEXT NOT NULL,
+    quantity INTEGER NOT NULL,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+    FOREIGN KEY (item_id) REFERENCES supermarket(name) ON DELETE CASCADE
+);''')
+
+conn.commit()
+
 db_util.retire_cursor(conn, cur)

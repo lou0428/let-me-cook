@@ -1,0 +1,276 @@
+almond
+anchovy
+anise
+apple
+apple juice
+apricot
+artichoke
+arugula
+asian pear
+asparagus
+aspen
+avocado
+bacon
+banana
+barley
+basil
+bass
+bean
+beef
+beef rib
+beef shank
+beef tenderloin
+beet
+bell pepper
+berry
+biscuit
+bitters
+blackberry
+blue cheese
+blueberry
+bok choy
+bran
+bread
+breadcrumbs
+brie
+brine
+brisket
+broccoli
+broccoli rabe
+brown rice
+brownie
+brussel sprout
+buffalo
+bulgur
+burrito
+butter
+buttermilk
+butternut squash
+butterscotch/caramel
+cabbage
+cake
+campari
+candy
+cantaloupe
+capers
+caraway
+cardamom
+carrot
+cashew
+cauliflower
+caviar
+celery
+chambord
+chard
+cheddar
+cheese
+cherry
+chestnut
+chicken
+chickpea
+chile
+chile pepper
+chili
+chive
+chocolate
+cilantro
+cinnamon
+citrus
+clam
+clove
+coconut
+cod
+collard greens
+coriander
+corn
+cornmeal
+cottage cheese
+couscous
+crab
+cranberry
+cranberry sauce
+cream cheese
+cucumber
+cumin
+cupcake
+currant
+curry
+custard
+date
+dill
+dip
+dried fruit
+duck
+egg
+egg nog
+eggplant
+endive
+escarole
+fennel
+feta
+fig
+fish
+fontina
+garlic
+ginger
+goat cheese
+goose
+gouda
+grape
+grapefruit
+green bean
+ground beef
+ground lamb
+guava
+halibut
+ham
+hazelnut
+honey
+honeydew
+horseradish
+hot pepper
+hummus
+jalapeno
+jerusalem artichoke
+jicama
+kale
+kiwi
+kumquat
+lamb
+lamb chop
+lamb shank
+leek
+lemon
+lemon juice
+lemongrass
+lentil
+lettuce
+lima bean
+lime
+lime juice
+lingonberry
+lobster
+lychee
+macadamia nut
+macaroni and cheese
+mango
+maple syrup
+marscarpone
+mayonnaise
+melon
+mint
+molasses
+monterey jack
+mozzarella
+muffin
+mushroom
+mussel
+mustard
+mustard greens
+nectarine
+nutmeg
+oat
+oatmeal
+octopus
+okra
+olive
+onion
+orange
+oregano
+orzo
+oyster
+papaya
+paprika
+parmesan
+parsley
+parsnip
+passion fruit
+pasta
+pea
+peach
+peanut
+pear
+pecan
+pepper
+persimmon
+pickles
+pine nut
+pineapple
+pistachio
+plum
+poblano
+pomegranate
+poppy
+pork
+pork chop
+pork rib
+pork tenderloin
+potato
+prune
+pumpkin
+punch
+quail
+quiche
+quince
+quinoa
+rabbit
+radicchio
+radish
+raisin
+raspberry
+rhubarb
+rice
+ricotta
+rosemary
+rutabaga
+rye
+sage
+salmon
+sardine
+sausage
+scallop
+sesame
+shallot
+shellfish
+shrimp
+snapper
+sorbet
+sour cream
+soy
+soy sauce
+spinach
+squash
+squid
+steak
+strawberry
+sugar snap pea
+swiss cheese
+swordfish
+tamarind
+tangerine
+tapioca
+tarragon
+tart
+thyme
+tilapia
+tofu
+tomatillo
+tomato
+tortillas
+trout
+tuna
+turkey
+turnip
+vanilla
+veal
+venison
+vinegar
+walnut
+wasabi
+watercress
+watermelon
+wild rice
+yellow squash
+yogurt
+yuca
+zucchini
