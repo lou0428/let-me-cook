@@ -13,10 +13,12 @@ export interface Recipe {
   difficulty: string;
   cookware: number;
   cooking_time: number;
+  image: string;
 }
 
 export interface RecipeFull extends Recipe {
   ingredients: Ingredient[];
+  description: string;
   instructions: string;
 }
 

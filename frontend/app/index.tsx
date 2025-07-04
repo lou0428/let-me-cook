@@ -1,14 +1,9 @@
-import {
-  TouchableOpacity,
-  View,
-  StyleSheet,
-  Text,
-  FlatList,
-} from "react-native";
+import { View, StyleSheet, Text, FlatList, Image } from "react-native";
 import { useRouter } from "expo-router";
 import Fonts from "../styles/fonts";
 import GlobalColours from "../styles/colours";
 import { Recipe } from "@/api/types";
+import LinkView from "@/components/LinkView";
 
 const DUMMY_DATA: Recipe[] = [
   {
@@ -19,6 +14,8 @@ const DUMMY_DATA: Recipe[] = [
     cookware: 2,
     difficulty: "Easy",
     cooking_time: 0,
+    image:
+      "https://www.australianeggs.org.au/assets/tiles/eggs-on-plate__FocusFillWyIwLjAwIiwiMC4wMCIsMTIwMCw2Mjhd.png",
   },
   {
     name: "Raw Egg",
@@ -28,6 +25,8 @@ const DUMMY_DATA: Recipe[] = [
     cookware: 2,
     difficulty: "Easy",
     cooking_time: 0,
+    image:
+      "https://www.australianeggs.org.au/assets/tiles/eggs-on-plate__FocusFillWyIwLjAwIiwiMC4wMCIsMTIwMCw2Mjhd.png",
   },
   {
     name: "Raw Egg",
@@ -37,6 +36,8 @@ const DUMMY_DATA: Recipe[] = [
     cookware: 2,
     difficulty: "Easy",
     cooking_time: 0,
+    image:
+      "https://www.australianeggs.org.au/assets/tiles/eggs-on-plate__FocusFillWyIwLjAwIiwiMC4wMCIsMTIwMCw2Mjhd.png",
   },
   {
     name: "Raw Egg",
@@ -46,6 +47,8 @@ const DUMMY_DATA: Recipe[] = [
     cookware: 2,
     difficulty: "Easy",
     cooking_time: 0,
+    image:
+      "https://www.australianeggs.org.au/assets/tiles/eggs-on-plate__FocusFillWyIwLjAwIiwiMC4wMCIsMTIwMCw2Mjhd.png",
   },
   {
     name: "Raw Egg",
@@ -55,19 +58,17 @@ const DUMMY_DATA: Recipe[] = [
     cookware: 2,
     difficulty: "Easy",
     cooking_time: 0,
+    image:
+      "https://www.australianeggs.org.au/assets/tiles/eggs-on-plate__FocusFillWyIwLjAwIiwiMC4wMCIsMTIwMCw2Mjhd.png",
   },
 ];
 
-function RecipeCard({ recipe }: { recipe: Recipe }) {
-  const router = useRouter();
-
+function RecipePreview({ recipe }: { recipe: Recipe }) {
   return (
-    <TouchableOpacity
-      style={styles.card}
-      onPress={() => router.push(`/recipe/${recipe.id}`)}
-    >
-      <Text>{recipe.name}</Text>
-    </TouchableOpacity>
+    <LinkView style={styles.card} href={`/recipe/${recipe.id}`}>
+      <Image src={recipe.image} style={styles.previewImage} />
+      <Text style={styles.previewText}>{recipe.name}</Text>
+    </LinkView>
   );
 }
 
@@ -86,7 +87,7 @@ function HorizontalScrollRecipes({
       <FlatList
         data={recipes}
         keyExtractor={(r) => r.id}
-        renderItem={(r) => <RecipeCard recipe={r.item} />}
+        renderItem={(r) => <RecipePreview recipe={r.item} />}
         horizontal={true}
       />
     </View>
@@ -94,33 +95,31 @@ function HorizontalScrollRecipes({
 }
 
 export default function Index() {
-  const router = useRouter();
-
   return (
     <View style={styles.container}>
       <HorizontalScrollRecipes heading="Suggested" recipes={DUMMY_DATA} />
       <HorizontalScrollRecipes heading="Recent" recipes={DUMMY_DATA} />
 
-      <TouchableOpacity
+      <LinkView
         style={[styles.button, { backgroundColor: GlobalColours.beige }]}
-        onPress={() => router.push("/pantry")}
+        href="/pantry"
       >
         <Text style={styles.buttonText}>Pantry</Text>
-      </TouchableOpacity>
+      </LinkView>
 
-      <TouchableOpacity
+      <LinkView
         style={[styles.button, { backgroundColor: GlobalColours.beige }]}
-        onPress={() => router.push("/scan")}
+        href="/scan"
       >
         <Text style={styles.buttonText}>Scan</Text>
-      </TouchableOpacity>
+      </LinkView>
 
-      <TouchableOpacity
+      <LinkView
         style={[styles.button, { backgroundColor: GlobalColours.beige }]}
-        onPress={() => router.push("/find")}
+        href="/find"
       >
         <Text style={styles.buttonText}>Find</Text>
-      </TouchableOpacity>
+      </LinkView>
     </View>
   );
 }
@@ -157,5 +156,12 @@ const styles = StyleSheet.create({
     margin: 5,
     width: 150,
     height: 100,
+  },
+  previewImage: {
+    flex: 1,
+  },
+  previewText: {
+    width: "100%",
+    textAlign: "center",
   },
 });
