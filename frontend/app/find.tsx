@@ -1,9 +1,11 @@
 import { StyleSheet, ScrollView, View, FlatList } from "react-native";
 import { useState } from "react";
+import RangeSlider from "react-native-sticky-range-slider";
 import MultiDropdown from "@/components/MultiDropdown";
 import RecipeCard from "@/components/RecipeCard";
 import ButtonModal from "@/components/ButtonModal";
 import { Recipe } from "@/api/types";
+import Slider from "@/components/Slider";
 
 const CUISINES = [
   "Italian",
@@ -96,6 +98,13 @@ const DUMMY_DATA: Recipe[] = [
 
 export default function Find() {
   const [cuisines, setCuisines] = useState(CUISINES);
+  const [minDifficulty, setMinDifficulty] = useState(0);
+  const [maxDifficulty, setMaxDifficulty] = useState(2);
+  const [minCalories, setMinCalories] = useState(0);
+  const [maxCalories, setMaxCalories] = useState(1000);
+  const [minTime, setMinTime] = useState(0);
+  const [maxTime, setMaxTime] = useState(180);
+
   return (
     <View style={{ padding: 10 }}>
       <ScrollView horizontal>
@@ -106,7 +115,39 @@ export default function Find() {
             options={CUISINES}
           />
         </ButtonModal>
-        <ButtonModal title="Difficulty" />
+        <ButtonModal title="Difficulty">
+          <Slider
+            min={0}
+            max={2}
+            step={1}
+            low={minDifficulty}
+            high={maxDifficulty}
+            setLow={setMinDifficulty}
+            setHigh={setMaxDifficulty}
+          />
+        </ButtonModal>
+        <ButtonModal title="Calories">
+          <Slider
+            min={0}
+            max={1000}
+            step={50}
+            low={minCalories}
+            high={maxCalories}
+            setLow={setMinCalories}
+            setHigh={setMaxCalories}
+          />
+        </ButtonModal>
+        <ButtonModal title="Time">
+          <Slider
+            min={0}
+            max={180}
+            step={5}
+            low={minTime}
+            high={maxTime}
+            setLow={setMinTime}
+            setHigh={setMaxTime}
+          />
+        </ButtonModal>
       </ScrollView>
 
       <FlatList
