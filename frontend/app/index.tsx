@@ -1,5 +1,8 @@
-import { Text, Button, View } from "react-native";
+import { Text, Button, View, StyleSheet } from "react-native";
 import { useRouter } from "expo-router";
+
+import Fonts from '../styles/fonts';
+import GlobalColours from '../styles/colours';
 
 interface HorizontalScrollRecipesProps {
   heading: string;

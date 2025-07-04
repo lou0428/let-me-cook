@@ -1,4 +1,230 @@
-import { Text } from "react-native";
+import React, { useRef, useState } from 'react';
+import { View, Text, TextInput, TouchableOpacity, ScrollView, StyleSheet } from "react-native";
+
+import Fonts from '../styles/fonts';
+import GlobalColours from '../styles/colours';
+import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
+
 export default function Pantry() {
-  return <Text>Pantry</Text>;
+  const scrollViewRef = useRef<ScrollView | null>(null);
+  const [vegetableSectionY, setVegetableSectionY] = useState(0);
+  const [fruitSectionY, setFruitSectionY] = useState(0);
+  const [dairySectionY, setDairySectionY] = useState(0);
+  const [grainsSectionY, setGrainsSectionY] = useState(0);
+
+  const handleScrollToVegetable = () => {
+    scrollViewRef.current?.scrollTo({
+      y: vegetableSectionY,
+      animated: true,
+    });
+  };
+
+  const handleScrollToFruit = () => {
+    scrollViewRef.current?.scrollTo({
+      y: fruitSectionY,
+      animated: true,
+    });
+  };
+
+  const handleScrollToDairy = () => {
+    scrollViewRef.current?.scrollTo({
+      y: dairySectionY,
+      animated: true,
+    });
+  };
+
+  const handleScrollToGrains = () => {
+    scrollViewRef.current?.scrollTo({
+      y: grainsSectionY,
+      animated: true,
+    });
+  };
+
+  const foodGroups = [
+    { name: 'Vegetable', quantity: 17, section: handleScrollToVegetable }, 
+    { name: 'Fruit', quantity: 3, section: handleScrollToFruit }, 
+    { name: 'Dairy', quantity: 4, section: handleScrollToDairy}, 
+    { name: 'Grains', quantity: 4, section: handleScrollToGrains },
+  ]
+
+  const vegetables = [
+    { name: 'Cabbage', quantity: 3 },
+    { name: 'Tomato', quantity: 2 },
+    { name: 'Eggplant', quantity: 1 },
+    { name: 'Carrot', quantity: 4 },
+    { name: 'Corn', quantity: 2 },
+    { name: 'Peas', quantity: 5 },
+  ];
+
+  const fruits = [
+    { name: 'Pineapple', quantity: 1}, 
+    { name: 'Banana', quantity: 4 }, 
+    { name: 'Peach', quantity: 3 }, 
+    { name: 'Passionfruit', quantity: 6 }, 
+    { name: 'Apple', quantity: 1 }, 
+  ]
+
+  return (
+    <View style={styles.container}>
+      <Text style={styles.headingText}>Pantry</Text>
+
+      <View style={styles.searchContainer}>
+        <MaterialIcons name="search" size={28} color={GlobalColours.darkGreen} style={styles.searchIcon} />
+        <TextInput
+          style={styles.searchText}
+          placeholder="Search for ingredient..."
+          placeholderTextColor={GlobalColours.darkGreen}
+        />
+      </View>
+
+      <ScrollView ref={scrollViewRef} style={{ marginTop: 20 }} contentContainerStyle={{ paddingBottom: 40 }} >
+        <View style={styles.contentsContainer}>
+          {foodGroups.map(({ name, quantity, section }) => (
+            <TouchableOpacity style={styles.contentsBlock} onPress={section}>
+              <View style={styles.contentsBlock}>
+                <Text style={styles.sectionText}>{name}</Text>
+                <Text style={styles.sectionQuantityText}>{quantity}</Text>
+              </View>
+            </TouchableOpacity>
+          ))}          
+        </View>
+
+        <View 
+        style={styles.sectionContainer}
+        onLayout={(event) => {
+            const layout = event.nativeEvent.layout;
+            setVegetableSectionY(layout.y);
+          }}
+        >
+          <View style={styles.contentsBlock}>
+            <Text style={styles.sectionText}>Vegetables</Text>
+          </View>
+          {vegetables.map(({ name, quantity }) => (
+            <View style={styles.ingredientContents}>
+              <Text style={styles.ingredientText}>{name}</Text>
+              <View style={styles.rightDisplay}>
+                <Text style={styles.quantityText}>{quantity}</Text>
+                <TouchableOpacity>
+                  <MaterialIcons name="edit" size={22} color={GlobalColours.darkGreen} />
+                </TouchableOpacity>
+              </View>
+            </View>
+          ))}
+        </View>
+
+        <View
+          style={styles.sectionContainer}
+          onLayout={(event) => {
+            const layout = event.nativeEvent.layout;
+            setFruitSectionY(layout.y);
+          }}
+        >
+          <View style={styles.contentsBlock}>
+            <Text style={styles.sectionText}>Fruit</Text>
+          </View>
+          {fruits.map(({ name, quantity }) => (
+            <View style={styles.ingredientContents}>
+              <Text style={styles.ingredientText}>{name}</Text>
+              <View style={styles.rightDisplay}>
+                <Text style={styles.quantityText}>{quantity}</Text>
+                <TouchableOpacity>
+                  <MaterialIcons name="edit" size={22} color={GlobalColours.darkGreen} />
+                </TouchableOpacity>
+              </View>
+            </View>
+          ))}
+        </View>
+        
+      </ScrollView>
+    </View>
+  );
 }
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: GlobalColours.lightGreen,
+    padding: 0,
+  },
+  headingText: {
+    fontSize: 30,
+    fontFamily: Fonts.titleBold,
+    color: GlobalColours.darkGreen,
+    textAlign: 'center',
+    marginTop: 15,
+  },
+  searchContainer: {
+    marginTop: 15,
+    alignSelf: 'center',
+    width: '90%',
+    backgroundColor: GlobalColours.beige,
+    borderRadius: 50,
+    padding: 2,
+    flexDirection: 'row',
+    shadowColor: GlobalColours.beige,
+    shadowOpacity: 0.5,
+    shadowOffset: { width: -2, height: 2 },
+    shadowRadius: 20,
+  },
+  searchIcon: {
+    paddingLeft: 15,
+    paddingTop: 10,
+  },
+  searchText: {
+    fontFamily: Fonts.main,
+    color: GlobalColours.darkGreen,
+    paddingLeft: 15,
+    fontSize: 18,
+  },
+  contentsContainer: {
+    marginBottom: 15,
+  },
+  contentsBlock: {
+    width: '90%',
+    backgroundColor: GlobalColours.green,
+    alignSelf: 'center',
+    marginTop: 10,
+    padding: 15,
+    borderRadius: 20,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+  },
+  sectionText: {
+    fontSize: 18,
+    color: GlobalColours.white,
+    fontWeight: 'bold',
+  },
+  sectionQuantityText: {
+    fontSize: 18,
+    color: GlobalColours.white,
+    fontWeight: 'bold',
+  },
+  sectionContainer: {
+    marginTop: 15,
+  },
+  ingredientContents: {
+    width: '80%',
+    alignSelf: 'center',
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  ingredientText: {
+    fontSize: 16,
+    marginTop: 10,
+    color: GlobalColours.darkGreen,
+  },
+  rightDisplay: {
+    marginTop: 10,
+    flexDirection: 'row',
+    gap: 8,
+    alignItems: 'center',
+    alignSelf: 'center',
+  }, 
+  quantityText: {
+
+  },
+  editIcon: {
+    color: GlobalColours.darkGreen,
+  },
+})
