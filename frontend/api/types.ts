@@ -1,5 +1,14 @@
 // NOTE: these are not final
 
+export interface User {
+  email: string;
+  password: string;
+}
+
+export interface UserFull extends User {
+  name: string;
+}
+
 export interface Ingredient {
   name: string;
   quantity: number;

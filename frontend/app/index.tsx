@@ -1,12 +1,14 @@
-import { useRouter } from "expo-router";
-import { Text, TextInput, View, StyleSheet, Button } from "react-native";
+import { Link, useRouter } from "expo-router";
+import { Text, View, Button } from "react-native";
 import { Formik } from "formik";
+import { EmailInput, PasswordInput } from "@/components/FormInput";
+import { User } from "@/api/types";
 
 /** Login page */
 export default function Index() {
   const router = useRouter();
 
-  function handleLogin(values: { email: string; password: string }) {
+  function handleLogin(values: User) {
     console.log(values);
     router.replace("/home");
   }
@@ -27,42 +29,24 @@ export default function Index() {
         onSubmit={handleLogin}
         initialValues={{ email: "", password: "" }}
       >
-        {({ handleSubmit, handleChange, values, handleBlur }) => (
+        {(form) => (
           <>
-            <TextInput
-              style={styles.input}
-              placeholder="Email"
-              autoComplete="email"
-              inputMode="email"
-              onChangeText={handleChange("email")}
-              onBlur={handleBlur("email")}
-              value={values.email}
+            <EmailInput form={form} />
+            <PasswordInput form={form} />
+
+            <Button
+              //@ts-ignore the type of handleSubmit is not what it says
+              onPress={form.handleSubmit}
+              title="Login"
             />
-            <TextInput
-              style={styles.input}
-              placeholder="Password"
-              autoComplete="current-password"
-              secureTextEntry
-              onChangeText={handleChange("password")}
-              onBlur={handleBlur("password")}
-              value={values.password}
-            />
-            <Button onPress={handleSubmit} title="Login" />
           </>
         )}
       </Formik>
+
+      <View>
+        <Text>Don't have an account? </Text>
+        <Link href="/register">Register</Link>
+      </View>
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  input: {
-    color: "black",
-    height: 40,
-    borderColor: "gray",
-    borderWidth: 1,
-    margin: 12,
-    paddingLeft: 10,
-    borderRadius: 5,
-  },
-});
