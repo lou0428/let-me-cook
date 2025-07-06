@@ -1,0 +1,166 @@
+import { View, StyleSheet, Text, FlatList, Image } from "react-native";
+import Fonts from "../styles/fonts";
+import GlobalColours from "../styles/colours";
+import { Recipe } from "@/api/types";
+import LinkView from "@/components/LinkView";
+
+const DUMMY_DATA: Recipe[] = [
+  {
+    name: "Raw Egg",
+    id: "1",
+    cuisine: "French",
+    calories: 100,
+    cookware: 2,
+    difficulty: "Easy",
+    cooking_time: 0,
+    image:
+      "https://www.australianeggs.org.au/assets/tiles/eggs-on-plate__FocusFillWyIwLjAwIiwiMC4wMCIsMTIwMCw2Mjhd.png",
+  },
+  {
+    name: "Raw Egg",
+    id: "2",
+    cuisine: "French",
+    calories: 100,
+    cookware: 2,
+    difficulty: "Easy",
+    cooking_time: 0,
+    image:
+      "https://www.australianeggs.org.au/assets/tiles/eggs-on-plate__FocusFillWyIwLjAwIiwiMC4wMCIsMTIwMCw2Mjhd.png",
+  },
+  {
+    name: "Raw Egg",
+    id: "3",
+    cuisine: "French",
+    calories: 100,
+    cookware: 2,
+    difficulty: "Easy",
+    cooking_time: 0,
+    image:
+      "https://www.australianeggs.org.au/assets/tiles/eggs-on-plate__FocusFillWyIwLjAwIiwiMC4wMCIsMTIwMCw2Mjhd.png",
+  },
+  {
+    name: "Raw Egg",
+    id: "4",
+    cuisine: "French",
+    calories: 100,
+    cookware: 2,
+    difficulty: "Easy",
+    cooking_time: 0,
+    image:
+      "https://www.australianeggs.org.au/assets/tiles/eggs-on-plate__FocusFillWyIwLjAwIiwiMC4wMCIsMTIwMCw2Mjhd.png",
+  },
+  {
+    name: "Raw Egg",
+    id: "5",
+    cuisine: "French",
+    calories: 100,
+    cookware: 2,
+    difficulty: "Easy",
+    cooking_time: 0,
+    image:
+      "https://www.australianeggs.org.au/assets/tiles/eggs-on-plate__FocusFillWyIwLjAwIiwiMC4wMCIsMTIwMCw2Mjhd.png",
+  },
+];
+
+function RecipePreview({ recipe }: { recipe: Recipe }) {
+  return (
+    <LinkView style={styles.card} href={`/recipe/${recipe.id}`}>
+      <Image src={recipe.image} style={styles.previewImage} />
+      <Text style={styles.previewText}>{recipe.name}</Text>
+    </LinkView>
+  );
+}
+
+interface HorizontalScrollRecipesProps {
+  heading: string;
+  recipes: Recipe[];
+}
+
+function HorizontalScrollRecipes({
+  heading,
+  recipes,
+}: HorizontalScrollRecipesProps) {
+  return (
+    <View>
+      <Text style={styles.heading}>{heading}</Text>
+      <FlatList
+        data={recipes}
+        keyExtractor={(r) => r.id}
+        renderItem={(r) => <RecipePreview recipe={r.item} />}
+        horizontal={true}
+      />
+    </View>
+  );
+}
+
+export default function Home() {
+  return (
+    <View style={styles.container}>
+      <HorizontalScrollRecipes heading="Suggested" recipes={DUMMY_DATA} />
+      <HorizontalScrollRecipes heading="Recent" recipes={DUMMY_DATA} />
+
+      <LinkView
+        style={[styles.button, { backgroundColor: GlobalColours.beige }]}
+        href="/pantry"
+      >
+        <Text style={styles.buttonText}>Pantry</Text>
+      </LinkView>
+
+      <LinkView
+        style={[styles.button, { backgroundColor: GlobalColours.beige }]}
+        href="/scan"
+      >
+        <Text style={styles.buttonText}>Scan</Text>
+      </LinkView>
+
+      <LinkView
+        style={[styles.button, { backgroundColor: GlobalColours.beige }]}
+        href="/find"
+      >
+        <Text style={styles.buttonText}>Find</Text>
+      </LinkView>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    // justifyContent: "center",
+    // alignItems: "center",
+    backgroundColor: GlobalColours.beige,
+    padding: 20,
+  },
+  button: {
+    width: "100%",
+    padding: 15,
+    marginVertical: 10,
+    borderRadius: 8,
+    alignItems: "center",
+    // justifyContent: "center",
+  },
+  buttonText: {
+    color: GlobalColours.green,
+    fontSize: 16,
+    fontWeight: "600",
+  },
+  heading: {
+    fontSize: 22,
+    fontWeight: "700",
+  },
+  card: {
+    backgroundColor: GlobalColours.white,
+    padding: 10,
+    borderRadius: 8,
+    margin: 5,
+    width: 150,
+    height: 100,
+  },
+  previewImage: {
+    flex: 1,
+  },
+  previewText: {
+    width: "100%",
+    textAlign: "center",
+  },
+});
