@@ -6,6 +6,9 @@ WORKDIR /
 # Copy the current directory contents into the container at /
 COPY . /
 
+# Install curl for downloading files
+RUN apt-get update && apt-get install -y curl && rm -rf /var/lib/apt/lists/*
+
 # Install any needed packages specified in requirements.txt
 RUN pip install --no-cache-dir -r requirements.txt
 
