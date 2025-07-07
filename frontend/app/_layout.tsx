@@ -2,23 +2,25 @@ import Header from "@/components/Header";
 import { Stack } from "expo-router";
 import { StyleSheet } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { GlobalContext } from "@/context/global";
+import { useState } from "react";
 
-import GlobalColours from '../styles/colours';
+import GlobalColours from "../styles/colours";
 
 export default function RootLayout() {
+  const [uuid, setUuid] = useState("");
   return (
-    <Stack
-      screenOptions={{
-        headerTitle: "Let Me Cook",
-        headerShown: false,
-      }}
-      screenLayout={({ children }) => (
-        <SafeAreaView style={styles.areaView}>
-          <Header />
-          {children}
-        </SafeAreaView>
-      )}
-    />
+    <GlobalContext.Provider value={{ uuid, setUuid }}>
+      <Stack
+        screenOptions={{ headerShown: false }}
+        screenLayout={({ children }) => (
+          <SafeAreaView style={styles.areaView}>
+            <Header />
+            {children}
+          </SafeAreaView>
+        )}
+      />
+    </GlobalContext.Provider>
   );
 }
 

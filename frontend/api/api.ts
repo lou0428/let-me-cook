@@ -1,10 +1,5 @@
-// NOTE: I just copied this from an assignment so we need to change it
-
-// Base URL for the Storypath RESTful API
-const API_BASE_URL = "https://0b5ff8b0.uqcloud.net/api";
-
-// JWT token for authorization
-const JWT_TOKEN = "";
+// Base URL for the main (not CV) backend
+const API_BASE_URL = "http://let-me-cook.trussable.xyz:5151/v1";
 
 type Method = "GET" | "POST" | "PATCH" | "DELETE";
 
@@ -13,16 +8,22 @@ type Method = "GET" | "POST" | "PATCH" | "DELETE";
  *
  * @param endpoint The API endpoint to call.
  * @param method The HTTP method to use.
+ * @param uuid The UUID for authorization (get from logging in)
  * @param body The request body to send.
  * @returns The response from the API.
  * @throws An error if the HTTP response is not OK.
  */
-async function apiRequest(endpoint: string, method: Method, body?: object) {
+async function apiRequest(
+  endpoint: string,
+  method: Method,
+  uuid: string,
+  body?: object,
+) {
   const options = {
     method,
     headers: {
       "Content-Type": "application/json", // Indicate that we are sending JSON data
-      Authorization: `Bearer ${JWT_TOKEN}`, // Include the JWT token for authentication
+      Authorization: `Bearer ${uuid}`,
     },
     body: body ? JSON.stringify(body) : null,
   };
@@ -45,21 +46,10 @@ async function apiRequest(endpoint: string, method: Method, body?: object) {
  *
  * @template T The type of the records to retrieve.
  * @param endpoint The API endpoint to retrieve records from.
+ * @param uuid The UUID for authorization (get from logging in)
  * @returns A promise that resolves to an array of records.
  * @throws An error if the HTTP response is not OK.
  */
-export async function read<T>(endpoint: string): Promise<T[]> {
-  return await (await apiRequest(endpoint, "GET")).json();
-}
-
-/**
- * Create a new record in the given endpoint.
- *
- * @template T The type of the record to create.
- * @param endpoint The API endpoint to create the record in.
- * @param record The record to create.
- * @throws An error if the HTTP response is not OK.
- */
-export async function create<T>(endpoint: string, record: Omit<T, "id">) {
-  await apiRequest(endpoint, "POST", record);
+export async function read<T>(endpoint: string, uuid: string): Promise<T[]> {
+  return await (await apiRequest(endpoint, "GET", uuid)).json();
 }
