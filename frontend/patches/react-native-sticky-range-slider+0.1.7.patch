@@ -1,0 +1,13 @@
+diff --git a/node_modules/react-native-sticky-range-slider/src/components/RangeSlider.tsx b/node_modules/react-native-sticky-range-slider/src/components/RangeSlider.tsx
+index 3ebe961..258d4ed 100644
+--- a/node_modules/react-native-sticky-range-slider/src/components/RangeSlider.tsx
++++ b/node_modules/react-native-sticky-range-slider/src/components/RangeSlider.tsx
+@@ -174,7 +174,7 @@ const Slider: React.FC<SliderProps> = ({
+   const { panHandlers } = useMemo(
+     () =>
+       PanResponder.create({
+-        onStartShouldSetPanResponderCapture: falseFunc,
++        onStartShouldSetPanResponderCapture: trueFunc,
+         onMoveShouldSetPanResponderCapture: falseFunc,
+         onPanResponderTerminationRequest: falseFunc,
+         onPanResponderTerminate: trueFunc,

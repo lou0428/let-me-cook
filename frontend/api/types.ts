@@ -1,5 +1,14 @@
 // NOTE: these are not final
 
+export interface User {
+  email: string;
+  password: string;
+}
+
+export interface UserFull extends User {
+  name: string;
+}
+
 export interface Ingredient {
   name: string;
   quantity: number;
@@ -13,10 +22,12 @@ export interface Recipe {
   difficulty: string;
   cookware: number;
   cooking_time: number;
+  image: string;
 }
 
 export interface RecipeFull extends Recipe {
   ingredients: Ingredient[];
+  description: string;
   instructions: string;
 }
 

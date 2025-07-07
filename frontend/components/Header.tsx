@@ -7,7 +7,7 @@ export default function Header() {
 
   return (
     <View style={styles.header}>
-      <Text style={styles.title} onPress={() => router.push("/")}>
+      <Text style={styles.title} onPress={() => router.push("/home")}>
         Let Me Cook
       </Text>
       <Ionicons

@@ -1,105 +1,160 @@
-import { ScrollView, StyleSheet, Text, View } from "react-native";
+import { StyleSheet, ScrollView, View, FlatList } from "react-native";
 import { useState } from "react";
-import { Dropdown } from "react-native-element-dropdown";
+import RangeSlider from "react-native-sticky-range-slider";
+import MultiDropdown from "@/components/MultiDropdown";
+import RecipeCard from "@/components/RecipeCard";
+import ButtonModal from "@/components/ButtonModal";
+import { Recipe } from "@/api/types";
+import Slider from "@/components/Slider";
 
-const DUMMY_DATA = [
-  { label: "No Preference", value: "No Preference" },
-  { label: "Italian", value: "Italian" },
-  { label: "Chinese", value: "Chinese" },
-  { label: "Indian", value: "Indian" },
+const CUISINES = [
+  "Italian",
+  "Chinese",
+  "Indian",
+  "Mexican",
+  "Japanese",
+  "French",
 ];
 
-interface SelectProps {
-  value: string;
-  setValue: (value: string) => void;
-  label: string;
-}
+const DUMMY_DATA: Recipe[] = [
+  {
+    name: "Raw Egg",
+    id: "1",
+    cuisine: "French",
+    calories: 100,
+    cookware: 2,
+    difficulty: "Easy",
+    cooking_time: 0,
+    image:
+      "https://www.australianeggs.org.au/assets/tiles/eggs-on-plate__FocusFillWyIwLjAwIiwiMC4wMCIsMTIwMCw2Mjhd.png",
+  },
+  {
+    name: "Raw Egg",
+    id: "2",
+    cuisine: "French",
+    calories: 100,
+    cookware: 2,
+    difficulty: "Easy",
+    cooking_time: 0,
+    image:
+      "https://www.australianeggs.org.au/assets/tiles/eggs-on-plate__FocusFillWyIwLjAwIiwiMC4wMCIsMTIwMCw2Mjhd.png",
+  },
+  {
+    name: "Raw Egg",
+    id: "3",
+    cuisine: "French",
+    calories: 100,
+    cookware: 2,
+    difficulty: "Easy",
+    cooking_time: 0,
+    image:
+      "https://www.australianeggs.org.au/assets/tiles/eggs-on-plate__FocusFillWyIwLjAwIiwiMC4wMCIsMTIwMCw2Mjhd.png",
+  },
+  {
+    name: "Raw Egg",
+    id: "4",
+    cuisine: "French",
+    calories: 100,
+    cookware: 2,
+    difficulty: "Easy",
+    cooking_time: 0,
+    image:
+      "https://www.australianeggs.org.au/assets/tiles/eggs-on-plate__FocusFillWyIwLjAwIiwiMC4wMCIsMTIwMCw2Mjhd.png",
+  },
+  {
+    name: "Raw Egg",
+    id: "5",
+    cuisine: "French",
+    calories: 100,
+    cookware: 2,
+    difficulty: "Easy",
+    cooking_time: 0,
+    image:
+      "https://www.australianeggs.org.au/assets/tiles/eggs-on-plate__FocusFillWyIwLjAwIiwiMC4wMCIsMTIwMCw2Mjhd.png",
+  },
+  {
+    name: "Raw Egg",
+    id: "6",
+    cuisine: "French",
+    calories: 100,
+    cookware: 2,
+    difficulty: "Easy",
+    cooking_time: 0,
+    image:
+      "https://www.australianeggs.org.au/assets/tiles/eggs-on-plate__FocusFillWyIwLjAwIiwiMC4wMCIsMTIwMCw2Mjhd.png",
+  },
+  {
+    name: "Raw Egg",
+    id: "7",
+    cuisine: "French",
+    calories: 100,
+    cookware: 2,
+    difficulty: "Easy",
+    cooking_time: 0,
+    image:
+      "https://www.australianeggs.org.au/assets/tiles/eggs-on-plate__FocusFillWyIwLjAwIiwiMC4wMCIsMTIwMCw2Mjhd.png",
+  },
+];
 
-const Select = ({ value, setValue, label }: SelectProps) => {
-  const [isFocus, setIsFocus] = useState(false);
-
-  const Label = () => {
-    if (value || isFocus) {
-      return (
-        <Text style={[styles.label, isFocus && { color: "blue" }]}>
-          {label}
-        </Text>
-      );
-    }
-    return null;
-  };
-
-  return (
-    <View style={styles.select}>
-      <Label />
-      <Dropdown
-        style={[styles.dropdown, isFocus && { borderColor: "blue" }]}
-        placeholderStyle={styles.placeholderStyle}
-        selectedTextStyle={styles.selectedTextStyle}
-        inputSearchStyle={styles.inputSearchStyle}
-        data={DUMMY_DATA}
-        search
-        maxHeight={300}
-        labelField="label"
-        valueField="value"
-        searchPlaceholder="Search..."
-        value={value}
-        onFocus={() => setIsFocus(true)}
-        onBlur={() => setIsFocus(false)}
-        onChange={(item) => {
-          setValue(item.value);
-          setIsFocus(false);
-        }}
-      />
-    </View>
-  );
-};
 export default function Find() {
-  const [cuisine, setCuisine] = useState("No Preference");
+  const [cuisines, setCuisines] = useState(CUISINES);
+  const [minDifficulty, setMinDifficulty] = useState(0);
+  const [maxDifficulty, setMaxDifficulty] = useState(2);
+  const [minCalories, setMinCalories] = useState(0);
+  const [maxCalories, setMaxCalories] = useState(1000);
+  const [minTime, setMinTime] = useState(0);
+  const [maxTime, setMaxTime] = useState(180);
+
   return (
     <View style={{ padding: 10 }}>
       <ScrollView horizontal>
-        <Select value={cuisine} setValue={setCuisine} label="Cuisine" />
-        <Select value={cuisine} setValue={setCuisine} label="Cuisine" />
-        <Select value={cuisine} setValue={setCuisine} label="Cuisine" />
-        <Select value={cuisine} setValue={setCuisine} label="Cuisine" />
-        <Select value={cuisine} setValue={setCuisine} label="Cuisine" />
+        <ButtonModal title="Cuisine">
+          <MultiDropdown
+            selected={cuisines}
+            setSelected={setCuisines}
+            options={CUISINES}
+          />
+        </ButtonModal>
+        <ButtonModal title="Difficulty">
+          <Slider
+            min={0}
+            max={2}
+            step={1}
+            low={minDifficulty}
+            high={maxDifficulty}
+            setLow={setMinDifficulty}
+            setHigh={setMaxDifficulty}
+          />
+        </ButtonModal>
+        <ButtonModal title="Calories">
+          <Slider
+            min={0}
+            max={1000}
+            step={50}
+            low={minCalories}
+            high={maxCalories}
+            setLow={setMinCalories}
+            setHigh={setMaxCalories}
+          />
+        </ButtonModal>
+        <ButtonModal title="Time">
+          <Slider
+            min={0}
+            max={180}
+            step={5}
+            low={minTime}
+            high={maxTime}
+            setLow={setMinTime}
+            setHigh={setMaxTime}
+          />
+        </ButtonModal>
       </ScrollView>
+
+      <FlatList
+        data={DUMMY_DATA}
+        keyExtractor={(r) => r.id}
+        renderItem={({ item }) => <RecipeCard recipe={item} />}
+      />
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  select: {
-    backgroundColor: "white",
-    padding: 5,
-    paddingTop: 12,
-  },
-  dropdown: {
-    height: 50,
-    borderColor: "gray",
-    borderWidth: 0.5,
-    borderRadius: 8,
-    paddingHorizontal: 8,
-    width: 150,
-  },
-  label: {
-    position: "absolute",
-    backgroundColor: "white",
-    left: 15,
-    top: 4,
-    zIndex: 999,
-    paddingHorizontal: 6,
-    fontSize: 12,
-  },
-  placeholderStyle: {
-    fontSize: 14,
-  },
-  selectedTextStyle: {
-    fontSize: 14,
-  },
-  inputSearchStyle: {
-    height: 40,
-    fontSize: 14,
-  },
-});

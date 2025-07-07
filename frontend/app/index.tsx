@@ -1,161 +1,52 @@
-import {
-  TouchableOpacity,
-  View,
-  StyleSheet,
-  Text,
-  FlatList,
-} from "react-native";
-import { useRouter } from "expo-router";
-import Fonts from "../styles/fonts";
-import GlobalColours from "../styles/colours";
-import { Recipe } from "@/api/types";
+import { Link, useRouter } from "expo-router";
+import { Text, View, Button } from "react-native";
+import { Formik } from "formik";
+import { EmailInput, PasswordInput } from "@/components/FormInput";
+import { User } from "@/api/types";
 
-const DUMMY_DATA: Recipe[] = [
-  {
-    name: "Raw Egg",
-    id: "1",
-    cuisine: "French",
-    calories: 100,
-    cookware: 2,
-    difficulty: "Easy",
-    cooking_time: 0,
-  },
-  {
-    name: "Raw Egg",
-    id: "2",
-    cuisine: "French",
-    calories: 100,
-    cookware: 2,
-    difficulty: "Easy",
-    cooking_time: 0,
-  },
-  {
-    name: "Raw Egg",
-    id: "3",
-    cuisine: "French",
-    calories: 100,
-    cookware: 2,
-    difficulty: "Easy",
-    cooking_time: 0,
-  },
-  {
-    name: "Raw Egg",
-    id: "4",
-    cuisine: "French",
-    calories: 100,
-    cookware: 2,
-    difficulty: "Easy",
-    cooking_time: 0,
-  },
-  {
-    name: "Raw Egg",
-    id: "5",
-    cuisine: "French",
-    calories: 100,
-    cookware: 2,
-    difficulty: "Easy",
-    cooking_time: 0,
-  },
-];
-
-function RecipeCard({ recipe }: { recipe: Recipe }) {
-  const router = useRouter();
-
-  return (
-    <TouchableOpacity
-      style={styles.card}
-      onPress={() => router.push(`/recipe/${recipe.id}`)}
-    >
-      <Text>{recipe.name}</Text>
-    </TouchableOpacity>
-  );
-}
-
-interface HorizontalScrollRecipesProps {
-  heading: string;
-  recipes: Recipe[];
-}
-
-function HorizontalScrollRecipes({
-  heading,
-  recipes,
-}: HorizontalScrollRecipesProps) {
-  return (
-    <View>
-      <Text style={styles.heading}>{heading}</Text>
-      <FlatList
-        data={recipes}
-        keyExtractor={(r) => r.id}
-        renderItem={(r) => <RecipeCard recipe={r.item} />}
-        horizontal={true}
-      />
-    </View>
-  );
-}
-
+/** Login page */
 export default function Index() {
   const router = useRouter();
 
+  function handleLogin(values: User) {
+    console.log(values);
+    router.replace("/home");
+  }
+
   return (
-    <View style={styles.container}>
-      <HorizontalScrollRecipes heading="Suggested" recipes={DUMMY_DATA} />
-      <HorizontalScrollRecipes heading="Recent" recipes={DUMMY_DATA} />
-
-      <TouchableOpacity
-        style={[styles.button, { backgroundColor: GlobalColours.beige }]}
-        onPress={() => router.push("/pantry")}
+    <View>
+      <Text
+        style={{
+          fontSize: 20,
+          fontWeight: "bold",
+          textAlign: "center",
+          marginTop: 20,
+        }}
       >
-        <Text style={styles.buttonText}>Pantry</Text>
-      </TouchableOpacity>
-
-      <TouchableOpacity
-        style={[styles.button, { backgroundColor: GlobalColours.beige }]}
-        onPress={() => router.push("/scan")}
+        Login
+      </Text>
+      <Formik
+        onSubmit={handleLogin}
+        initialValues={{ email: "", password: "" }}
       >
-        <Text style={styles.buttonText}>Scan</Text>
-      </TouchableOpacity>
+        {(form) => (
+          <>
+            <EmailInput form={form} />
+            <PasswordInput form={form} />
 
-      <TouchableOpacity
-        style={[styles.button, { backgroundColor: GlobalColours.beige }]}
-        onPress={() => router.push("/find")}
-      >
-        <Text style={styles.buttonText}>Find</Text>
-      </TouchableOpacity>
+            <Button
+              //@ts-ignore the type of handleSubmit is not what it says
+              onPress={form.handleSubmit}
+              title="Login"
+            />
+          </>
+        )}
+      </Formik>
+
+      <View>
+        <Text>Don't have an account? </Text>
+        <Link href="/register">Register</Link>
+      </View>
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    // justifyContent: "center",
-    // alignItems: "center",
-    backgroundColor: GlobalColours.beige,
-    padding: 20,
-  },
-  button: {
-    width: "100%",
-    padding: 15,
-    marginVertical: 10,
-    borderRadius: 8,
-    alignItems: "center",
-    // justifyContent: "center",
-  },
-  buttonText: {
-    color: GlobalColours.green,
-    fontSize: 16,
-    fontWeight: "600",
-  },
-  heading: {
-    fontSize: 22,
-    fontWeight: "700",
-  },
-  card: {
-    backgroundColor: GlobalColours.white,
-    padding: 10,
-    borderRadius: 8,
-    margin: 5,
-    width: 150,
-    height: 100,
-  },
-});
