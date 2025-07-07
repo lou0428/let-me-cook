@@ -6,10 +6,10 @@ conn, cur = db_util.request_curcon()
 cur.execute('''
 CREATE TABLE IF NOT EXISTS users (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    email TEXT NOT NULL UNIQUE,
-    password TEXT NOT NULL,
-    name TEXT NOT NULL,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    email VARCHAR(255) NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL,
+    name VARCHAR(255) NOT NULL,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP
 );''')
 
 conn.commit()
@@ -18,8 +18,8 @@ cur.execute('''
 CREATE TABLE IF NOT EXISTS sessions (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     user_id INTEGER NOT NULL,
-    session_token TEXT NOT NULL UNIQUE,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    session_token VARCHAR(255) NOT NULL UNIQUE,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 );''')
 
@@ -28,8 +28,8 @@ conn.commit()
 cur.execute('''
 CREATE TABLE IF NOT EXISTS appliances (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    name TEXT NOT NULL,
-    type TEXT NOT NULL
+    name VARCHAR(255) NOT NULL UNIQUE,
+    type VARCHAR(255) NOT NULL
 );''')
 
 conn.commit()
@@ -68,31 +68,41 @@ conn.commit()
 # supermarket
 cur.execute('''
 CREATE TABLE IF NOT EXISTS supermarket (
-    name TEXT NOT NULL UNIQUE PRIMARY KEY,
-    category TEXT NOT NULL
+    name VARCHAR(255) NOT NULL UNIQUE PRIMARY KEY,
+    category VARCHAR(255) NOT NULL
 );''')
 
 conn.commit()
 
 # populate supermarket with initial data
-supermarket_items = [
-    ('Apples', 'Fruits'),
-    ('Bananas', 'Fruits'),
-    ('Carrots', 'Vegetables'),
-    ('Broccoli', 'Vegetables'),
-    ('Chicken Breast', 'Meat'),
-    ('Ground Beef', 'Meat'),
-    ('Salmon', 'Fish'),
-    ('Eggs', 'Dairy'),
-    ('Milk', 'Dairy'),
-    ('Cheese', 'Dairy'),
-    ('Bread', 'Bakery'),
-    ('Rice', 'Grains'),
-    ('Pasta', 'Grains'),
-    ('Olive Oil', 'Condiments'),
-    ('Salt', 'Condiments'),
-    ('Pepper', 'Condiments')
-]
+# supermarket_items = [
+#     ('Apples', 'Fruits'),
+#     ('Bananas', 'Fruits'),
+#     ('Carrots', 'Vegetables'),
+#     ('Broccoli', 'Vegetables'),
+#     ('Chicken Breast', 'Meat'),
+#     ('Ground Beef', 'Meat'),
+#     ('Salmon', 'Fish'),
+#     ('Eggs', 'Dairy'),
+#     ('Milk', 'Dairy'),
+#     ('Cheese', 'Dairy'),
+#     ('Bread', 'Bakery'),
+#     ('Rice', 'Grains'),
+#     ('Pasta', 'Grains'),
+#     ('Olive Oil', 'Condiments'),
+#     ('Salt', 'Condiments'),
+#     ('Pepper', 'Condiments')
+# ]
+
+supermarket_items = []
+
+with open('classified_foods.txt', 'r') as file:
+    lines = file.readlines()
+    for line in lines:
+        if line.strip():  # Check if the line is not empty
+            item, category, _ = line.strip().split('\t')
+            supermarket_items.append((item.strip(), category.strip()))
+
 for item in supermarket_items:
     cur.execute('''
     INSERT OR IGNORE INTO supermarket (name, category)
@@ -106,7 +116,7 @@ cur.execute('''
 CREATE TABLE IF NOT EXISTS pantry (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     user_id INTEGER NOT NULL,
-    item_id TEXT NOT NULL,
+    item_id VARCHAR(255) NOT NULL,
     quantity INTEGER NOT NULL,
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
     FOREIGN KEY (item_id) REFERENCES supermarket(name) ON DELETE CASCADE

@@ -12,7 +12,7 @@ def get_pantry_items():
 
     try:
         cur.execute('''
-            SELECT item_name, quantity FROM pantry WHERE user_id = ?
+            SELECT item_id, quantity FROM pantry WHERE user_id = ?
         ''', (user_id,))
         items = cur.fetchall()
 

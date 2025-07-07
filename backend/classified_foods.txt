@@ -1,0 +1,277 @@
+almond	nut	0.7813
+anchovy	other	0.0000
+anise	spice	0.6851
+apple	spice	0.8612
+apple juice	fruit	0.7033
+apricot	fruit	0.7679
+artichoke	vegetable	0.7044
+arugula	vegetable	0.6495
+asian pear	fruit	0.6749
+asparagus	vegetable	0.7540
+aspen	spice	0.7557
+avocado	vegetable	0.7727
+bacon	meat	0.8045
+banana	spice	0.8607
+barley	grain	0.8217
+basil	vegetable	0.7530
+bass	spice	0.8496
+bean	spice	0.8519
+beef	meat	0.8755
+beef rib	meat	0.7059
+beef shank	meat	0.6789
+beef tenderloin	meat	0.6673
+beet	vegetable	0.7638
+bell pepper	vegetable	0.7386
+berry	fruit	0.8191
+biscuit	nut	0.7306
+bitters	other	0.0000
+blackberry	fruit	0.7760
+blue cheese	dairy	0.6729
+blueberry	fruit	0.7763
+bok choy	vegetable	0.6271
+bran	grain	0.6688
+bread	meat	0.8050
+breadcrumbs	grain	0.6145
+brie	spice	0.7526
+brine	spice	0.8352
+brisket	meat	0.6658
+broccoli	vegetable	0.7530
+broccoli rabe	vegetable	0.6422
+brown rice	grain	0.7356
+brownie	nut	0.6864
+brussel sprout	vegetable	0.7421
+buffalo	spice	0.8269
+bulgur	other	0.0000
+burrito	meat	0.6408
+butter	spice	0.7987
+buttermilk	dairy	0.6772
+butternut squash	vegetable	0.6777
+butterscotch/caramel	nut	0.5385
+cabbage	vegetable	0.7974
+cake	other	0.0000
+campari	other	0.0000
+candy	fruit	0.7705
+cantaloupe	fruit	0.6998
+capers	spice	0.6399
+caraway	grain	0.5154
+cardamom	nut	0.6049
+carrot	vegetable	0.7588
+cashew	nut	0.6870
+cauliflower	vegetable	0.7069
+caviar	other	0.0000
+celery	vegetable	0.6552
+chambord	grain	0.4892
+chard	other	0.0000
+cheddar	vegetable	0.7198
+cheese	other	0.0000
+cherry	spice	0.8651
+chestnut	nut	0.7369
+chicken	meat	0.8081
+chickpea	vegetable	0.7481
+chile	spice	0.7570
+chile pepper	vegetable	0.7162
+chili	spice	0.8277
+chive	other	0.0000
+chocolate	other	0.0000
+cilantro	vegetable	0.6960
+cinnamon	spice	0.7771
+citrus	fruit	0.8440
+clam	grain	0.7152
+clove	spice	0.6871
+coconut	fruit	0.7960
+cod	other	0.0000
+collard greens	vegetable	0.6186
+coriander	vegetable	0.6169
+corn	grain	0.8330
+cornmeal	grain	0.6418
+cottage cheese	dairy	0.7533
+couscous	vegetable	0.6821
+crab	other	0.0000
+cranberry	fruit	0.7499
+cranberry sauce	fruit	0.6007
+cream cheese	dairy	0.7204
+cucumber	vegetable	0.7820
+cumin	grain	0.6269
+cupcake	other	0.0000
+currant	fruit	0.6918
+curry	spice	0.7401
+custard	dairy	0.6904
+date	spice	0.8850
+dill	vegetable	0.6477
+dip	spice	0.7550
+dried fruit	fruit	0.7735
+duck	other	0.0000
+egg	spice	0.8198
+egg nog	dairy	0.6031
+eggplant	vegetable	0.6869
+endive	vegetable	0.5973
+escarole	vegetable	0.6437
+fennel	vegetable	0.5986
+feta	other	0.0000
+fig	fruit	0.7799
+fish	fruit	0.8163
+fontina	grain	0.6770
+fruit	fruit	1.0000
+garlic	vegetable	0.7394
+ginger	spice	0.8713
+goat cheese	dairy	0.7317
+goose	grain	0.7296
+gouda	dairy	0.5247
+grape	fruit	0.8313
+grapefruit	fruit	0.7748
+green bean	vegetable	0.7371
+ground beef	meat	0.7681
+ground lamb	meat	0.6211
+guava	fruit	0.7010
+halibut	meat	0.6013
+ham	spice	0.8589
+hazelnut	nut	0.7692
+honey	spice	0.8946
+honeydew	fruit	0.7051
+horseradish	dairy	0.4944
+hot pepper	other	0.0000
+hummus	other	0.0000
+jalapeno	vegetable	0.7187
+jerusalem artichoke	vegetable	0.4189
+jicama	vegetable	0.5634
+kale	vegetable	0.7889
+kiwi	spice	0.8194
+kumquat	fruit	0.6658
+lamb	spice	0.8093
+lamb chop	meat	0.6513
+lamb shank	meat	0.5389
+leek	vegetable	0.7204
+lemon	fruit	0.8299
+lemon juice	fruit	0.6964
+lemongrass	vegetable	0.5956
+lentil	grain	0.7439
+lettuce	vegetable	0.7712
+lima bean	grain	0.6741
+lime	fruit	0.7946
+lime juice	fruit	0.7120
+lingonberry	fruit	0.6428
+lobster	other	0.0000
+lychee	fruit	0.6694
+macadamia nut	nut	0.7463
+macaroni and cheese	vegetable	0.6724
+mango	spice	0.8366
+maple syrup	dairy	0.6815
+marscarpone	spice	0.6951
+mayonnaise	dairy	0.6914
+melon	fruit	0.8088
+mint	spice	0.8601
+molasses	meat	0.6276
+monterey jack	grain	0.5538
+mozzarella	vegetable	0.6945
+muffin	nut	0.7363
+mushroom	nut	0.7315
+mussel	nut	0.6660
+mustard	other	0.0000
+mustard greens	vegetable	0.6045
+nectarine	fruit	0.7280
+nutmeg	nut	0.6995
+oat	grain	0.7989
+oatmeal	grain	0.7629
+octopus	fruit	0.6832
+okra	vegetable	0.6562
+olive	spice	0.7715
+onion	vegetable	0.7491
+orange	spice	0.8487
+oregano	vegetable	0.6243
+orzo	grain	0.6933
+oyster	other	0.0000
+papaya	fruit	0.6877
+paprika	spice	0.7887
+parmesan	other	0.0000
+parsley	vegetable	0.7214
+parsnip	vegetable	0.5764
+passion fruit	fruit	0.6871
+pasta	vegetable	0.7974
+pea	spice	0.8479
+peach	spice	0.8309
+peanut	nut	0.8286
+pear	fruit	0.8208
+pecan	nut	0.7334
+pepper	spice	0.8687
+persimmon	fruit	0.6438
+pickles	vegetable	0.7338
+pine nut	nut	0.7423
+pineapple	fruit	0.8156
+pistachio	nut	0.7003
+plum	spice	0.8225
+poblano	vegetable	0.6125
+pomegranate	fruit	0.7620
+poppy	spice	0.7594
+pork	meat	0.8260
+pork chop	meat	0.6633
+pork rib	meat	0.6457
+pork tenderloin	meat	0.6146
+potato	vegetable	0.8169
+prune	fruit	0.7073
+pumpkin	vegetable	0.8114
+punch	fruit	0.7679
+quail	meat	0.5984
+quiche	vegetable	0.6803
+quince	fruit	0.6230
+quinoa	grain	0.6683
+rabbit	vegetable	0.7974
+radicchio	vegetable	0.5454
+radish	vegetable	0.6638
+raisin	grain	0.7983
+raspberry	fruit	0.7846
+rhubarb	vegetable	0.6089
+rice	grain	0.8270
+ricotta	dairy	0.6445
+rosemary	vegetable	0.6726
+rutabaga	vegetable	0.5468
+rye	spice	0.7768
+sage	spice	0.8707
+salmon	meat	0.7341
+sardine	grain	0.6453
+sausage	meat	0.7797
+scallop	vegetable	0.6228
+sesame	grain	0.7477
+shallot	vegetable	0.6040
+shellfish	vegetable	0.6668
+shrimp	other	0.0000
+snapper	meat	0.6792
+sorbet	fruit	0.7188
+sour cream	dairy	0.7312
+soy	spice	0.8185
+soy sauce	dairy	0.6549
+spinach	vegetable	0.7623
+squash	vegetable	0.7456
+squid	nut	0.6154
+steak	meat	0.8532
+strawberry	fruit	0.8082
+sugar snap pea	vegetable	0.5656
+swiss cheese	dairy	0.6923
+swordfish	other	0.0000
+tamarind	nut	0.5761
+tangerine	vegetable	0.6951
+tapioca	vegetable	0.5834
+tarragon	vegetable	0.6363
+tart	spice	0.8096
+thyme	vegetable	0.6578
+tilapia	meat	0.6456
+tofu	other	0.0000
+tomatillo	vegetable	0.5267
+tomato	other	0.0000
+tortillas	vegetable	0.6550
+trout	fruit	0.7476
+tuna	spice	0.7604
+turkey	spice	0.8059
+turnip	vegetable	0.6813
+vanilla	spice	0.8531
+veal	meat	0.7877
+venison	meat	0.6682
+vinegar	vegetable	0.7265
+walnut	nut	0.7605
+wasabi	vegetable	0.7036
+watercress	vegetable	0.6612
+watermelon	fruit	0.7836
+wild rice	grain	0.6372
+yellow squash	vegetable	0.6040
+yogurt	dairy	0.7804
+yuca	nut	0.5635
+zucchini	vegetable	0.7630
