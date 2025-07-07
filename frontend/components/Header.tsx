@@ -1,20 +1,27 @@
-import { Text, View, StyleSheet } from "react-native";
+import GlobalColours from "@/styles/colours";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { useRouter } from "expo-router";
+import { Image, StyleSheet, Text, View } from "react-native";
+
+import companyLogo from "../assets/images/companyLogo.jpg";
+import LinkView from "./LinkView";
 
 export default function Header() {
   const router = useRouter();
 
   return (
     <View style={styles.header}>
-      <Text style={styles.title} onPress={() => router.push("/home")}>
-        Let Me Cook
-      </Text>
+      <LinkView href="/home" style={styles.logoAndTitle}>
+        <Image source={companyLogo} style={styles.logo}/>
+        <Text style={styles.title}>
+          Let Me Cook
+        </Text>      
+      </LinkView>
       <Ionicons
         onPress={() => router.push("/profile")}
         name="person-circle"
-        size={24}
-        color="black"
+        size={34}
+        color= "beige"
       />
     </View>
   );
@@ -26,13 +33,28 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "space-between",
     padding: 14,
-    backgroundColor: "#fff",
+    backgroundColor: GlobalColours.green,
   },
   title: {
+    position: "absolute",
+    top: 10,
+    left: 60,
     fontSize: 20,
     fontWeight: "bold",
+    color: GlobalColours.white,
+    backgroundColor: "transparent", // Optional: for overlay effect
+    width: "auto",
   },
   iconButton: {
     padding: 10,
+  },
+  logo: {
+    width: 70,
+    height: 70,
+  },
+  logoAndTitle: {
+    width: 100,
+    height: 60,
+    position: "relative",
   },
 });

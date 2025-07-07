@@ -1,7 +1,9 @@
-import { Stack } from "expo-router";
 import Header from "@/components/Header";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { Stack } from "expo-router";
 import { StyleSheet } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+
+import GlobalColours from '../styles/colours';
 
 export default function RootLayout() {
   return (
@@ -24,6 +26,6 @@ const styles = StyleSheet.create({
   areaView: {
     flex: 1,
     // This is the colour of top and bottom
-    backgroundColor: "white",
+    backgroundColor: GlobalColours.green,
   },
 });

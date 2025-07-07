@@ -1,8 +1,8 @@
-import { View, StyleSheet, Text, FlatList, Image } from "react-native";
-import Fonts from "../styles/fonts";
-import GlobalColours from "../styles/colours";
 import { Recipe } from "@/api/types";
 import LinkView from "@/components/LinkView";
+import Ionicons from "@expo/vector-icons/Ionicons";
+import { FlatList, Image, StyleSheet, Text, View } from "react-native";
+import GlobalColours from "../styles/colours";
 
 const DUMMY_DATA: Recipe[] = [
   {
@@ -100,21 +100,26 @@ export default function Home() {
       <HorizontalScrollRecipes heading="Recent" recipes={DUMMY_DATA} />
 
       <LinkView
-        style={[styles.button, { backgroundColor: GlobalColours.beige }]}
+        style={[styles.button, { backgroundColor: GlobalColours.darkGreen }]}
         href="/pantry"
       >
+        <Ionicons
+          name="person-circle"
+          size={34}
+          color= "beige"
+        />
         <Text style={styles.buttonText}>Pantry</Text>
       </LinkView>
 
       <LinkView
-        style={[styles.button, { backgroundColor: GlobalColours.beige }]}
+        style={[styles.button, { backgroundColor: GlobalColours.darkGreen }]}
         href="/scan"
       >
         <Text style={styles.buttonText}>Scan</Text>
       </LinkView>
 
       <LinkView
-        style={[styles.button, { backgroundColor: GlobalColours.beige }]}
+        style={[styles.button, { backgroundColor: GlobalColours.darkGreen }]}
         href="/find"
       >
         <Text style={styles.buttonText}>Find</Text>
@@ -132,12 +137,13 @@ const styles = StyleSheet.create({
     padding: 20,
   },
   button: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
     width: "100%",
     padding: 15,
     marginVertical: 10,
     borderRadius: 8,
-    alignItems: "center",
-    // justifyContent: "center",
   },
   buttonText: {
     color: GlobalColours.green,
