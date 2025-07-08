@@ -38,7 +38,7 @@ const styles = StyleSheet.create({
     backgroundColor: GlobalColours.green,
   },
   title: {
-    fontSize: 20,
+    fontSize: 24,
     fontWeight: "bold",
     color: GlobalColours.white,
     backgroundColor: "transparent",
@@ -50,7 +50,7 @@ const styles = StyleSheet.create({
     height: 70,
   },
   logoAndTitle: {
-    width: 70,
+    width: 75,
     position: "relative",
     flexDirection: 'row',
     alignItems: 'center',
