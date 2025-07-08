@@ -80,13 +80,13 @@ export default function Pantry() {
       <ScrollView ref={scrollViewRef} style={{ marginTop: 20 }} contentContainerStyle={{ paddingBottom: 40 }} >
         <View style={styles.contentsContainer}>
           {foodGroups.map(({ name, quantity, section }) => (
-            <TouchableOpacity onPress={section}>
+            <TouchableOpacity key={name} onPress={section}>
               <View style={styles.contentsBlock}>
                 <Text style={styles.sectionText}>{name}</Text>
                 <Text style={styles.sectionQuantityText}>{quantity}</Text>
               </View>
             </TouchableOpacity>
-          ))}          
+          ))}
         </View>
 
         <View 
@@ -100,7 +100,7 @@ export default function Pantry() {
             <Text style={styles.sectionText}>Vegetables</Text>
           </View>
           {vegetables.map(({ name, quantity }) => (
-            <View style={styles.ingredientContents}>
+            <View key={name} style={styles.ingredientContents}>
               <Text style={styles.ingredientText}>{name}</Text>
               <View style={styles.rightDisplay}>
                 <Text style={styles.quantityText}>{quantity}</Text>
@@ -123,7 +123,7 @@ export default function Pantry() {
             <Text style={styles.sectionText}>Fruit</Text>
           </View>
           {fruits.map(({ name, quantity }) => (
-            <View style={styles.ingredientContents}>
+            <View key={name} style={styles.ingredientContents}>
               <Text style={styles.ingredientText}>{name}</Text>
               <View style={styles.rightDisplay}>
                 <Text style={styles.quantityText}>{quantity}</Text>

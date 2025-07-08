@@ -103,11 +103,6 @@ export default function Home() {
         style={[styles.button, { backgroundColor: GlobalColours.darkGreen }]}
         href="/pantry"
       >
-        <Ionicons
-          name="person-circle"
-          size={34}
-          color= "beige"
-        />
         <Text style={styles.buttonText}>Pantry</Text>
       </LinkView>
 
@@ -131,8 +126,6 @@ export default function Home() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    // justifyContent: "center",
-    // alignItems: "center",
     backgroundColor: GlobalColours.beige,
     padding: 20,
   },
@@ -141,13 +134,13 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     width: "100%",
-    padding: 15,
+    padding: 12,
     marginVertical: 10,
     borderRadius: 8,
   },
   buttonText: {
     color: GlobalColours.green,
-    fontSize: 16,
+    fontSize: 18,
     fontWeight: "600",
   },
   heading: {
