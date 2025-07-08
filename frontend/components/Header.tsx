@@ -29,6 +29,8 @@ export default function Header() {
 
 const styles = StyleSheet.create({
   header: {
+    width: '95%',
+    alignSelf: 'center',
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
@@ -36,25 +38,22 @@ const styles = StyleSheet.create({
     backgroundColor: GlobalColours.green,
   },
   title: {
-    position: "absolute",
-    top: 10,
-    left: 60,
     fontSize: 20,
     fontWeight: "bold",
     color: GlobalColours.white,
-    backgroundColor: "transparent", // Optional: for overlay effect
+    backgroundColor: "transparent",
     width: "auto",
-  },
-  iconButton: {
-    padding: 10,
+    textAlign: 'center',
   },
   logo: {
     width: 70,
     height: 70,
   },
   logoAndTitle: {
-    width: 100,
-    height: 60,
+    width: 70,
     position: "relative",
+    flexDirection: 'row',
+    alignItems: 'center',
+    alignSelf: 'center',
   },
 });
