@@ -1,8 +1,6 @@
 import { useLocalSearchParams } from "expo-router";
 import { Text, View, StyleSheet, Image, FlatList, Button } from "react-native";
 
-import recipeImage from "../../assets/images/recipe_images/rawEggRecipeImg.png";
-
 import Fonts from "../../styles/fonts";
 import GlobalColours from "../../styles/colours";
 import { RecipeFull } from "@/api/types";
@@ -19,7 +17,20 @@ const DUMMY_DATA: RecipeFull = {
     "https://www.australianeggs.org.au/assets/tiles/eggs-on-plate__FocusFillWyIwLjAwIiwiMC4wMCIsMTIwMCw2Mjhd.png",
   ingredients: [{ name: "Egg", quantity: 1 }],
   description: "A simple recipe for a raw egg dish.",
-  instructions: "Crack the egg into a bowl. Enjoy the raw egg.",
+  instructions: ["Crack the egg into a bowl.", "Enjoy the raw egg."],
+};
+
+const getDifficultyStyle = (difficulty: string) => {
+  switch (difficulty.toLowerCase()) {
+    case 'easy':
+      return styles.easy;
+    case 'medium':
+      return styles.medium;
+    case 'hard':
+      return styles.hard;
+    default:
+      return styles.default;
+  }
 };
 
 export default function RecipePage() {
@@ -28,9 +39,25 @@ export default function RecipePage() {
 
   return (
     <View style={styles.container}>
-      <Image source={recipeImage} style={{ width: 200, height: 200 }} />
+      <Image source={{ uri: recipe.image }} style={styles.recipeImage} />
 
       <Text style={styles.heading}>{recipe.name}</Text>
+
+      <View style={styles.recipeMainInfo}>
+        <Text style={[styles.difficultyText, getDifficultyStyle(recipe.difficulty)]}>
+          {recipe.difficulty}
+        </Text>
+        <Text>{recipe.cuisine}</Text>
+        <Text>Cook time: {recipe.cooking_time} min</Text>
+      </View>
+
+      <View style={styles.recipeInfo}>
+        <Text>Calories: {recipe.calories}</Text>
+        <Text>Cookware: {recipe.cookware}</Text>
+      </View>
+
+      <Text style={styles.heading}>Description</Text>
+      <Text>{recipe.description}</Text>
 
       <Text style={styles.heading}>Ingredients</Text>
       <View>
@@ -38,14 +65,22 @@ export default function RecipePage() {
           data={recipe.ingredients}
           keyExtractor={(item) => item.name}
           renderItem={(item) => (
-            <Text>
-              {item.item.name} x{item.item.quantity}
-            </Text>
+            <View style={styles.bulletRow}>
+              <View style={styles.bulletPoint}/>
+              <Text>{item.item.name} x{item.item.quantity}</Text>
+            </View>
           )}
         />
       </View>
+
       <Text style={styles.heading}>Directions</Text>
-      <Text>{recipe.instructions}</Text>
+      <View>
+        {recipe.instructions.map((step, index) => (
+          <View key={index}>
+            <Text>{index + 1}. {step}</Text>
+          </View>
+        ))}
+      </View>
 
       <Button title="Finished!" />
     </View>
@@ -56,11 +91,71 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: GlobalColours.lightGreen,
-    padding: 10,
+    padding: 20,
+    width: '90%',
+    alignSelf: 'center',
+    borderRadius: 16,
   },
   heading: {
     fontFamily: Fonts.titleBold,
     fontSize: 24,
     marginBottom: 10,
+  },
+  recipeImage: {
+    height: 200, 
+    width: 300,
+    resizeMode: 'contain',
+    alignSelf: 'center',
+  },
+  difficultyText: {
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+    borderRadius: 16,
+    fontSize: 14,
+    fontWeight: '600',
+    overflow: 'hidden',
+    alignSelf: 'flex-start',
+  },
+  easy: {
+    backgroundColor: '#e6f7e0',
+    color: '#2e7d32',
+  },
+  medium: {
+    backgroundColor: '#fff3e0',
+    color: '#ff6d00',
+  },
+  hard: {
+    backgroundColor: '#ffebee',
+    color: '#c62828',
+  },
+  default: {
+    backgroundColor: '#f5f5f5',
+    color: '#212121',
+  },
+  recipeMainInfo: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    width: '90%',
+    alignItems: 'center',
+    alignSelf: 'center',
+  },
+  recipeInfo: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    width: '70%',
+    alignItems: 'center',
+    alignSelf: 'center',
+  },
+  bulletRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: 4,
+  },
+  bulletPoint: {
+    width: 6,
+    height: 6,
+    borderRadius: 3,
+    backgroundColor: 'black',
+    marginRight: 8,
   },
 });

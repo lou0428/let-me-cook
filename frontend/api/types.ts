@@ -28,7 +28,7 @@ export interface Recipe {
 export interface RecipeFull extends Recipe {
   ingredients: Ingredient[];
   description: string;
-  instructions: string;
+  instructions: string[];
 }
 
 export interface Appliance {
