@@ -1,11 +1,10 @@
-import { StyleSheet, ScrollView, View, FlatList } from "react-native";
-import { useState } from "react";
-import RangeSlider from "react-native-sticky-range-slider";
+import { Recipe } from "@/api/types";
+import ButtonModal from "@/components/ButtonModal";
 import MultiDropdown from "@/components/MultiDropdown";
 import RecipeCard from "@/components/RecipeCard";
-import ButtonModal from "@/components/ButtonModal";
-import { Recipe } from "@/api/types";
 import Slider from "@/components/Slider";
+import { useState } from "react";
+import { FlatList, ScrollView, View } from "react-native";
 
 const CUISINES = [
   "Italian",
@@ -29,9 +28,9 @@ const DUMMY_DATA: Recipe[] = [
       "https://www.australianeggs.org.au/assets/tiles/eggs-on-plate__FocusFillWyIwLjAwIiwiMC4wMCIsMTIwMCw2Mjhd.png",
   },
   {
-    name: "Raw Egg",
+    name: "Pasta",
     id: "2",
-    cuisine: "French",
+    cuisine: "Italian",
     calories: 100,
     cookware: 2,
     difficulty: "Easy",
@@ -105,6 +104,22 @@ export default function Find() {
   const [minTime, setMinTime] = useState(0);
   const [maxTime, setMaxTime] = useState(180);
 
+  // Map difficulty string to a number for filtering
+  const difficultyMap: { [key: string]: number } = { "Easy": 0, "Medium": 1, "Hard": 2 };
+
+  console.log("Selected cuisines:", cuisines);
+
+  // Filter recipes based on selected filters
+  const filteredRecipes = DUMMY_DATA.filter(recipe =>
+    (cuisines.length === 0 || cuisines.includes(recipe.cuisine)) &&
+    difficultyMap[recipe.difficulty] >= minDifficulty &&
+    difficultyMap[recipe.difficulty] <= maxDifficulty &&
+    recipe.calories >= minCalories &&
+    recipe.calories <= maxCalories &&
+    recipe.cooking_time >= minTime &&
+    recipe.cooking_time <= maxTime
+  );
+
   return (
     <View style={{ padding: 10 }}>
       <ScrollView horizontal>
@@ -151,7 +166,7 @@ export default function Find() {
       </ScrollView>
 
       <FlatList
-        data={DUMMY_DATA}
+        data={filteredRecipes}
         keyExtractor={(r) => r.id}
         renderItem={({ item }) => <RecipeCard recipe={item} />}
       />

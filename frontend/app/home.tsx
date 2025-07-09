@@ -107,6 +107,7 @@ export default function Home() {
             name="nutrition"
             size={34}
             color= "beige"
+            paddingRight= {5}
         />
         <Text style={styles.buttonText}>Pantry</Text>
       </LinkView>
@@ -119,6 +120,7 @@ export default function Home() {
             name="camera"
             size={34}
             color= "beige"
+            paddingRight= {5}
         />
         <Text style={styles.buttonText}>Scan</Text>
       </LinkView>
@@ -131,6 +133,7 @@ export default function Home() {
             name="search"
             size={34}
             color= "beige"
+            paddingRight= {5}
         />
         <Text style={styles.buttonText}>Find</Text>
       </LinkView>
@@ -154,7 +157,7 @@ const styles = StyleSheet.create({
     borderRadius: 8,
   },
   buttonText: {
-    color: GlobalColours.green,
+    color: GlobalColours.beige,
     fontSize: 18,
     fontWeight: "600",
   },
