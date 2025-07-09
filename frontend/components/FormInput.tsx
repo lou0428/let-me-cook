@@ -1,5 +1,12 @@
 import { FormikProps, FormikValues } from "formik";
-import { StyleSheet, TextInput, TextInputProps } from "react-native";
+import { Button, StyleSheet, TextInput, TextInputProps } from "react-native";
+
+export function nonEmpty(values: object) {
+  return Object.entries(values).reduce(
+    (prev, [k, v]) => (v ? prev : { ...prev, [k]: `${k} is required` }),
+    {},
+  );
+}
 
 interface FormInputProps<T extends FormikValues> extends TextInputProps {
   name: keyof T;
@@ -52,6 +59,25 @@ export function PasswordInput<T extends FormikValues>({ form }: InputProps<T>) {
     />
   );
 }
+
+interface SubmitProps<T extends FormikValues> extends InputProps<T> {
+  children: string;
+}
+
+export function Submit<T extends FormikValues>({
+  form,
+  children,
+}: SubmitProps<T>) {
+  return (
+    <Button
+      //@ts-ignore the type of handleSubmit is not what it says
+      onPress={form.handleSubmit}
+      title={children}
+      disabled={form.isSubmitting || !form.isValid}
+    />
+  );
+}
+
 const styles = StyleSheet.create({
   input: {
     color: "black",
