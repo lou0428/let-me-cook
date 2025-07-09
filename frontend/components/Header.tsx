@@ -20,7 +20,7 @@ export default function Header() {
       <Ionicons
         onPress={() => router.push("/profile")}
         name="person-circle"
-        size={34}
+        size={48}
         color= "beige"
       />
     </View>

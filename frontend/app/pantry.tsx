@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { View, Text, TextInput, TouchableOpacity, ScrollView, StyleSheet } from "react-native";
+import { View, Text, Modal, TextInput, TouchableOpacity, ScrollView, StyleSheet } from "react-native";
 
 import Fonts from '../styles/fonts';
 import GlobalColours from '../styles/colours';
