@@ -103,6 +103,11 @@ export default function Home() {
         style={[styles.button, { backgroundColor: GlobalColours.darkGreen }]}
         href="/pantry"
       >
+        <Ionicons
+            name="nutrition"
+            size={34}
+            color= "beige"
+        />
         <Text style={styles.buttonText}>Pantry</Text>
       </LinkView>
 
@@ -110,6 +115,11 @@ export default function Home() {
         style={[styles.button, { backgroundColor: GlobalColours.darkGreen }]}
         href="/scan"
       >
+        <Ionicons
+            name="camera"
+            size={34}
+            color= "beige"
+        />
         <Text style={styles.buttonText}>Scan</Text>
       </LinkView>
 
@@ -117,6 +127,11 @@ export default function Home() {
         style={[styles.button, { backgroundColor: GlobalColours.darkGreen }]}
         href="/find"
       >
+        <Ionicons
+            name="search"
+            size={34}
+            color= "beige"
+        />
         <Text style={styles.buttonText}>Find</Text>
       </LinkView>
     </View>
