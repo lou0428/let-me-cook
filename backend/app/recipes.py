@@ -2,8 +2,15 @@ from flask import Blueprint, jsonify, request, redirect, make_response
 from middleware import verify_session_token
 import search_util
 import db_util
+# import fuzzywuzzy
 
 recipes = Blueprint('recipes', __name__)
+
+def difficulty_distance(difficulty1, difficulty2):
+    """Calculate the distance between two difficulties."""
+    difficulties = ['easy', 'medium', 'hard']
+    return abs(difficulties.index(difficulty1) - difficulties.index(difficulty2))
+
 
 @recipes.route('/search', methods=['GET'])
 @verify_session_token()
@@ -33,13 +40,13 @@ def search_recipes():
         recipes = []
         for recipe_id, missing_count in results:
             cur.execute('''
-                SELECT name, cuisine, calories, difficulty, cookware_count FROM recipes WHERE id = ?
+                SELECT id, cuisine, calories, difficulty, cookware_count FROM recipes WHERE id = ?
             ''', (recipe_id,))
             recipe = cur.fetchone()
             if recipe:
                 recipes.append({
                     'id': recipe_id,
-                    'name': recipe[0],
+                    'name': recipe_id,
                     'cuisine': recipe[1],
                     'calories': recipe[2],
                     'difficulty': recipe[3],
@@ -48,22 +55,60 @@ def search_recipes():
                 })
 
         # Fine tune for additional filteres (results only contains recipes that match the pantry items)
+        # if cuisine:
+        #     recipes = [r for r in recipes if r['cuisine'] == cuisine]
+        # if min_calories is not None:
+        #     recipes = [r for r in recipes if r['calories'] >= min_calories]
+        # if max_calories is not None:
+        #     recipes = [r for r in recipes if r['calories'] <= max_calories]
+        # if difficulty:
+        #     recipes = [r for r in recipes if r['difficulty'] == difficulty]
+        # if min_cookware is not None:
+        #     recipes = [r for r in recipes if r['cookware_count'] >= min_cookware]
+        # if max_cookware is not None:
+        #     recipes = [r for r in recipes if r['cookware_count'] <= max_cookware]
+
+        # use a score based system, initialise every recipe with a score of 0
+        for recipe in recipes:
+            recipe['score'] = 0
+        
+        # Apply filters and adjust scores
         if cuisine:
-            recipes = [r for r in recipes if r['cuisine'] == cuisine]
+            recipes = [r for r in recipes if r['cuisine'] != cuisine]
+            for r in recipes:
+                r['score'] += 1
+        
         if min_calories is not None:
             recipes = [r for r in recipes if r['calories'] >= min_calories]
+            for r in recipes:
+                # use tanh to adjust the score based on calories (with more penalty for further away from the min_calories)
+                r['score'] += (1 - (r['calories'] - min_calories) / 1000) ** 2
         if max_calories is not None:
             recipes = [r for r in recipes if r['calories'] <= max_calories]
+            for r in recipes:
+                # use tanh to adjust the score based on calories (with more penalty for further away from the max_calories)
+                r['score'] += (1 - (max_calories - r['calories']) / 1000) ** 2
         if difficulty:
-            recipes = [r for r in recipes if r['difficulty'] == difficulty]
+            recipes = [r for r in recipes if r['difficulty'] != difficulty]
+            for r in recipes:
+                r['score'] += difficulty_distance(r['difficulty'], difficulty) * 2
         if min_cookware is not None:
             recipes = [r for r in recipes if r['cookware_count'] >= min_cookware]
+            for r in recipes:
+                # use tanh to adjust the score based on cookware count (with more penalty for further away from the min_cookware)
+                r['score'] += (1 - (r['cookware_count'] - min_cookware) / 10) ** 2
         if max_cookware is not None:
             recipes = [r for r in recipes if r['cookware_count'] <= max_cookware]
+            for r in recipes:
+                # use tanh to adjust the score based on cookware count (with more penalty for further away from the max_cookware)
+                r['score'] += (1 - (max_cookware - r['cookware_count']) / 10) ** 2
         
         # Perform fuzzy search on recipe names if name is provided
         if name:
             pass
+
+        # remove any recipes whos scores are above a certain threshold
+        recipes = [r for r in recipes if r['score'] < 1.5]
 
         if recipes:
             return jsonify(recipes), 200
