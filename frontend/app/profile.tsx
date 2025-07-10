@@ -3,19 +3,14 @@ import { useNavigation } from "@react-navigation/native";
 import React, { useState } from "react";
 import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
-
-import ButtonModal from "./ButtonModal";
-import MultiSelectComponent from "./MultiDropdown";
-import Slider from "./Slider";
-
+import ButtonModal from "@/components/ButtonModal";
+import MultiSelectComponent from "@/components/MultiDropdown";
+import Slider from "@/components/Slider";
 
 
 export default function UserProfile()
 {
   const navigation = useNavigation();
-
-
-
     // Calorie Range
     const [calLow, setCalLow ] = useState(1000);
     const [calHigh, setCalHigh] = useState(4000);
@@ -41,7 +36,6 @@ export default function UserProfile()
             <TouchableOpacity style={styles.ProfileSection}>
                 <View style={{marginLeft:10}}>
                     <Text style={styles.Username}>Klaus</Text>
-                    <Text style={styles.JoinDate}>Date Joined: 23 June 2023</Text>
                 </View>
             </TouchableOpacity>
             
