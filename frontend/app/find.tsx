@@ -1,10 +1,13 @@
 import { Recipe } from "@/api/types";
 import ButtonModal from "@/components/ButtonModal";
+import LinkView from "@/components/LinkView";
 import MultiDropdown from "@/components/MultiDropdown";
 import RecipeCard from "@/components/RecipeCard";
 import Slider from "@/components/Slider";
+import Ionicons from "@expo/vector-icons/Ionicons";
 import { useState } from "react";
-import { FlatList, ScrollView, View } from "react-native";
+import { FlatList, ScrollView, StyleSheet, View } from "react-native";
+import GlobalColours from "../styles/colours";
 
 const CUISINES = [
   "Italian",
@@ -121,8 +124,8 @@ export default function Find() {
   );
 
   return (
-    <View style={{ padding: 10 }}>
-      <ScrollView horizontal>
+    <View style={{ padding: 15 }}>
+      <ScrollView horizontal style={styles.filterButtons}>
         <ButtonModal title="Cuisine">
           <MultiDropdown
             selected={cuisines}
@@ -164,7 +167,18 @@ export default function Find() {
           />
         </ButtonModal>
       </ScrollView>
-
+      <LinkView
+        style={[styles.button, { backgroundColor: GlobalColours.darkGreen }]}
+        href="/pantry"
+      >
+        <Ionicons
+            name="nutrition"
+            size={34}
+            color= "beige"
+            paddingRight= {5}
+        />
+        <Text style={styles.buttonText}>Pantry</Text>
+      </LinkView>
       <FlatList
         data={filteredRecipes}
         keyExtractor={(r) => r.id}
@@ -173,3 +187,19 @@ export default function Find() {
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  filterButtons: {
+    padding: 5,
+  },
+  button: {
+    flexDirection: "column",
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  buttonText: {
+    color: GlobalColours.beige,
+    fontSize: 18,
+    fontWeight: "600",
+  },
+});
