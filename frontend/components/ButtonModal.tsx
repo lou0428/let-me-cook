@@ -1,5 +1,6 @@
+import GlobalColours from "@/styles/colours";
 import { PropsWithChildren, useState } from "react";
-import { StyleSheet, Button, Modal, Text, View, Pressable } from "react-native";
+import { Modal, Pressable, StyleSheet, Text, View } from "react-native";
 
 type Props = PropsWithChildren<{
   title: string;
@@ -13,7 +14,10 @@ export default function ButtonModal({ title, children }: Props) {
 
   return (
     <>
-      <Button title={title} onPress={() => setVisible(true)} />
+      <Pressable style={styles.button} onPress={() => setVisible(true)}>
+        <Text style={styles.text}>{title}</Text>
+      </Pressable>
+
       <Modal
         transparent={true}
         visible={visible}
@@ -39,6 +43,23 @@ export default function ButtonModal({ title, children }: Props) {
 }
 
 const styles = StyleSheet.create({
+  button: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: 5,
+    paddingHorizontal: 10,
+    marginRight: 5,
+    borderRadius: 9,
+    elevation: 3,
+    backgroundColor: GlobalColours.lightGreen,
+  },
+  text: {
+    fontSize: 16,
+    lineHeight: 21,
+    fontWeight: 'bold',
+    letterSpacing: 0.25,
+    color: "black",
+  },
   background: {
     backgroundColor: "rgba(1, 1, 1, 0.2)",
     flex: 1,
@@ -47,11 +68,14 @@ const styles = StyleSheet.create({
   },
   modal: {
     width: "100%",
-    height: "50%",
+    height: "18%",
     backgroundColor: "white",
+    borderRadius: 8,
     padding: 10,
   },
   title: {
     fontSize: 20,
+    textAlign: "center",
+    marginBottom: 20,
   },
 });
