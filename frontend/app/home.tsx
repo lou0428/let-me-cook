@@ -1,8 +1,9 @@
-import { Recipe } from "@/api/types";
+import { Recipe, RecipeResponse } from "@/api/types";
 import LinkView from "@/components/LinkView";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { FlatList, Image, StyleSheet, Text, View } from "react-native";
 import GlobalColours from "../styles/colours";
+import { useGet } from "@/hooks/useApi";
 
 const DUMMY_DATA: Recipe[] = [
   {
@@ -62,6 +63,10 @@ const DUMMY_DATA: Recipe[] = [
   },
 ];
 
+const NO_RECIPES = {
+  recipes: [],
+};
+
 function RecipePreview({ recipe }: { recipe: Recipe }) {
   return (
     <LinkView style={styles.card} href={`/recipe/${recipe.id}`}>
@@ -73,18 +78,31 @@ function RecipePreview({ recipe }: { recipe: Recipe }) {
 
 interface HorizontalScrollRecipesProps {
   heading: string;
-  recipes: Recipe[];
+  recipeEndpoint: string;
 }
 
 function HorizontalScrollRecipes({
   heading,
-  recipes,
+  recipeEndpoint,
 }: HorizontalScrollRecipesProps) {
+  const { data, loading, error } = useGet<RecipeResponse>(
+    recipeEndpoint,
+    NO_RECIPES,
+  );
+
+  if (loading) {
+    return <Text>Loading...</Text>;
+  }
+
+  if (error) {
+    return <Text>Error: {error}</Text>;
+  }
+
   return (
     <View>
       <Text style={styles.heading}>{heading}</Text>
       <FlatList
-        data={recipes}
+        data={data.recipes}
         keyExtractor={(r) => r.id}
         renderItem={(r) => <RecipePreview recipe={r.item} />}
         horizontal={true}
@@ -96,18 +114,24 @@ function HorizontalScrollRecipes({
 export default function Home() {
   return (
     <View style={styles.container}>
-      <HorizontalScrollRecipes heading="Suggested" recipes={DUMMY_DATA} />
-      <HorizontalScrollRecipes heading="Recent" recipes={DUMMY_DATA} />
+      <HorizontalScrollRecipes
+        heading="Suggested"
+        recipeEndpoint="/recipes/recommendations"
+      />
+      <HorizontalScrollRecipes
+        heading="Recent"
+        recipeEndpoint="/recipes/recent"
+      />
 
       <LinkView
         style={[styles.button, { backgroundColor: GlobalColours.darkGreen }]}
         href="/pantry"
       >
         <Ionicons
-            name="nutrition"
-            size={26}
-            color={GlobalColours.lightGreen}
-            style={styles.buttonIcon}
+          name="nutrition"
+          size={26}
+          color={GlobalColours.lightGreen}
+          style={styles.buttonIcon}
         />
         <Text style={styles.buttonText}>Pantry</Text>
       </LinkView>
@@ -117,10 +141,10 @@ export default function Home() {
         href="/scan"
       >
         <Ionicons
-            name="camera"
-            size={26}
-            color={GlobalColours.lightGreen}
-            style={styles.buttonIcon}
+          name="camera"
+          size={26}
+          color={GlobalColours.lightGreen}
+          style={styles.buttonIcon}
         />
         <Text style={styles.buttonText}>Scan</Text>
       </LinkView>
@@ -130,10 +154,10 @@ export default function Home() {
         href="/find"
       >
         <Ionicons
-            name="search"
-            size={26}
-            color={GlobalColours.lightGreen}
-            style={styles.buttonIcon}
+          name="search"
+          size={26}
+          color={GlobalColours.lightGreen}
+          style={styles.buttonIcon}
         />
         <Text style={styles.buttonText}>Find</Text>
       </LinkView>

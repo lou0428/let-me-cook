@@ -19,6 +19,7 @@ export default function Index() {
   const { setUuid } = useContext(GlobalContext);
   const apiLogin = useApi<User, LoginResponse>("/auth/login", "POST");
 
+  // TODO: log the user out if the session token is invalid
   // TODO: Add loading screen so user doesn't see login page temporarily
   useEffect(() => {
     getItemAsync("session_token").then((token) => {

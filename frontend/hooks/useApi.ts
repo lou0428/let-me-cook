@@ -8,6 +8,7 @@ function useApiGeneral<T extends object | undefined, R>(
   method: Method,
 ) {
   const { uuid } = useContext(GlobalContext);
+  console.log(uuid);
   return (body: T) => apiRequest<R>(endpoint, method, uuid, body);
 }
 
