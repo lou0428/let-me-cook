@@ -1,7 +1,7 @@
 // Base URL for the main (not CV) backend
 const API_BASE_URL = "http://let-me-cook.trussable.xyz:5151/v1";
 
-type Method = "GET" | "POST" | "PATCH" | "DELETE";
+export type Method = "GET" | "POST" | "PATCH" | "DELETE";
 
 /**
  * Make an API request to the Storypath API.
@@ -13,17 +13,17 @@ type Method = "GET" | "POST" | "PATCH" | "DELETE";
  * @returns The response from the API.
  * @throws An error if the HTTP response is not OK.
  */
-async function apiRequest(
+export async function apiRequest<T>(
   endpoint: string,
   method: Method,
-  uuid: string,
+  uuid?: string,
   body?: object,
-) {
+): Promise<T> {
   const options = {
     method,
     headers: {
       "Content-Type": "application/json", // Indicate that we are sending JSON data
-      Authorization: `Bearer ${uuid}`,
+      ...(uuid ? { Authorization: `Bearer ${uuid}` } : {}), // Include if given
     },
     body: body ? JSON.stringify(body) : null,
   };
@@ -32,13 +32,11 @@ async function apiRequest(
   const response = await fetch(`${API_BASE_URL}${endpoint}`, options);
 
   if (!response.ok) {
-    const info = await response.json();
-    throw new Error(
-      `HTTP error ${response.status}: ${info.message}. ${info.hint || ""}`,
-    );
+    const info = await response.text();
+    throw new Error(`HTTP error ${response.status}: ${info}`);
   }
 
-  return response;
+  return await response.json();
 }
 
 /**

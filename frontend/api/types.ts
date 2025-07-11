@@ -36,3 +36,7 @@ export interface Appliance {
   name: string;
   type: string;
 }
+
+export interface LoginResponse {
+  session_token: string;
+}

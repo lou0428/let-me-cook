@@ -18,7 +18,7 @@ bin-release/
 # information for Eclipse / Flash Builder.
 
 
-backend/config.ini
+backend/config_old.ini
 backend/app/__pycache__/
 .DS_Store
 cv-backend/app/__pycache__/
@@ -29,3 +29,5 @@ cv-backend/app/__pycache__/
 backend/recipes.db
 
 **/ios
+backend/let_me_cook_ai.db
+backend/recipes_analysis.db

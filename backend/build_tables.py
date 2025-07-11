@@ -1,4 +1,5 @@
 import db_util
+import sqlite3
 
 conn, cur = db_util.request_curcon()
 
@@ -123,5 +124,39 @@ CREATE TABLE IF NOT EXISTS pantry (
 );''')
 
 conn.commit()
+
+
+# load recipe analysis data from the recipe_analysis table in recipe_analysis.db file
+cur.execute('''
+CREATE TABLE IF NOT EXISTS recipe_analysis (
+    recipe_id TEXT PRIMARY KEY,
+    cuisine TEXT,
+    difficulty TEXT,
+    cookware_count INTEGER,
+    estimated_time INTEGER,
+    ingredients TEXT,
+    instructions TEXT,
+    description TEXT
+);''')
+
+conn.commit()
+
+# load the data from the recipe_analysis.db file
+recipe_analysis_conn = sqlite3.connect('recipes_analysis.db')
+recipe_analysis_cur = recipe_analysis_conn.cursor()
+recipe_analysis_cur.execute('SELECT * FROM recipe_analysis')
+recipe_analysis_data = recipe_analysis_cur.fetchall()
+
+for row in recipe_analysis_data:
+    cur.execute('''
+    INSERT OR IGNORE INTO recipe_analysis (recipe_id, cuisine, difficulty, cookware_count, estimated_time, ingredients, instructions, description)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+    ''', row)
+conn.commit()
+
+# Clean up
+recipe_analysis_cur.close()
+recipe_analysis_conn.close()
+
 
 db_util.retire_cursor(conn, cur)

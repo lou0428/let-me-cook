@@ -1,15 +1,38 @@
 import { Link, useRouter } from "expo-router";
-import { Text, View, Button } from "react-native";
+import { Text, View } from "react-native";
 import { Formik } from "formik";
-import { EmailInput, PasswordInput } from "@/components/FormInput";
-import { User } from "@/api/types";
+import {
+  EmailInput,
+  nonEmpty,
+  PasswordInput,
+  Submit,
+} from "@/components/FormInput";
+import { LoginResponse, User } from "@/api/types";
+import { useApi } from "@/hooks/useApi";
+import { useContext, useEffect } from "react";
+import { GlobalContext } from "@/context/global";
+import { getItemAsync, setItemAsync } from "expo-secure-store";
 
 /** Login page */
 export default function Index() {
   const router = useRouter();
+  const { setUuid } = useContext(GlobalContext);
+  const apiLogin = useApi<User, LoginResponse>("/auth/login", "POST");
 
-  function handleLogin(values: User) {
-    console.log(values);
+  // TODO: Add loading screen so user doesn't see login page temporarily
+  useEffect(() => {
+    getItemAsync("session_token").then((token) => {
+      if (token) {
+        setUuid(token);
+        router.replace("/home");
+      }
+    });
+  }, []);
+
+  async function handleLogin(values: User) {
+    const { session_token } = await apiLogin(values);
+    setUuid(session_token);
+    setItemAsync("session_token", session_token);
     router.replace("/home");
   }
 
@@ -28,17 +51,13 @@ export default function Index() {
       <Formik
         onSubmit={handleLogin}
         initialValues={{ email: "", password: "" }}
+        validate={nonEmpty}
       >
         {(form) => (
           <>
             <EmailInput form={form} />
             <PasswordInput form={form} />
-
-            <Button
-              //@ts-ignore the type of handleSubmit is not what it says
-              onPress={form.handleSubmit}
-              title="Login"
-            />
+            <Submit form={form}>Login</Submit>
           </>
         )}
       </Formik>

@@ -105,9 +105,9 @@ export default function Home() {
       >
         <Ionicons
             name="nutrition"
-            size={34}
-            color= "beige"
-            paddingRight= {5}
+            size={26}
+            color={GlobalColours.lightGreen}
+            style={styles.buttonIcon}
         />
         <Text style={styles.buttonText}>Pantry</Text>
       </LinkView>
@@ -118,9 +118,9 @@ export default function Home() {
       >
         <Ionicons
             name="camera"
-            size={34}
-            color= "beige"
-            paddingRight= {5}
+            size={26}
+            color={GlobalColours.lightGreen}
+            style={styles.buttonIcon}
         />
         <Text style={styles.buttonText}>Scan</Text>
       </LinkView>
@@ -131,9 +131,9 @@ export default function Home() {
       >
         <Ionicons
             name="search"
-            size={34}
-            color= "beige"
-            paddingRight= {5}
+            size={26}
+            color={GlobalColours.lightGreen}
+            style={styles.buttonIcon}
         />
         <Text style={styles.buttonText}>Find</Text>
       </LinkView>
@@ -152,13 +152,13 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     width: "100%",
-    padding: 12,
+    padding: 10,
     marginVertical: 10,
     borderRadius: 8,
   },
   buttonText: {
-    color: GlobalColours.beige,
-    fontSize: 18,
+    color: GlobalColours.green,
+    fontSize: 20,
     fontWeight: "600",
   },
   heading: {
@@ -179,5 +179,8 @@ const styles = StyleSheet.create({
   previewText: {
     width: "100%",
     textAlign: "center",
+  },
+  buttonIcon: {
+    marginRight: 10,
   },
 });

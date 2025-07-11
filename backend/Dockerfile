@@ -15,6 +15,8 @@ RUN pip install --no-cache-dir -r requirements.txt
 # Download the recipes db file
 RUN curl -o recipes.db http://minios3.trussable.xyz/let-me-cook-ai/recipes.db
 
+RUN curl -o let_me_cook_ai.db http://minios3.trussable.xyz/let-me-cook-ai/let_me_cook_ai.db
+
 EXPOSE 5151
 
 # Run run.py

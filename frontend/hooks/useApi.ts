@@ -1,8 +1,17 @@
 // NOTE: I just copied this from an assignment so we probably need to change it
 
-import { useCallback, useState } from "react";
-import { read } from "../api/api";
+import { useCallback, useContext, useState } from "react";
+import { apiRequest, Method, read } from "../api/api";
 import { useFocusEffect } from "expo-router";
+import { GlobalContext } from "@/context/global";
+
+export function useApi<T extends object | undefined, R>(
+  endpoint: string,
+  method: Method,
+) {
+  const { uuid } = useContext(GlobalContext);
+  return (body: T) => apiRequest<R>(endpoint, method, uuid, body);
+}
 
 /**
  * An error that occurred when trying to fetch data from the API.
@@ -26,7 +35,7 @@ export interface FetchError {
  * @param dependencies The dependencies to watch for changes to refresh the data.
  * @returns The data and a function to refresh the data.
  */
-function useApi<T>(
+function useApi2<T>(
   apiCall: () => Promise<T>,
   fallbackData: T,
   endpoint: string,

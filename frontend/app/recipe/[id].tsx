@@ -47,13 +47,13 @@ export default function RecipePage() {
         <Text style={[styles.difficultyText, getDifficultyStyle(recipe.difficulty)]}>
           {recipe.difficulty}
         </Text>
-        <Text>{recipe.cuisine}</Text>
-        <Text>Cook time: {recipe.cooking_time} min</Text>
+        <Text style={styles.infoText}>{recipe.cuisine}</Text>
+        <Text style={styles.infoText}>Cook time: {recipe.cooking_time} min</Text>
       </View>
 
       <View style={styles.recipeInfo}>
-        <Text>Calories: {recipe.calories}</Text>
-        <Text>Cookware: {recipe.cookware}</Text>
+        <Text style={styles.infoText}>Calories: {recipe.calories}</Text>
+        <Text style={styles.infoText}>Cookware: {recipe.cookware}</Text>
       </View>
 
       <Text style={styles.heading}>Description</Text>
@@ -115,6 +115,7 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     overflow: 'hidden',
     alignSelf: 'flex-start',
+    marginRight: 10,
   },
   easy: {
     backgroundColor: '#e6f7e0',
@@ -132,19 +133,25 @@ const styles = StyleSheet.create({
     backgroundColor: '#f5f5f5',
     color: '#212121',
   },
+  infoText: {
+    marginRight: 10,
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+    borderRadius: 16,
+    fontSize: 14,
+    fontWeight: '600',
+    overflow: 'hidden',
+    alignSelf: 'flex-start',
+    backgroundColor: GlobalColours.green,
+    color: GlobalColours.white,
+  },
   recipeMainInfo: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
-    width: '90%',
-    alignItems: 'center',
-    alignSelf: 'center',
   },
   recipeInfo: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
-    width: '70%',
-    alignItems: 'center',
-    alignSelf: 'center',
+    marginTop: 8,
+    marginBottom: 10,
   },
   bulletRow: {
     flexDirection: 'row',

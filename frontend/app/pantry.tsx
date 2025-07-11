@@ -1,9 +1,15 @@
 import React, { useRef, useState } from 'react';
 import { View, Text, TextInput, TouchableOpacity, ScrollView, StyleSheet } from "react-native";
 
+import PopupModal from "@/components/PopupModal";
 import Fonts from '../styles/fonts';
 import GlobalColours from '../styles/colours';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
+
+interface Vegetable {
+  name: string;
+  quantity: number;
+}
 
 export default function Pantry() {
   const scrollViewRef = useRef<ScrollView | null>(null);
@@ -40,21 +46,64 @@ export default function Pantry() {
     });
   };
 
-  const foodGroups = [
-    { name: 'Vegetable', quantity: 17, section: handleScrollToVegetable }, 
-    { name: 'Fruit', quantity: 3, section: handleScrollToFruit }, 
-    { name: 'Dairy', quantity: 4, section: handleScrollToDairy}, 
-    { name: 'Grains', quantity: 4, section: handleScrollToGrains },
-  ]
-
-  const vegetables = [
+  const [vegetables, setVegetables] = useState<Vegetable[]>([
     { name: 'Cabbage', quantity: 3 },
     { name: 'Tomato', quantity: 2 },
     { name: 'Eggplant', quantity: 1 },
     { name: 'Carrot', quantity: 4 },
     { name: 'Corn', quantity: 2 },
     { name: 'Peas', quantity: 5 },
-  ];
+  ]);
+
+  const [isModalVisible, setIsModalVisible] = useState(false);
+  const [currentVegetable, setCurrentVegetable] = useState<Vegetable | null>(null);
+  const [newQuantity, setNewQuantity] = useState('');
+  const [inputError, setInputError] = useState<string | null>(null);
+
+  const handleEditClick = (vegetable: Vegetable) => {
+    setCurrentVegetable(vegetable);
+    setNewQuantity(vegetable.quantity.toString());
+    setIsModalVisible(true);
+  };
+
+  const validateQuantity = (value: string) => {
+    const num = parseInt(value);
+    if (isNaN(num)) {
+      setInputError('Please enter a valid number');
+      return false;
+    }
+    if (num < 0) {
+      setInputError('Quantity cannot be negative');
+      return false;
+    }
+    setInputError(null);
+    return true;
+  };
+
+  const handleSave = () => {
+    if (!currentVegetable) return;
+    if (!validateQuantity(newQuantity)) {
+      return;
+    }
+
+    setVegetables(vegetables.map(item => 
+      item.name === currentVegetable.name 
+        ? { ...item, quantity: parseInt(newQuantity) || 0 }
+        : item
+    ));
+    setIsModalVisible(false);
+  };
+
+  const handleCancel = () => {
+    setIsModalVisible(false);
+  };
+
+  const foodGroups = [
+    { name: 'Vegetable', quantity: 17, section: handleScrollToVegetable }, 
+    { name: 'Fruit', quantity: 3, section: handleScrollToFruit }, 
+    { name: 'Dairy', quantity: 4, section: handleScrollToDairy}, 
+    { name: 'Grains', quantity: 4, section: handleScrollToGrains },
+  ]
 
   const fruits = [
     { name: 'Pineapple', quantity: 1}, 
@@ -104,12 +153,51 @@ export default function Pantry() {
               <Text style={styles.ingredientText}>{name}</Text>
               <View style={styles.rightDisplay}>
                 <Text style={styles.quantityText}>{quantity}</Text>
-                <TouchableOpacity>
+                <TouchableOpacity onPress={() => handleEditClick({ name, quantity })}>
                   <MaterialIcons name="edit" size={22} color={GlobalColours.darkGreen} />
                 </TouchableOpacity>
               </View>
             </View>
           ))}
+
+          <PopupModal
+            title="Edit Item"
+            visible={isModalVisible}
+            onClose={() => setIsModalVisible(false)}
+          >
+            <View>
+              <View>
+                <Text>
+                  Edit {currentVegetable?.name} Quantity
+                </Text>
+                
+                <TextInput
+                  style={[styles.input, inputError && styles.errorText]}
+                  keyboardType="numeric"
+                  value={newQuantity}
+                  onChangeText={setNewQuantity}
+                  placeholder="Enter new quantity"
+                />
+                {inputError && (
+                  <Text style={styles.errorText}>{inputError}</Text>
+                )}
+
+                <View>
+                  <TouchableOpacity
+                    onPress={handleCancel}
+                  >
+                    <Text>Cancel</Text>
+                  </TouchableOpacity>
+                  
+                  <TouchableOpacity
+                    onPress={handleSave}
+                  >
+                    <Text>Save</Text>
+                  </TouchableOpacity>
+                </View>
+              </View>
+            </View>
+          </PopupModal>
         </View>
 
         <View
@@ -226,5 +314,17 @@ const styles = StyleSheet.create({
   },
   editIcon: {
     color: GlobalColours.darkGreen,
+  },
+  input: {
+    color: 'black',
+    fontSize: 12,
+    marginTop: 4,
+    marginBottom: 8
+  },
+  errorText: {
+    color: 'red',
+    fontSize: 12,
+    marginTop: 4,
+    marginBottom: 8
   },
 })

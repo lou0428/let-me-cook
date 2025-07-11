@@ -1,14 +1,30 @@
 import { Link, useRouter } from "expo-router";
 import { Text, View, Button } from "react-native";
 import { Formik } from "formik";
-import { EmailInput, FormInput, PasswordInput } from "@/components/FormInput";
-import { UserFull } from "@/api/types";
+import {
+  EmailInput,
+  FormInput,
+  nonEmpty,
+  PasswordInput,
+  Submit,
+} from "@/components/FormInput";
+import { LoginResponse, User, UserFull } from "@/api/types";
+import { useApi } from "@/hooks/useApi";
+import { GlobalContext } from "@/context/global";
+import { useContext } from "react";
+import { setItemAsync } from "expo-secure-store";
 
 export default function Register() {
   const router = useRouter();
+  const { setUuid } = useContext(GlobalContext);
+  const apiRegister = useApi<UserFull, {}>("/auth/register", "POST");
+  const apiLogin = useApi<User, LoginResponse>("/auth/login", "POST");
 
-  function handleRegister(values: UserFull) {
-    console.log(values);
+  async function handleRegister(values: UserFull) {
+    await apiRegister(values);
+    const { session_token } = await apiLogin(values);
+    setUuid(session_token);
+    setItemAsync("session_token", session_token);
     router.replace("/home");
   }
 
@@ -22,11 +38,12 @@ export default function Register() {
           marginTop: 20,
         }}
       >
-        Login
+        Register
       </Text>
       <Formik
         onSubmit={handleRegister}
         initialValues={{ email: "", password: "", name: "" }}
+        validate={nonEmpty}
       >
         {(form) => (
           <>
@@ -34,11 +51,7 @@ export default function Register() {
             <PasswordInput form={form} />
             <FormInput name="name" label="Name" form={form} />
 
-            <Button
-              //@ts-ignore the type of handleSubmit is not what it says
-              onPress={form.handleSubmit}
-              title="Register"
-            />
+            <Submit form={form}>Register</Submit>
           </>
         )}
       </Formik>
