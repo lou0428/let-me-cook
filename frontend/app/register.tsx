@@ -12,6 +12,7 @@ import { LoginResponse, User, UserFull } from "@/api/types";
 import { useApi } from "@/hooks/useApi";
 import { GlobalContext } from "@/context/global";
 import { useContext } from "react";
+import { setItemAsync } from "expo-secure-store";
 
 export default function Register() {
   const router = useRouter();
@@ -23,6 +24,7 @@ export default function Register() {
     await apiRegister(values);
     const { session_token } = await apiLogin(values);
     setUuid(session_token);
+    setItemAsync("session_token", session_token);
     router.replace("/home");
   }
 

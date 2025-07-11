@@ -9,8 +9,9 @@ import {
 } from "@/components/FormInput";
 import { LoginResponse, User } from "@/api/types";
 import { useApi } from "@/hooks/useApi";
-import { useContext } from "react";
+import { useContext, useEffect } from "react";
 import { GlobalContext } from "@/context/global";
+import { getItemAsync, setItemAsync } from "expo-secure-store";
 
 /** Login page */
 export default function Index() {
@@ -18,9 +19,20 @@ export default function Index() {
   const { setUuid } = useContext(GlobalContext);
   const apiLogin = useApi<User, LoginResponse>("/auth/login", "POST");
 
+  // TODO: Add loading screen so user doesn't see login page temporarily
+  useEffect(() => {
+    getItemAsync("session_token").then((token) => {
+      if (token) {
+        setUuid(token);
+        router.replace("/home");
+      }
+    });
+  }, []);
+
   async function handleLogin(values: User) {
     const { session_token } = await apiLogin(values);
     setUuid(session_token);
+    setItemAsync("session_token", session_token);
     router.replace("/home");
   }
 
