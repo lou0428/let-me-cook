@@ -1,6 +1,5 @@
 import { Recipe } from "@/api/types";
 import ButtonModal from "@/components/ButtonModal";
-import LinkView from "@/components/LinkView";
 import MultiDropdown from "@/components/MultiDropdown";
 import RecipeCard from "@/components/RecipeCard";
 import Slider from "@/components/Slider";
@@ -110,7 +109,7 @@ export default function Find() {
   // Map difficulty string to a number for filtering
   const difficultyMap: { [key: string]: number } = { "Easy": 0, "Medium": 1, "Hard": 2 };
 
-  console.log("Selected cuisines:", cuisines);
+  // console.log("Selected cuisines:", cuisines);
 
   // Filter recipes based on selected filters
   const filteredRecipes = DUMMY_DATA.filter(recipe =>
@@ -124,82 +123,108 @@ export default function Find() {
   );
 
   return (
-    <View style={{ padding: 15 }}>
-      <ScrollView horizontal style={styles.filterButtons}>
-        <ButtonModal title="Cuisine">
-          <MultiDropdown
-            selected={cuisines}
-            setSelected={setCuisines}
-            options={CUISINES}
+    <View style={styles.container}>
+      <View style={styles.filtering}>
+        <ScrollView horizontal style={styles.filterButtons}>
+          <ButtonModal title="Cuisine">
+            <MultiDropdown
+              selected={cuisines}
+              setSelected={setCuisines}
+              options={CUISINES}
+            />
+          </ButtonModal>
+          <ButtonModal title="Difficulty">
+            <Slider
+              min={0}
+              max={2}
+              step={1}
+              low={minDifficulty}
+              high={maxDifficulty}
+              setLow={setMinDifficulty}
+              setHigh={setMaxDifficulty}
+            />
+          </ButtonModal>
+          <ButtonModal title="Calories">
+            <Slider
+              min={0}
+              max={1000}
+              step={50}
+              low={minCalories}
+              high={maxCalories}
+              setLow={setMinCalories}
+              setHigh={setMaxCalories}
+            />
+          </ButtonModal>
+          <ButtonModal title="Time">
+            <Slider
+              min={0}
+              max={180}
+              step={5}
+              low={minTime}
+              high={maxTime}
+              setLow={setMinTime}
+              setHigh={setMaxTime}
+            />
+          </ButtonModal>
+        </ScrollView>
+
+        <View style={styles.button}>
+          <Ionicons
+              name="trash-bin"
+              size={30}
+              color= {GlobalColours.darkGreen}
+              paddingRight={3}
+              paddingLeft= {3}
+              onPress={() => {
+                setCuisines(CUISINES);         // Reset cuisines to all
+                setMinDifficulty(0);           // Reset difficulty
+                setMaxDifficulty(2);
+                setMinCalories(0);             // Reset calories
+                setMaxCalories(1000);
+                setMinTime(0);                 // Reset time
+                setMaxTime(180);
+              }}
           />
-        </ButtonModal>
-        <ButtonModal title="Difficulty">
-          <Slider
-            min={0}
-            max={2}
-            step={1}
-            low={minDifficulty}
-            high={maxDifficulty}
-            setLow={setMinDifficulty}
-            setHigh={setMaxDifficulty}
-          />
-        </ButtonModal>
-        <ButtonModal title="Calories">
-          <Slider
-            min={0}
-            max={1000}
-            step={50}
-            low={minCalories}
-            high={maxCalories}
-            setLow={setMinCalories}
-            setHigh={setMaxCalories}
-          />
-        </ButtonModal>
-        <ButtonModal title="Time">
-          <Slider
-            min={0}
-            max={180}
-            step={5}
-            low={minTime}
-            high={maxTime}
-            setLow={setMinTime}
-            setHigh={setMaxTime}
-          />
-        </ButtonModal>
-      </ScrollView>
-      <LinkView
-        style={[styles.button, { backgroundColor: GlobalColours.darkGreen }]}
-        href="/pantry"
-      >
-        <Ionicons
-            name="nutrition"
-            size={34}
-            color= "beige"
-            paddingRight= {5}
-        />
-        <Text style={styles.buttonText}>Pantry</Text>
-      </LinkView>
-      <FlatList
+        </View>
+      </View>
+
+      <FlatList 
         data={filteredRecipes}
         keyExtractor={(r) => r.id}
         renderItem={({ item }) => <RecipeCard recipe={item} />}
+        style={{ flex: 1 }}
+        contentContainerStyle={{ paddingBottom: 20 }}
       />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
+  container: { 
+    flex: 1,
+    padding: 15, 
+    backgroundColor: GlobalColours.beige,
+  },
+  recipeContainer: {
+    flex: 1,
+  },
+  filtering: {
+    flexDirection: "row",
+  },
   filterButtons: {
     padding: 5,
+    height: 50,
   },
   button: {
     flexDirection: "column",
     alignItems: "center",
     justifyContent: "center",
+    height: 50,
+    marginLeft: 5,
   },
   buttonText: {
-    color: GlobalColours.beige,
-    fontSize: 18,
+    color: "black",
+    fontSize: 15,
     fontWeight: "600",
   },
 });
