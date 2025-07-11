@@ -78,10 +78,7 @@ export default function Scan() {
   const [isReceiptScan, setIsReceiptScan] = useState(false);
   const { setScanningResult } = useContext(GlobalContext);
   const [uri, setUri] = useState<string | null>(null);
-  const scanItems = useCvApi<ImageReq, ScanningResult>(
-    "/fridge/scan_items",
-    "POST",
-  );
+  const scanItems = useCvApi<ImageReq, ScanningResult>("/fridge/scan_items");
   const router = useRouter();
 
   function scanPhoto(base64: string) {
