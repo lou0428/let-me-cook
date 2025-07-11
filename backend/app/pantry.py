@@ -12,14 +12,15 @@ def get_pantry_items():
 
     try:
         cur.execute('''
-            SELECT item_id, quantity FROM pantry WHERE user_id = ?
+            SELECT pantry.item_id, pantry.quantity, supermarket.category FROM pantry JOIN supermarket ON pantry.item_id = supermarket.name WHERE pantry.user_id = ?
         ''', (user_id,))
         items = cur.fetchall()
 
         if items:
             return jsonify([{
                 'item_name': item[0],
-                'quantity': item[1]
+                'quantity': item[1],
+                'category': item[2]
             } for item in items]), 200
         else:
             return jsonify({'message': 'No items found in pantry'}), 404
