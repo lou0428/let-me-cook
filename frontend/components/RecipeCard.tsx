@@ -47,5 +47,6 @@ const styles = StyleSheet.create({
     width: 150,
     height: 100,
     borderRadius: 8,
+    marginRight: 10,
   },
 });

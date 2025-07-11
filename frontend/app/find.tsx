@@ -1,11 +1,12 @@
-import { StyleSheet, ScrollView, View, FlatList } from "react-native";
-import { useState } from "react";
-import RangeSlider from "react-native-sticky-range-slider";
+import { Recipe } from "@/api/types";
+import ButtonModal from "@/components/ButtonModal";
 import MultiDropdown from "@/components/MultiDropdown";
 import RecipeCard from "@/components/RecipeCard";
-import ButtonModal from "@/components/ButtonModal";
-import { Recipe } from "@/api/types";
 import Slider from "@/components/Slider";
+import Ionicons from "@expo/vector-icons/Ionicons";
+import { useState } from "react";
+import { FlatList, ScrollView, StyleSheet, Text, View } from "react-native";
+import GlobalColours from "../styles/colours";
 
 const CUISINES = [
   "Italian",
@@ -29,9 +30,9 @@ const DUMMY_DATA: Recipe[] = [
       "https://www.australianeggs.org.au/assets/tiles/eggs-on-plate__FocusFillWyIwLjAwIiwiMC4wMCIsMTIwMCw2Mjhd.png",
   },
   {
-    name: "Raw Egg",
+    name: "Pasta",
     id: "2",
-    cuisine: "French",
+    cuisine: "Italian",
     calories: 100,
     cookware: 2,
     difficulty: "Easy",
@@ -96,6 +97,14 @@ const DUMMY_DATA: Recipe[] = [
   },
 ];
 
+const Thumb = (type: "high" | "low") => (
+  <View
+    style={[styles.thumb, { backgroundColor: type === "high" ? "pink": GlobalColours.lightGreen }]}
+  />
+);
+const Rail = () => <View style={styles.rail} />;
+const RailSelected = () => <View style={styles.railSelected} />;
+
 export default function Find() {
   const [cuisines, setCuisines] = useState(CUISINES);
   const [minDifficulty, setMinDifficulty] = useState(0);
@@ -105,56 +114,172 @@ export default function Find() {
   const [minTime, setMinTime] = useState(0);
   const [maxTime, setMaxTime] = useState(180);
 
-  return (
-    <View style={{ padding: 10 }}>
-      <ScrollView horizontal>
-        <ButtonModal title="Cuisine">
-          <MultiDropdown
-            selected={cuisines}
-            setSelected={setCuisines}
-            options={CUISINES}
-          />
-        </ButtonModal>
-        <ButtonModal title="Difficulty">
-          <Slider
-            min={0}
-            max={2}
-            step={1}
-            low={minDifficulty}
-            high={maxDifficulty}
-            setLow={setMinDifficulty}
-            setHigh={setMaxDifficulty}
-          />
-        </ButtonModal>
-        <ButtonModal title="Calories">
-          <Slider
-            min={0}
-            max={1000}
-            step={50}
-            low={minCalories}
-            high={maxCalories}
-            setLow={setMinCalories}
-            setHigh={setMaxCalories}
-          />
-        </ButtonModal>
-        <ButtonModal title="Time">
-          <Slider
-            min={0}
-            max={180}
-            step={5}
-            low={minTime}
-            high={maxTime}
-            setLow={setMinTime}
-            setHigh={setMaxTime}
-          />
-        </ButtonModal>
-      </ScrollView>
+  // Map difficulty string to a number for filtering
+  const difficultyMap: { [key: string]: number } = { "Easy": 0, "Medium": 1, "Hard": 2 };
+  const difficultyMapSlider = ["Easy", "Medium", "Hard"];
 
-      <FlatList
-        data={DUMMY_DATA}
+  // console.log("Selected cuisines:", cuisines);
+
+  // Filter recipes based on selected filters
+  const filteredRecipes = DUMMY_DATA.filter(recipe =>
+    (cuisines.length === 0 || cuisines.includes(recipe.cuisine)) &&
+    difficultyMap[recipe.difficulty] >= minDifficulty &&
+    difficultyMap[recipe.difficulty] <= maxDifficulty &&
+    recipe.calories >= minCalories &&
+    recipe.calories <= maxCalories &&
+    recipe.cooking_time >= minTime &&
+    recipe.cooking_time <= maxTime
+  );
+
+  return (
+    <View style={styles.container}>
+      <View style={styles.filtering}>
+        <ScrollView horizontal style={styles.filterButtons}>
+          <ButtonModal title="Cuisine">
+            <MultiDropdown
+              selected={cuisines}
+              setSelected={setCuisines}
+              options={CUISINES}
+            />
+          </ButtonModal>
+          <ButtonModal title="Difficulty">
+            <Slider
+              min={0}
+              max={2}
+              step={1}
+              low={minDifficulty}
+              high={maxDifficulty}
+              setLow={setMinDifficulty}
+              setHigh={setMaxDifficulty}
+              renderLowValue={(value) => <Text style={styles.sliderText}>{difficultyMapSlider[value]}</Text>}
+              renderHighValue={(value) => <Text style={styles.sliderText}>{difficultyMapSlider[value]}</Text>}
+              style={styles.slider}
+              renderThumb={Thumb}
+              renderRail={Rail}
+              renderRailSelected={RailSelected}
+            />
+          </ButtonModal>
+          <ButtonModal title="Calories">
+            <Slider
+              min={0}
+              max={1000}
+              step={50}
+              low={minCalories}
+              high={maxCalories}
+              setLow={setMinCalories}
+              setHigh={setMaxCalories}
+              renderLowValue={(value) => <Text style={styles.sliderText}>{value}</Text>}
+              renderHighValue={(value) => <Text style={styles.sliderText}>{value}</Text>}
+              style={styles.slider}
+              renderThumb={Thumb}
+              renderRail={Rail}
+              renderRailSelected={RailSelected}
+            />
+          </ButtonModal>
+          <ButtonModal title="Time">
+            <Slider
+              min={0}
+              max={180}
+              step={5}
+              low={minTime}
+              high={maxTime}
+              setLow={setMinTime}
+              setHigh={setMaxTime}
+              renderLowValue={(value) => <Text style={styles.sliderText}>{value}</Text>}
+              renderHighValue={(value) => <Text style={styles.sliderText}>{value}</Text>}
+              style={styles.slider}
+              renderThumb={Thumb}
+              renderRail={Rail}
+              renderRailSelected={RailSelected}
+            />
+          </ButtonModal>
+        </ScrollView>
+
+        <View style={styles.button}>
+          <Ionicons
+              name="trash-bin"
+              size={30}
+              color= {GlobalColours.darkGreen}
+              paddingRight={3}
+              paddingLeft= {3}
+              onPress={() => {
+                setCuisines(CUISINES);         // Reset cuisines to all
+                setMinDifficulty(0);           // Reset difficulty
+                setMaxDifficulty(2);
+                setMinCalories(0);             // Reset calories
+                setMaxCalories(1000);
+                setMinTime(0);                 // Reset time
+                setMaxTime(180);
+              }}
+          />
+        </View>
+      </View>
+
+      <FlatList 
+        data={filteredRecipes}
         keyExtractor={(r) => r.id}
         renderItem={({ item }) => <RecipeCard recipe={item} />}
+        style={{ flex: 1 }}
+        contentContainerStyle={{ paddingBottom: 20 }}
       />
     </View>
   );
 }
+
+const THUMB_RADIUS = 10;
+
+const styles = StyleSheet.create({
+  container: { 
+    flex: 1,
+    padding: 15, 
+    backgroundColor: GlobalColours.beige,
+  },
+  recipeContainer: {
+    flex: 1,
+  },
+  filtering: {
+    flexDirection: "row",
+  },
+  filterButtons: {
+    padding: 5,
+    height: 50,
+  },
+  button: {
+    flexDirection: "column",
+    alignItems: "center",
+    justifyContent: "center",
+    height: 50,
+    marginLeft: 5,
+  },
+  buttonText: {
+    color: "black",
+    fontSize: 15,
+    fontWeight: "600",
+  },
+  slider: {
+    margin: 20,
+    paddingTop: 10,
+  },
+  sliderText: {
+    textAlign: "left",
+    color: "black",
+    width: 80,
+  },
+  thumb: {
+    width: THUMB_RADIUS * 2,
+    height: THUMB_RADIUS * 2,
+    borderRadius: THUMB_RADIUS,
+    borderWidth: 3,
+    borderColor: "black",
+  },
+  rail: {
+    flex: 1,
+    height: 3,
+    borderRadius: 3,
+    backgroundColor: GlobalColours.lightGreen,
+  },
+  railSelected: {
+    height: 3,
+    backgroundColor: GlobalColours.darkGreen,
+  },
+});
