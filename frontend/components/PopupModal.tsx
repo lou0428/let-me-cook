@@ -1,5 +1,5 @@
-import { PropsWithChildren, useState } from "react";
-import { StyleSheet, Modal, Text, View, Pressable } from "react-native";
+import { PropsWithChildren } from "react";
+import { Modal, Pressable, StyleSheet, Text, View } from "react-native";
 
 type Props = PropsWithChildren<{
   title: string;
@@ -33,14 +33,14 @@ export default function PopupModal({ title, children, visible, onClose }: Props)
 
 const styles = StyleSheet.create({
   background: {
-    backgroundColor: "rgba(1, 1, 1, 0.2)",
+    backgroundColor: "rgba(1, 1, 1, 0.2)", 
     flex: 1,
     justifyContent: "center",
     padding: 20,
   },
   modal: {
     width: "100%",
-    height: "50%",
+    height: "25%",
     backgroundColor: "white",
     padding: 10,
     borderRadius: 10,
@@ -49,5 +49,6 @@ const styles = StyleSheet.create({
     fontSize: 20,
     fontWeight: "bold",
     marginBottom: 15,
+    textAlign: "center",
   },
 });

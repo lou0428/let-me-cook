@@ -1,10 +1,10 @@
 import React, { useRef, useState } from 'react';
-import { View, Text, TextInput, TouchableOpacity, ScrollView, StyleSheet } from "react-native";
+import { ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from "react-native";
 
 import PopupModal from "@/components/PopupModal";
-import Fonts from '../styles/fonts';
-import GlobalColours from '../styles/colours';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
+import GlobalColours from '../styles/colours';
+import Fonts from '../styles/fonts';
 
 interface Vegetable {
   name: string;
@@ -99,7 +99,7 @@ export default function Pantry() {
   };
 
   const foodGroups = [
-    { name: 'Vegetable', quantity: 17, section: handleScrollToVegetable }, 
+    { name: 'Vegetables', quantity: 17, section: handleScrollToVegetable }, 
     { name: 'Fruit', quantity: 3, section: handleScrollToFruit }, 
     { name: 'Dairy', quantity: 4, section: handleScrollToDairy}, 
     { name: 'Grains', quantity: 4, section: handleScrollToGrains },
@@ -139,8 +139,8 @@ export default function Pantry() {
         </View>
 
         <View 
-        style={styles.sectionContainer}
-        onLayout={(event) => {
+          style={styles.sectionContainer}
+          onLayout={(event) => {
             const layout = event.nativeEvent.layout;
             setVegetableSectionY(layout.y);
           }}
@@ -165,9 +165,9 @@ export default function Pantry() {
             visible={isModalVisible}
             onClose={() => setIsModalVisible(false)}
           >
-            <View>
+            <View style={{alignItems: "center"}}>
               <View>
-                <Text>
+                <Text style={{textAlign: "center"}}>
                   Edit {currentVegetable?.name} Quantity
                 </Text>
                 
@@ -182,17 +182,19 @@ export default function Pantry() {
                   <Text style={styles.errorText}>{inputError}</Text>
                 )}
 
-                <View>
+                <View style={{flexDirection: "row", justifyContent: "center"}}>
                   <TouchableOpacity
                     onPress={handleCancel}
+                    style={styles.editButtons}
                   >
-                    <Text>Cancel</Text>
+                    <Text style={styles.editButtonText}>Cancel</Text>
                   </TouchableOpacity>
                   
                   <TouchableOpacity
                     onPress={handleSave}
+                    style={styles.editButtons}
                   >
-                    <Text>Save</Text>
+                    <Text style={styles.editButtonText}>Save</Text>
                   </TouchableOpacity>
                 </View>
               </View>
@@ -317,9 +319,12 @@ const styles = StyleSheet.create({
   },
   input: {
     color: 'black',
-    fontSize: 12,
-    marginTop: 4,
-    marginBottom: 8
+    fontSize: 16,
+    marginTop: 5,
+    marginBottom: 8,
+    textAlign: "center",
+    backgroundColor: GlobalColours.white,
+    borderRadius: 8,
   },
   errorText: {
     color: 'red',
@@ -327,4 +332,17 @@ const styles = StyleSheet.create({
     marginTop: 4,
     marginBottom: 8
   },
+  editButtons: {
+    backgroundColor: GlobalColours.lightGreen,
+    borderRadius: 8,
+    justifyContent: "center",
+    alignItems: "center",
+    padding: 10,
+    width: 80,
+    margin: 5,
+  },
+  editButtonText: {
+    fontWeight: "bold",
+    fontSize: 16,
+  }
 })
