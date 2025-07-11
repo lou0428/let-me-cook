@@ -5,7 +5,7 @@ import RecipeCard from "@/components/RecipeCard";
 import Slider from "@/components/Slider";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { useState } from "react";
-import { FlatList, ScrollView, StyleSheet, View } from "react-native";
+import { FlatList, ScrollView, StyleSheet, Text, View } from "react-native";
 import GlobalColours from "../styles/colours";
 
 const CUISINES = [
@@ -97,6 +97,14 @@ const DUMMY_DATA: Recipe[] = [
   },
 ];
 
+const Thumb = (type: "high" | "low") => (
+  <View
+    style={[styles.thumb, { backgroundColor: type === "high" ? "pink": GlobalColours.lightGreen }]}
+  />
+);
+const Rail = () => <View style={styles.rail} />;
+const RailSelected = () => <View style={styles.railSelected} />;
+
 export default function Find() {
   const [cuisines, setCuisines] = useState(CUISINES);
   const [minDifficulty, setMinDifficulty] = useState(0);
@@ -108,6 +116,7 @@ export default function Find() {
 
   // Map difficulty string to a number for filtering
   const difficultyMap: { [key: string]: number } = { "Easy": 0, "Medium": 1, "Hard": 2 };
+  const difficultyMapSlider = ["Easy", "Medium", "Hard"];
 
   // console.log("Selected cuisines:", cuisines);
 
@@ -142,6 +151,12 @@ export default function Find() {
               high={maxDifficulty}
               setLow={setMinDifficulty}
               setHigh={setMaxDifficulty}
+              renderLowValue={(value) => <Text style={styles.sliderText}>{difficultyMapSlider[value]}</Text>}
+              renderHighValue={(value) => <Text style={styles.sliderText}>{difficultyMapSlider[value]}</Text>}
+              style={styles.slider}
+              renderThumb={Thumb}
+              renderRail={Rail}
+              renderRailSelected={RailSelected}
             />
           </ButtonModal>
           <ButtonModal title="Calories">
@@ -153,6 +168,12 @@ export default function Find() {
               high={maxCalories}
               setLow={setMinCalories}
               setHigh={setMaxCalories}
+              renderLowValue={(value) => <Text style={styles.sliderText}>{value}</Text>}
+              renderHighValue={(value) => <Text style={styles.sliderText}>{value}</Text>}
+              style={styles.slider}
+              renderThumb={Thumb}
+              renderRail={Rail}
+              renderRailSelected={RailSelected}
             />
           </ButtonModal>
           <ButtonModal title="Time">
@@ -164,6 +185,12 @@ export default function Find() {
               high={maxTime}
               setLow={setMinTime}
               setHigh={setMaxTime}
+              renderLowValue={(value) => <Text style={styles.sliderText}>{value}</Text>}
+              renderHighValue={(value) => <Text style={styles.sliderText}>{value}</Text>}
+              style={styles.slider}
+              renderThumb={Thumb}
+              renderRail={Rail}
+              renderRailSelected={RailSelected}
             />
           </ButtonModal>
         </ScrollView>
@@ -199,6 +226,8 @@ export default function Find() {
   );
 }
 
+const THUMB_RADIUS = 10;
+
 const styles = StyleSheet.create({
   container: { 
     flex: 1,
@@ -226,5 +255,31 @@ const styles = StyleSheet.create({
     color: "black",
     fontSize: 15,
     fontWeight: "600",
+  },
+  slider: {
+    margin: 20,
+    paddingTop: 10,
+  },
+  sliderText: {
+    textAlign: "left",
+    color: "black",
+    width: 80,
+  },
+  thumb: {
+    width: THUMB_RADIUS * 2,
+    height: THUMB_RADIUS * 2,
+    borderRadius: THUMB_RADIUS,
+    borderWidth: 3,
+    borderColor: "black",
+  },
+  rail: {
+    flex: 1,
+    height: 3,
+    borderRadius: 3,
+    backgroundColor: GlobalColours.lightGreen,
+  },
+  railSelected: {
+    height: 3,
+    backgroundColor: GlobalColours.darkGreen,
   },
 });

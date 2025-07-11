@@ -68,11 +68,14 @@ const styles = StyleSheet.create({
   },
   modal: {
     width: "100%",
-    height: "50%",
+    height: "18%",
     backgroundColor: "white",
+    borderRadius: 8,
     padding: 10,
   },
   title: {
     fontSize: 20,
+    textAlign: "center",
+    marginBottom: 20,
   },
 });
