@@ -17,11 +17,27 @@ def get_pantry_items():
         items = cur.fetchall()
 
         if items:
-            return jsonify([{
-                'item_name': item[0],
-                'quantity': item[1],
-                'category': item[2]
-            } for item in items]), 200
+            # return jsonify([{
+            #     'item_name': item[0],
+            #     'quantity': item[1],
+            #     'category': item[2]
+            # } for item in items]), 200
+            grouped_items = {}
+
+            # Iterate through the items and group them by category
+            for item in items:
+                item_name = item[0]
+                quantity = item[1]
+                category = item[2]
+
+                if category not in grouped_items:
+                    grouped_items[category] = []
+                
+                grouped_items[category].append({
+                    'item_name': item_name,
+                    'quantity': quantity
+                })
+            return jsonify(grouped_items), 200
         else:
             return jsonify({'message': 'No items found in pantry'}), 404
     except Exception as e:
