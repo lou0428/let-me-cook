@@ -1,16 +1,36 @@
 // NOTE: I just copied this from an assignment so we probably need to change it
 
 import { useCallback, useContext, useState } from "react";
-import { apiRequest, Method, read } from "../api/api";
+import {
+  apiRequest,
+  BACKEND_URL,
+  CV_BACKEND_URL,
+  Method,
+  read,
+} from "../api/api";
 import { useFocusEffect } from "expo-router";
 import { GlobalContext } from "@/context/global";
 
-export function useApi<T extends object | undefined, R>(
+function useApiGeneral<T extends object | undefined, R>(
   endpoint: string,
   method: Method,
 ) {
   const { uuid } = useContext(GlobalContext);
   return (body: T) => apiRequest<R>(endpoint, method, uuid, body);
+}
+
+export function useApi<T extends object | undefined, R>(
+  endpoint: string,
+  method: Method = "GET",
+) {
+  return useApiGeneral<T, R>(BACKEND_URL + endpoint, method);
+}
+
+export function useCvApi<T extends object | undefined, R>(
+  endpoint: string,
+  method: Method = "GET",
+) {
+  return useApiGeneral<T, R>(CV_BACKEND_URL + endpoint, method);
 }
 
 /**

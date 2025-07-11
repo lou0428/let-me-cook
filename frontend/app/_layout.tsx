@@ -6,11 +6,17 @@ import { GlobalContext } from "@/context/global";
 import { useState } from "react";
 
 import GlobalColours from "../styles/colours";
+import { ScanningResult } from "expo-camera";
 
 export default function RootLayout() {
   const [uuid, setUuid] = useState("");
+  const [scanningResult, setScanningResult] =
+    useState<Promise<ScanningResult> | null>(null);
+
   return (
-    <GlobalContext.Provider value={{ uuid, setUuid }}>
+    <GlobalContext.Provider
+      value={{ uuid, setUuid, scanningResult, setScanningResult }}
+    >
       <Stack
         screenOptions={{ headerShown: false }}
         screenLayout={({ children }) => (

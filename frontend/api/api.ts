@@ -1,5 +1,6 @@
 // Base URL for the main (not CV) backend
-const API_BASE_URL = "http://let-me-cook.trussable.xyz:5151/v1";
+export const BACKEND_URL = "http://let-me-cook.trussable.xyz:5151/v1";
+export const CV_BACKEND_URL = "localhost:5555/v1";
 
 export type Method = "GET" | "POST" | "PATCH" | "DELETE";
 
@@ -29,7 +30,7 @@ export async function apiRequest<T>(
   };
 
   // Make the API request and check if the response is OK
-  const response = await fetch(`${API_BASE_URL}${endpoint}`, options);
+  const response = await fetch(endpoint, options);
 
   if (!response.ok) {
     const info = await response.text();
