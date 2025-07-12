@@ -35,11 +35,14 @@ export default function UserProfile() {
   const [appliances, setAppliances] = useState<string[]>([]);
 
   async function onLogout() {
-    await logout(undefined);
+    try {
+      await logout(undefined);
+    } catch {
+      console.log("Logout failed");
+    }
     await setItemAsync("session_token", "");
     setUuid("");
-    // TODO: replace entire history so can't go back
-    router.replace("/");
+    router.dismissTo("/");
   }
 
   const cuisineOptions = [

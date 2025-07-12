@@ -25,7 +25,7 @@ export default function Index() {
     getItemAsync("session_token").then((token) => {
       if (token) {
         setUuid(token);
-        router.replace("/home");
+        router.push("/home");
       }
     });
   }, []);
@@ -34,7 +34,7 @@ export default function Index() {
     const { session_token } = await apiLogin(values);
     setUuid(session_token);
     setItemAsync("session_token", session_token);
-    router.replace("/home");
+    router.push("/home");
   }
 
   return (
