@@ -1,5 +1,5 @@
 import { Link, useRouter } from "expo-router";
-import { Text, View, Button } from "react-native";
+import { Text, View } from "react-native";
 import { Formik } from "formik";
 import {
   EmailInput,
@@ -25,7 +25,7 @@ export default function Register() {
     const { session_token } = await apiLogin(values);
     setUuid(session_token);
     setItemAsync("session_token", session_token);
-    router.replace("/home");
+    router.push("/home");
   }
 
   return (
