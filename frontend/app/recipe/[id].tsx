@@ -1,9 +1,12 @@
-import { useLocalSearchParams } from "expo-router";
-import { Text, View, StyleSheet, Image, FlatList, Button } from "react-native";
+import { useLocalSearchParams, useRouter } from "expo-router";
+import React, { useState } from 'react';
+import { Button, FlatList, Image, StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import StarRating from 'react-native-star-rating-widget';
 
-import Fonts from "../../styles/fonts";
-import GlobalColours from "../../styles/colours";
 import { RecipeFull } from "@/api/types";
+import PopupModal from "@/components/PopupModal";
+import GlobalColours from "../../styles/colours";
+import Fonts from "../../styles/fonts";
 
 const DUMMY_DATA: RecipeFull = {
   name: "Raw Egg",
@@ -36,6 +39,61 @@ const getDifficultyStyle = (difficulty: string) => {
 export default function RecipePage() {
   const { id } = useLocalSearchParams();
   const recipe = DUMMY_DATA;
+  const router = useRouter();
+
+  const [isModalVisible, setIsModalVisible] = useState(false);
+  const [inputError, setInputError] = useState<string | null>(null);
+
+  const handleSubmit = () => {
+    setIsModalVisible(false);
+    router.replace("/home");
+  };
+
+  const RatingSatisfaction = () => {
+    const [rating, setRating] = useState(0);
+    return (
+        <StarRating
+          rating={rating}
+          onChange={setRating}
+        />
+    );
+  };
+
+  const RatingDifficulty = () => {
+    const [rating, setRating] = useState(0);
+    return (
+        <StarRating
+          rating={rating}
+          onChange={setRating}
+          maxStars={3}
+          enableHalfStar={false}
+        />
+    );
+  };
+
+  // const handleSave = () => {
+  //   if (!currentVegetable) return;
+  //   if (!validateQuantity(newQuantity)) {
+  //     return;
+  //   }
+  //   setIsModalVisible(false);
+  // };
+
+  const validateQuantity = (num: number) => {
+    // const num = parseInt(value);
+    if (isNaN(num)) {
+      setInputError('Please enter a valid number');
+      return false;
+    }
+    if (num < 0) {
+      setInputError('Quantity cannot be negative');
+      return false;
+    }
+    setInputError(null);
+    return true;
+  };
+
+  
 
   return (
     <View style={styles.container}>
@@ -82,7 +140,34 @@ export default function RecipePage() {
         ))}
       </View>
 
-      <Button title="Finished!" />
+      <Button title="Finished!" onPress={() => setIsModalVisible(true)} />
+      <PopupModal
+        title="Rate this Recipe"
+        visible={isModalVisible}
+        onClose={() => setIsModalVisible(true)}
+      >
+        <View style={{alignItems: "center"}}>
+          <View style={{alignItems: "center"}}>
+            <Text>
+              Recipe Satisfaction
+            </Text>
+            <RatingSatisfaction></RatingSatisfaction>
+            <Text>
+              Recipe Difficulty
+            </Text>
+            <RatingDifficulty></RatingDifficulty>
+
+            <View style={{alignItems: "center"}}>              
+              <TouchableOpacity
+                onPress={handleSubmit}
+                style={styles.submitButton}
+              >
+                <Text style={styles.submitButtonText}>Submit</Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+        </View>
+      </PopupModal>
     </View>
   );
 }
@@ -165,4 +250,17 @@ const styles = StyleSheet.create({
     backgroundColor: 'black',
     marginRight: 8,
   },
+  submitButton: {
+    backgroundColor: GlobalColours.lightGreen,
+    borderRadius: 8,
+    justifyContent: "center",
+    alignItems: "center",
+    padding: 10,
+    width: 80,
+    margin: 5,
+  },
+  submitButtonText: {
+    fontWeight: "bold",
+    fontSize: 16,
+  }
 });
