@@ -65,11 +65,9 @@ function Camera({ onPhotoTaken }: PhotoTakerProps) {
       <View style={styles.cameraButtonSection}>
         <TouchableOpacity
           onPress={async () => {
-            const picture = await cameraRef.current?.takePictureAsync({
-              base64: true,
-            });
+            const picture = await cameraRef.current?.takePictureAsync();
             if (picture) {
-              onPhotoTaken(picture.base64!);
+              onPhotoTaken(picture.uri);
             }
           }}
         >
