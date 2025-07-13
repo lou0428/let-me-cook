@@ -51,7 +51,7 @@ const styles = StyleSheet.create({
     marginRight: 5,
     borderRadius: 9,
     elevation: 3,
-    backgroundColor: GlobalColours.lightGreen,
+    backgroundColor: GlobalColours.beige,
   },
   text: {
     fontSize: 16,

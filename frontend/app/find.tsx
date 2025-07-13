@@ -232,7 +232,7 @@ const styles = StyleSheet.create({
   container: { 
     flex: 1,
     padding: 15, 
-    backgroundColor: GlobalColours.beige,
+    backgroundColor: GlobalColours.lightGreen,
   },
   recipeContainer: {
     flex: 1,

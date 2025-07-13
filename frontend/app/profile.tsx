@@ -15,6 +15,7 @@ import { useApi } from "@/hooks/useApi";
 import { setItemAsync } from "expo-secure-store";
 import { GlobalContext } from "@/context/global";
 import { useRouter } from "expo-router";
+import GlobalColours from "@/styles/colours";
 
 export default function UserProfile() {
   const router = useRouter();
@@ -54,97 +55,111 @@ export default function UserProfile() {
 
   return (
     <ScrollView contentContainerStyle={styles.container}>
-      <TouchableOpacity style={styles.ProfileSection}>
+      <TouchableOpacity style={styles.profileSection}>
         <View style={{ marginLeft: 10 }}>
-          <Text style={styles.Username}>Klaus</Text>
+          <Text style={styles.usernameText}>Klaus</Text>
         </View>
       </TouchableOpacity>
 
       {/*Calorie Button */}
-      <ButtonModal title={`Calorie Range: ${calLow}-${calHigh} kcal`}>
-        <Slider
-          low={calLow}
-          high={calHigh}
-          setLow={setCalLow}
-          setHigh={setCalHigh}
-          min={1000}
-          max={4000}
-          step={200}
-          style={{ marginTop: 20 }}
-        />
-      </ButtonModal>
+      <View style={styles.slider}>
+        <ButtonModal title={`Calorie Range: ${calLow}-${calHigh} kcal`}>
+          <Slider
+            low={calLow}
+            high={calHigh}
+            setLow={setCalLow}
+            setHigh={setCalHigh}
+            min={1000}
+            max={4000}
+            step={200}
+          />
+        </ButtonModal>
+      </View>
 
       {/*Cusine*/}
-      <Text style={styles.Heading}>Cuisines</Text>
-      <MultiSelectComponent
-        selected={cuisines}
-        setSelected={setCuisines}
-        options={cuisineOptions}
-      />
+      <Text style={styles.heading}>Cuisines</Text>
+      <View style={styles.dropdown}>
+        <MultiSelectComponent
+          selected={cuisines}
+          setSelected={setCuisines}
+          options={cuisineOptions}
+        />
+      </View>
 
       {/*Dietary */}
-      <Text style={styles.Heading}>Dietary Requirements</Text>
-      <MultiSelectComponent
-        selected={dietary}
-        setSelected={setDietary}
-        options={dietaryOptions}
-      />
+      <Text style={styles.heading}>Dietary Requirements</Text>
+      <View style={styles.dropdown}>
+        <MultiSelectComponent
+          selected={dietary}
+          setSelected={setDietary}
+          options={dietaryOptions}
+        />
+      </View>
 
       {/*Cooking Appliances */}
-      <Text style={styles.Heading}>Cooking Appliances</Text>
-      <MultiSelectComponent
-        selected={appliances}
-        setSelected={setAppliances}
-        options={appliancesOptions}
-      />
+      <Text style={styles.heading}>Cooking Appliances</Text>
+      <View style={styles.dropdown}>
+        <MultiSelectComponent
+          selected={appliances}
+          setSelected={setAppliances}
+          options={appliancesOptions}
+        />
+      </View>
 
       {/* Cooking Time */}
-      <ButtonModal
-        title={`Cooking Time: ${cookTimeLow}-${cookTimeHigh} minutes`}
-      >
-        <Slider
-          low={cookTimeLow}
-          high={cookTimeHigh}
-          setLow={setCookTimeLow}
-          setHigh={setcookTimeHigh}
-          min={10}
-          max={180}
-          step={5}
-          style={{ marginTop: 20 }}
-        />
-      </ButtonModal>
+      <View style={styles.slider}>
+        <ButtonModal
+          title={`Cooking Time: ${cookTimeLow}-${cookTimeHigh} minutes`}
+        >
+          <Slider
+            low={cookTimeLow}
+            high={cookTimeHigh}
+            setLow={setCookTimeLow}
+            setHigh={setcookTimeHigh}
+            min={10}
+            max={180}
+            step={5}
+          />
+        </ButtonModal>
+      </View>
 
-      <Button title="Logout" onPress={onLogout} />
+      <View style={styles.logoutButton}>
+        <Button title="Logout" onPress={onLogout} />
+      </View>
     </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
+    backgroundColor: GlobalColours.lightGreen,
     padding: 16,
+    borderRadius: 16,
+    width: '90%',
+    alignSelf: 'center',
   },
-
-  ProfileSection: {
+  profileSection: {
     flexDirection: "row",
     alignItems: "center",
-    marginBottom: 24,
   },
-
-  icon: {},
-
-  Username: {
-    fontSize: 15,
-    fontWeight: "bold",
+  usernameText: {
+    fontSize: 24,
   },
-
-  JoinDate: {
-    fontSize: 10,
-    color: " #658cbb",
-  },
-
-  Heading: {
-    marginVertical: 12,
+  heading: {
     fontSize: 20,
     fontWeight: "bold",
+    marginTop: 15,
+    marginBottom: 10,
   },
+  dropdown: {
+    borderRadius: 16,
+    backgroundColor: GlobalColours.beige,
+  },
+  slider: {
+    marginTop: 20,
+    marginBottom: 10,
+  },
+  logoutButton: {
+    marginTop: 20,
+  }
 });
