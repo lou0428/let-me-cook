@@ -11,9 +11,14 @@ export default function ScanResult() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    scanningResult?.then((result) => {
-      setLoading(false);
-    });
+    scanningResult
+      ?.then((result) => {
+        setLoading(false);
+        console.log(result);
+      })
+      .catch((error) => {
+        console.log(error);
+      });
   }, []);
 
   return (

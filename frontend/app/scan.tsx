@@ -7,6 +7,7 @@ import {
   Button,
 } from "react-native";
 import { CameraView, ScanningResult, useCameraPermissions } from "expo-camera";
+import { ImageManipulator } from "expo-image-manipulator";
 import { launchImageLibraryAsync } from "expo-image-picker";
 import { useContext, useRef, useState } from "react";
 import { useCvApi } from "@/hooks/useApi";
@@ -24,12 +25,11 @@ function Photo({ onPhotoTaken }: PhotoTakerProps) {
   async function handleImagePress() {
     const result = await launchImageLibraryAsync({
       allowsEditing: true,
-      base64: true,
     });
 
     // If the user didn't cancel and an image is selected, update the state
     if (!result.canceled && result.assets && result.assets.length > 0) {
-      onPhotoTaken(result.assets[0].base64!);
+      onPhotoTaken(result.assets[0].uri);
     }
   }
 
@@ -62,11 +62,9 @@ function Camera({ onPhotoTaken }: PhotoTakerProps) {
       <Button
         title="Take Photo"
         onPress={async () => {
-          const picture = await cameraRef.current?.takePictureAsync({
-            base64: true,
-          });
+          const picture = await cameraRef.current?.takePictureAsync();
           if (picture) {
-            onPhotoTaken(picture.base64!);
+            onPhotoTaken(picture.uri);
           }
         }}
       />
@@ -81,8 +79,15 @@ export default function Scan() {
   const scanItems = useCvApi<ImageReq, ScanningResult>("/fridge/scan_items");
   const router = useRouter();
 
-  function scanPhoto(base64: string) {
-    const promise = scanItems({ image: base64 });
+  async function scanPhoto(uri: string) {
+    const resized = await ImageManipulator.manipulate(uri)
+      .resize({
+        width: 640,
+        height: 640,
+      })
+      .renderAsync();
+    const saved = await resized.saveAsync({ base64: true });
+    const promise = scanItems({ image: saved.base64! });
     setScanningResult(promise);
     router.push("/scan-result");
   }

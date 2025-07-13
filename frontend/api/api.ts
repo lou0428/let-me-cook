@@ -1,7 +1,7 @@
 // Base URL for the main (not CV) backend
 export const BACKEND_URL = "http://let-me-cook.trussable.xyz:5151/v1";
-// Base URL for the CV backend
-export const CV_BACKEND_URL = "localhost:5555/v1";
+// Base URL for the CV backend (have to change url every time)
+export const CV_BACKEND_URL = "http://192.168.18.89:5555/v1";
 
 export type Method = "GET" | "POST" | "PATCH" | "DELETE";
 
@@ -10,7 +10,7 @@ export type Method = "GET" | "POST" | "PATCH" | "DELETE";
  *
  * @param endpoint The API endpoint to call.
  * @param method The HTTP method to use.
- * @param uuid The UUID for authorization (get from logging in)
+g * @param uuid The UUID for authorization (get from logging in)
  * @param body The request body to send.
  * @returns The response from the API.
  * @throws An error if the HTTP response is not OK.
@@ -21,6 +21,7 @@ export async function apiRequest<T>(
   uuid?: string,
   body?: object,
 ): Promise<T> {
+  console.log(endpoint);
   const options = {
     method,
     headers: {
