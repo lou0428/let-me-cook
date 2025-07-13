@@ -1,5 +1,7 @@
 // Base URL for the main (not CV) backend
-const API_BASE_URL = "http://let-me-cook.trussable.xyz:5151/v1";
+export const BACKEND_URL = "http://let-me-cook.trussable.xyz:5151/v1";
+// Base URL for the CV backend
+export const CV_BACKEND_URL = "localhost:5555/v1";
 
 export type Method = "GET" | "POST" | "PATCH" | "DELETE";
 
@@ -29,7 +31,7 @@ export async function apiRequest<T>(
   };
 
   // Make the API request and check if the response is OK
-  const response = await fetch(`${API_BASE_URL}${endpoint}`, options);
+  const response = await fetch(endpoint, options);
 
   if (!response.ok) {
     const info = await response.text();
@@ -37,17 +39,4 @@ export async function apiRequest<T>(
   }
 
   return await response.json();
-}
-
-/**
- * Retrieve all records from the given endpoint.
- *
- * @template T The type of the records to retrieve.
- * @param endpoint The API endpoint to retrieve records from.
- * @param uuid The UUID for authorization (get from logging in)
- * @returns A promise that resolves to an array of records.
- * @throws An error if the HTTP response is not OK.
- */
-export async function read<T>(endpoint: string, uuid: string): Promise<T[]> {
-  return await (await apiRequest(endpoint, "GET", uuid)).json();
 }

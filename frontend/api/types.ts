@@ -37,6 +37,18 @@ export interface Appliance {
   type: string;
 }
 
+export interface ImageReq {
+  image: string;
+}
+
 export interface LoginResponse {
   session_token: string;
+}
+
+export interface ScanReponse {
+  boxes: { x1: number; y1: number; x2: number; y2: number }[];
+}
+
+export interface RecipeResponse {
+  recipes: Recipe[];
 }

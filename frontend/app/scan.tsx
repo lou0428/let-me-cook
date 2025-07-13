@@ -6,10 +6,13 @@ import {
   Image,
   Button,
 } from "react-native";
-import { CameraView, useCameraPermissions } from "expo-camera";
+import { CameraView, ScanningResult, useCameraPermissions } from "expo-camera";
 import { launchImageLibraryAsync } from "expo-image-picker";
-import { ImageManipulator } from "expo-image-manipulator";
-import { useRef, useState } from "react";
+import { useContext, useRef, useState } from "react";
+import { useCvApi } from "@/hooks/useApi";
+import { ImageReq } from "@/api/types";
+import { GlobalContext } from "@/context/global";
+import { useRouter } from "expo-router";
 
 interface PhotoTakerProps {
   onPhotoTaken: (uri: string) => void;
@@ -21,11 +24,12 @@ function Photo({ onPhotoTaken }: PhotoTakerProps) {
   async function handleImagePress() {
     const result = await launchImageLibraryAsync({
       allowsEditing: true,
+      base64: true,
     });
 
     // If the user didn't cancel and an image is selected, update the state
     if (!result.canceled && result.assets && result.assets.length > 0) {
-      onPhotoTaken(result.assets[0].uri);
+      onPhotoTaken(result.assets[0].base64!);
     }
   }
 
@@ -58,9 +62,11 @@ function Camera({ onPhotoTaken }: PhotoTakerProps) {
       <Button
         title="Take Photo"
         onPress={async () => {
-          const picture = await cameraRef.current?.takePictureAsync();
+          const picture = await cameraRef.current?.takePictureAsync({
+            base64: true,
+          });
           if (picture) {
-            onPhotoTaken(picture.uri);
+            onPhotoTaken(picture.base64!);
           }
         }}
       />
@@ -70,18 +76,15 @@ function Camera({ onPhotoTaken }: PhotoTakerProps) {
 
 export default function Scan() {
   const [isReceiptScan, setIsReceiptScan] = useState(false);
+  const { setScanningResult } = useContext(GlobalContext);
   const [uri, setUri] = useState<string | null>(null);
+  const scanItems = useCvApi<ImageReq, ScanningResult>("/fridge/scan_items");
+  const router = useRouter();
 
-  async function scanPhoto(uri: string) {
-    const resized = await ImageManipulator.manipulate(uri)
-      .resize({
-        width: 640,
-        height: 640,
-      })
-      .renderAsync();
-    const saved = await resized.saveAsync({ base64: true });
-    setUri(saved.uri);
-    // console.log(saved.base64);
+  function scanPhoto(base64: string) {
+    const promise = scanItems({ image: base64 });
+    setScanningResult(promise);
+    router.push("/scan-result");
   }
 
   return (

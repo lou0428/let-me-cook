@@ -19,12 +19,13 @@ export default function Index() {
   const { setUuid } = useContext(GlobalContext);
   const apiLogin = useApi<User, LoginResponse>("/auth/login", "POST");
 
+  // TODO: log the user out if the session token is invalid
   // TODO: Add loading screen so user doesn't see login page temporarily
   useEffect(() => {
     getItemAsync("session_token").then((token) => {
       if (token) {
         setUuid(token);
-        router.replace("/home");
+        router.push("/home");
       }
     });
   }, []);
@@ -33,7 +34,7 @@ export default function Index() {
     const { session_token } = await apiLogin(values);
     setUuid(session_token);
     setItemAsync("session_token", session_token);
-    router.replace("/home");
+    router.push("/home");
   }
 
   return (
