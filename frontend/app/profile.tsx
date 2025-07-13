@@ -16,11 +16,15 @@ import { setItemAsync } from "expo-secure-store";
 import { GlobalContext } from "@/context/global";
 import { useRouter } from "expo-router";
 import GlobalColours from "@/styles/colours";
+import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
+import { useNavigation } from '@react-navigation/native';
 
 export default function UserProfile() {
   const router = useRouter();
   const { setUuid } = useContext(GlobalContext);
   const logout = useApi<undefined, void>("/user/logout", "POST");
+
+  const navigation = useNavigation();
 
   // Calorie Range
   const [calLow, setCalLow] = useState(1000);
@@ -58,8 +62,17 @@ export default function UserProfile() {
 
   return (
     <ScrollView contentContainerStyle={styles.container}>
+      <TouchableOpacity onPress={() => navigation.goBack()}>
+        <MaterialIcons name="arrow-back-ios-new" size={30} color={GlobalColours.darkGreen} style={styles.backButton} />
+      </TouchableOpacity>
+
+      <View style={styles.header}>
+        <Text style={styles.headingText}>Profile</Text>
+      </View>
+
       <TouchableOpacity style={styles.profileSection}>
-        <View style={{ marginLeft: 10 }}>
+        <View style={styles.profileSection}>
+          <MaterialIcons name="account-circle" size={58} color={GlobalColours.darkGreen} style={styles.accountIcon} />
           <Text style={styles.usernameText}>Klaus</Text>
         </View>
       </TouchableOpacity>
@@ -126,8 +139,12 @@ export default function UserProfile() {
         </ButtonModal>
       </View>
 
-      <View style={styles.logoutButton}>
-        <Button title="Logout" onPress={onLogout} />
+      <View style={styles.logoutSection}>
+        <TouchableOpacity onPress={onLogout}>
+          <View style={styles.logoutButton}>
+            <Text style={styles.logoutText}>Logout</Text>
+          </View>
+        </TouchableOpacity>
       </View>
     </ScrollView>
   );
@@ -141,12 +158,36 @@ const styles = StyleSheet.create({
     width: '90%',
     alignSelf: 'center',
   },
+  header: {
+    width: '90%',
+    alignSelf: 'center',
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginTop: 0,
+    marginBottom: 10,
+    justifyContent: 'center',
+  },
+  headingText: {
+    textAlign: 'center',
+    fontSize: 30,
+    color: GlobalColours.darkGreen,
+  },
+  backButton: {
+    position: 'absolute',
+    top: 7,
+  },
   profileSection: {
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginTop: 10,
+  },
+  accountIcon: {
+    marginRight: 10,
   },
   usernameText: {
+    fontWeight: 'bold',
     fontSize: 24,
+    textAlign: 'center',
   },
   heading: {
     fontSize: 20,
@@ -162,7 +203,21 @@ const styles = StyleSheet.create({
     marginTop: 20,
     marginBottom: 10,
   },
-  logoutButton: {
+  logoutSection: {
     marginTop: 20,
-  }
+  },
+  logoutButton: {
+    backgroundColor: GlobalColours.darkGreen,
+    borderRadius: 16,
+    alignItems: 'center',
+    textAlign: 'center',
+    width: '100%',
+    paddingTop: 10,
+    paddingBottom: 10,
+  },
+  logoutText: {
+    color: GlobalColours.beige,
+    fontWeight: 'bold',
+    fontSize: 18,
+  },
 });

@@ -1,6 +1,7 @@
 import React, { useRef, useState } from 'react';
 import { View, Text, TextInput, TouchableOpacity, ScrollView, StyleSheet } from "react-native";
 
+import { useNavigation } from '@react-navigation/native';
 import PopupModal from "@/components/PopupModal";
 import Fonts from '../styles/fonts';
 import GlobalColours from '../styles/colours';
@@ -12,6 +13,8 @@ interface Vegetable {
 }
 
 export default function Pantry() {
+  const navigation = useNavigation();
+
   const scrollViewRef = useRef<ScrollView | null>(null);
   const [vegetableSectionY, setVegetableSectionY] = useState(0);
   const [fruitSectionY, setFruitSectionY] = useState(0);
@@ -115,7 +118,12 @@ export default function Pantry() {
 
   return (
     <View style={styles.container}>
-      <Text style={styles.headingText}>Pantry</Text>
+      <TouchableOpacity onPress={() => navigation.goBack()}>
+        <MaterialIcons name="arrow-back-ios-new" size={30} color={GlobalColours.darkGreen} style={styles.backButton} />
+      </TouchableOpacity>
+      <View style={styles.header}>  
+        <Text style={styles.headingText}>Pantry</Text>
+      </View>
 
       <View style={styles.searchContainer}>
         <MaterialIcons name="search" size={28} color={GlobalColours.darkGreen} style={styles.searchIcon} />
@@ -234,12 +242,24 @@ const styles = StyleSheet.create({
     backgroundColor: GlobalColours.lightGreen,
     padding: 0,
   },
+  header: {
+    width: '90%',
+    alignSelf: 'center',
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginTop: 10,
+    marginBottom: 10,
+    justifyContent: 'center',
+  },
   headingText: {
-    fontSize: 30,
-    fontFamily: Fonts.titleBold,
-    color: GlobalColours.darkGreen,
     textAlign: 'center',
-    marginTop: 15,
+    fontSize: 30,
+    color: GlobalColours.darkGreen,
+  },
+  backButton: {
+    position: 'absolute',
+    left: 15,
+    top: 18,
   },
   searchContainer: {
     marginTop: 15,

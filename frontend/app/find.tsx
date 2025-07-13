@@ -5,8 +5,10 @@ import RecipeCard from "@/components/RecipeCard";
 import Slider from "@/components/Slider";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { useState } from "react";
-import { FlatList, ScrollView, StyleSheet, Text, View } from "react-native";
+import { FlatList, ScrollView, StyleSheet, Text, View, TouchableOpacity } from "react-native";
 import GlobalColours from "../styles/colours";
+import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
+import { useNavigation } from '@react-navigation/native';
 
 const CUISINES = [
   "Italian",
@@ -120,6 +122,8 @@ export default function Find() {
 
   // console.log("Selected cuisines:", cuisines);
 
+  const navigation = useNavigation();
+
   // Filter recipes based on selected filters
   const filteredRecipes = DUMMY_DATA.filter(recipe =>
     (cuisines.length === 0 || cuisines.includes(recipe.cuisine)) &&
@@ -133,6 +137,14 @@ export default function Find() {
 
   return (
     <View style={styles.container}>
+      <TouchableOpacity onPress={() => navigation.goBack()}>
+        <MaterialIcons name="arrow-back-ios-new" size={30} color={GlobalColours.darkGreen} style={styles.backButton} />
+      </TouchableOpacity>
+
+      <View style={styles.header}>
+        <Text style={styles.headingText}>Find Recipes</Text>
+      </View>
+
       <View style={styles.filtering}>
         <ScrollView horizontal style={styles.filterButtons}>
           <ButtonModal title="Cuisine">
@@ -233,6 +245,24 @@ const styles = StyleSheet.create({
     flex: 1,
     padding: 15, 
     backgroundColor: GlobalColours.lightGreen,
+  },
+  header: {
+    width: '90%',
+    alignSelf: 'center',
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginTop: 0,
+    marginBottom: 10,
+    justifyContent: 'center',
+  },
+  headingText: {
+    textAlign: 'center',
+    fontSize: 30,
+    color: GlobalColours.darkGreen,
+  },
+  backButton: {
+    position: 'absolute',
+    top: 7,
   },
   recipeContainer: {
     flex: 1,
