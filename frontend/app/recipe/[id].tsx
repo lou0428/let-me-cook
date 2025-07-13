@@ -1,9 +1,21 @@
-import { useLocalSearchParams } from "expo-router";
-import { Text, View, StyleSheet, Image, FlatList, Button } from "react-native";
+import { useLocalSearchParams, useRouter } from "expo-router";
+import React, { useState } from "react";
+import {
+  Button,
+  FlatList,
+  Image,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+} from "react-native";
+import StarRating from "react-native-star-rating-widget";
 
-import Fonts from "../../styles/fonts";
-import GlobalColours from "../../styles/colours";
 import { RecipeFull } from "@/api/types";
+import PopupModal from "@/components/PopupModal";
+import GlobalColours from "../../styles/colours";
+import Fonts from "../../styles/fonts";
+import { useApi, useGet } from "@/hooks/useApi";
 
 const DUMMY_DATA: RecipeFull = {
   name: "Raw Egg",
@@ -22,20 +34,66 @@ const DUMMY_DATA: RecipeFull = {
 
 const getDifficultyStyle = (difficulty: string) => {
   switch (difficulty.toLowerCase()) {
-    case 'easy':
+    case "easy":
       return styles.easy;
-    case 'medium':
+    case "medium":
       return styles.medium;
-    case 'hard':
+    case "hard":
       return styles.hard;
     default:
       return styles.default;
   }
 };
 
+const RatingSatisfaction = () => {
+  const [rating, setRating] = useState(0);
+  return <StarRating rating={rating} onChange={setRating} />;
+};
+
+const RatingDifficulty = () => {
+  const [rating, setRating] = useState(0);
+  return (
+    <StarRating
+      rating={rating}
+      onChange={setRating}
+      maxStars={3}
+      enableHalfStar={false}
+    />
+  );
+};
+
 export default function RecipePage() {
   const { id } = useLocalSearchParams();
+  // const {
+  //   data: recipe,
+  //   loading,
+  //   error,
+  // } = useGet<RecipeFull | null>(`/recipes/${id}`, null);
+  const cooked = useApi(`/recipes/${id}/cooked`, "POST");
+  // TODO: use actual data. Don't currently since don't have ids that work yet
   const recipe = DUMMY_DATA;
+  const router = useRouter();
+
+  const [isModalVisible, setIsModalVisible] = useState(false);
+
+  function handleFinished() {
+    setIsModalVisible(true);
+    // cooked(undefined);
+    // TODO: show a loading indicator before the ratings appear in the modal (but loading thing is in modal) until this returns
+  }
+
+  const handleSubmit = () => {
+    setIsModalVisible(false);
+    router.replace("/home");
+  };
+
+  // if (loading) {
+  //   return <Text>Loading</Text>;
+  // }
+  //
+  // if (error) {
+  //   return <Text>Error: {error}</Text>;
+  // }
 
   return (
     <View style={styles.container}>
@@ -44,11 +102,15 @@ export default function RecipePage() {
       <Text style={styles.heading}>{recipe.name}</Text>
 
       <View style={styles.recipeMainInfo}>
-        <Text style={[styles.difficultyText, getDifficultyStyle(recipe.difficulty)]}>
+        <Text
+          style={[styles.difficultyText, getDifficultyStyle(recipe.difficulty)]}
+        >
           {recipe.difficulty}
         </Text>
         <Text style={styles.infoText}>{recipe.cuisine}</Text>
-        <Text style={styles.infoText}>Cook time: {recipe.cooking_time} min</Text>
+        <Text style={styles.infoText}>
+          Cook time: {recipe.cooking_time} min
+        </Text>
       </View>
 
       <View style={styles.recipeInfo}>
@@ -66,8 +128,10 @@ export default function RecipePage() {
           keyExtractor={(item) => item.name}
           renderItem={(item) => (
             <View style={styles.bulletRow}>
-              <View style={styles.bulletPoint}/>
-              <Text>{item.item.name} x{item.item.quantity}</Text>
+              <View style={styles.bulletPoint} />
+              <Text>
+                {item.item.name} x{item.item.quantity}
+              </Text>
             </View>
           )}
         />
@@ -77,12 +141,37 @@ export default function RecipePage() {
       <View>
         {recipe.instructions.map((step, index) => (
           <View key={index}>
-            <Text>{index + 1}. {step}</Text>
+            <Text>
+              {index + 1}. {step}
+            </Text>
           </View>
         ))}
       </View>
 
-      <Button title="Finished!" />
+      <Button title="Finished!" onPress={handleFinished} />
+      <PopupModal
+        title="Rate this Recipe"
+        visible={isModalVisible}
+        onClose={() => setIsModalVisible(true)}
+      >
+        <View style={{ alignItems: "center" }}>
+          <View style={{ alignItems: "center" }}>
+            <Text>Recipe Satisfaction</Text>
+            <RatingSatisfaction></RatingSatisfaction>
+            <Text>Recipe Difficulty</Text>
+            <RatingDifficulty></RatingDifficulty>
+
+            <View style={{ alignItems: "center" }}>
+              <TouchableOpacity
+                onPress={handleSubmit}
+                style={styles.submitButton}
+              >
+                <Text style={styles.submitButtonText}>Submit</Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+        </View>
+      </PopupModal>
     </View>
   );
 }
@@ -92,8 +181,8 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: GlobalColours.lightGreen,
     padding: 20,
-    width: '90%',
-    alignSelf: 'center',
+    width: "90%",
+    alignSelf: "center",
     borderRadius: 16,
   },
   heading: {
@@ -102,36 +191,36 @@ const styles = StyleSheet.create({
     marginBottom: 10,
   },
   recipeImage: {
-    height: 200, 
+    height: 200,
     width: 300,
-    resizeMode: 'contain',
-    alignSelf: 'center',
+    resizeMode: "contain",
+    alignSelf: "center",
   },
   difficultyText: {
     paddingHorizontal: 8,
     paddingVertical: 4,
     borderRadius: 16,
     fontSize: 14,
-    fontWeight: '600',
-    overflow: 'hidden',
-    alignSelf: 'flex-start',
+    fontWeight: "600",
+    overflow: "hidden",
+    alignSelf: "flex-start",
     marginRight: 10,
   },
   easy: {
-    backgroundColor: '#e6f7e0',
-    color: '#2e7d32',
+    backgroundColor: "#e6f7e0",
+    color: "#2e7d32",
   },
   medium: {
-    backgroundColor: '#fff3e0',
-    color: '#ff6d00',
+    backgroundColor: "#fff3e0",
+    color: "#ff6d00",
   },
   hard: {
-    backgroundColor: '#ffebee',
-    color: '#c62828',
+    backgroundColor: "#ffebee",
+    color: "#c62828",
   },
   default: {
-    backgroundColor: '#f5f5f5',
-    color: '#212121',
+    backgroundColor: "#f5f5f5",
+    color: "#212121",
   },
   infoText: {
     marginRight: 10,
@@ -139,30 +228,43 @@ const styles = StyleSheet.create({
     paddingVertical: 4,
     borderRadius: 16,
     fontSize: 14,
-    fontWeight: '600',
-    overflow: 'hidden',
-    alignSelf: 'flex-start',
+    fontWeight: "600",
+    overflow: "hidden",
+    alignSelf: "flex-start",
     backgroundColor: GlobalColours.green,
     color: GlobalColours.white,
   },
   recipeMainInfo: {
-    flexDirection: 'row',
+    flexDirection: "row",
   },
   recipeInfo: {
-    flexDirection: 'row',
+    flexDirection: "row",
     marginTop: 8,
     marginBottom: 10,
   },
   bulletRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     marginBottom: 4,
   },
   bulletPoint: {
     width: 6,
     height: 6,
     borderRadius: 3,
-    backgroundColor: 'black',
+    backgroundColor: "black",
     marginRight: 8,
+  },
+  submitButton: {
+    backgroundColor: GlobalColours.lightGreen,
+    borderRadius: 8,
+    justifyContent: "center",
+    alignItems: "center",
+    padding: 10,
+    width: 80,
+    margin: 5,
+  },
+  submitButtonText: {
+    fontWeight: "bold",
+    fontSize: 16,
   },
 });
