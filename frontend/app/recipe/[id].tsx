@@ -44,6 +44,26 @@ export default function RecipePage() {
   const [isModalVisible, setIsModalVisible] = useState(false);
   const [inputError, setInputError] = useState<string | null>(null);
 
+  const handleSave = () => {
+    if (!validateQuantity(newQuantity)) {
+      return;
+    }
+  };
+
+  const validateQuantity = (num: number) => {
+    // const num = parseInt(value);
+    if (isNaN(num)) {
+      setInputError('Please enter a valid number');
+      return false;
+    }
+    if (num < 0) {
+      setInputError('Quantity cannot be negative');
+      return false;
+    }
+    setInputError(null);
+    return true;
+  };
+
   const handleSubmit = () => {
     setIsModalVisible(false);
     router.replace("/home");
@@ -69,28 +89,6 @@ export default function RecipePage() {
           enableHalfStar={false}
         />
     );
-  };
-
-  // const handleSave = () => {
-  //   if (!currentVegetable) return;
-  //   if (!validateQuantity(newQuantity)) {
-  //     return;
-  //   }
-  //   setIsModalVisible(false);
-  // };
-
-  const validateQuantity = (num: number) => {
-    // const num = parseInt(value);
-    if (isNaN(num)) {
-      setInputError('Please enter a valid number');
-      return false;
-    }
-    if (num < 0) {
-      setInputError('Quantity cannot be negative');
-      return false;
-    }
-    setInputError(null);
-    return true;
   };
 
   
