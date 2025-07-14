@@ -6,32 +6,16 @@ import {
   StyleSheet,
   Text,
   TouchableOpacity,
-  View
+  View,
 } from "react-native";
 import StarRating from "react-native-star-rating-widget";
-import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
-import { useNavigation } from '@react-navigation/native';
+import MaterialIcons from "react-native-vector-icons/MaterialIcons";
+import { useNavigation } from "@react-navigation/native";
 
-import { RecipeFull } from "@/api/types";
 import PopupModal from "@/components/PopupModal";
-import { useApi } from "@/hooks/useApi";
+import { useApi, useGet } from "@/hooks/useApi";
 import GlobalColours from "../../styles/colours";
-import Fonts from "../../styles/fonts";
-
-const DUMMY_DATA: RecipeFull = {
-  name: "Raw Egg",
-  id: "1",
-  cuisine: "French",
-  calories: 100,
-  cookware: 2,
-  difficulty: "Easy",
-  cooking_time: 0,
-  image:
-    "https://www.australianeggs.org.au/assets/tiles/eggs-on-plate__FocusFillWyIwLjAwIiwiMC4wMCIsMTIwMCw2Mjhd.png",
-  ingredients: [{ name: "Egg", quantity: 1 }],
-  description: "A simple recipe for a raw egg dish.",
-  instructions: ["Crack the egg into a bowl.", "Enjoy the raw egg."],
-};
+import { RecipeFull } from "@/api/types";
 
 const getDifficultyStyle = (difficulty: string) => {
   switch (difficulty.toLowerCase()) {
@@ -67,14 +51,13 @@ export default function RecipePage() {
   const navigation = useNavigation();
 
   const { id } = useLocalSearchParams();
-  // const {
-  //   data: recipe,
-  //   loading,
-  //   error,
-  // } = useGet<RecipeFull | null>(`/recipes/${id}`, null);
+  const {
+    data: recipe,
+    loading,
+    error,
+  } = useGet<RecipeFull>(`/recipes/${id}`, null!);
   const cooked = useApi(`/recipes/${id}/cooked`, "POST");
   // TODO: use actual data. Don't currently since don't have ids that work yet
-  const recipe = DUMMY_DATA;
   const router = useRouter();
 
   const [isModalVisible, setIsModalVisible] = useState(false);
@@ -90,42 +73,43 @@ export default function RecipePage() {
     router.replace("/home");
   };
 
-  // if (loading) {
-  //   return <Text>Loading</Text>;
-  // }
-  //
-  // if (error) {
-  //   return <Text>Error: {error}</Text>;
-  // }
+  if (loading) {
+    return <Text>Loading</Text>;
+  }
+
+  if (error) {
+    return <Text>Error: {error}</Text>;
+  }
 
   return (
     <View style={styles.container}>
       <TouchableOpacity onPress={() => navigation.goBack()}>
-          <MaterialIcons 
-              name="arrow-back-ios-new" 
-              size={30} 
-              color={GlobalColours.darkGreen} 
-              style={styles.backButton} 
-          />
+        <MaterialIcons
+          name="arrow-back-ios-new"
+          size={30}
+          color={GlobalColours.darkGreen}
+          style={styles.backButton}
+        />
       </TouchableOpacity>
 
       <View style={styles.header}>
-          <Text style={styles.headingText}>{recipe.name}</Text>
+        <Text style={styles.headingText}>{recipe.name}</Text>
       </View>
 
-      <Image source={{ uri: recipe.image }} style={styles.recipeImage} />
+      <Image source={{ uri: recipe.image_url }} style={styles.recipeImage} />
 
       <View style={styles.recipeInfoSection}>
         <View style={styles.recipeMainInfo}>
           <Text
-            style={[styles.difficultyText, getDifficultyStyle(recipe.difficulty)]}
+            style={[
+              styles.difficultyText,
+              getDifficultyStyle(recipe.difficulty),
+            ]}
           >
             {recipe.difficulty}
           </Text>
           <Text style={styles.infoText}>{recipe.cuisine}</Text>
-          <Text style={styles.infoText}>
-            Cook time: {recipe.cooking_time} min
-          </Text>
+          <Text style={styles.infoText}>Cook time: {recipe.time} min</Text>
         </View>
 
         <View style={styles.recipeInfo}>
@@ -135,18 +119,20 @@ export default function RecipePage() {
       </View>
 
       <Text style={styles.sectionHeader}>Description</Text>
-      <Text style={[styles.contentTextContainer, styles.contentText]}>{recipe.description}</Text>
+      <Text style={[styles.contentTextContainer, styles.contentText]}>
+        {recipe.description}
+      </Text>
 
       <Text style={styles.sectionHeader}>Ingredients</Text>
       <View>
         <FlatList
           data={recipe.ingredients}
-          keyExtractor={(item) => item.name}
+          keyExtractor={(item) => item.item_name}
           renderItem={(item) => (
             <View style={[styles.bulletRow, styles.contentTextContainer]}>
               <View style={styles.bulletPoint} />
               <Text style={styles.contentText}>
-                {item.item.name} x{item.item.quantity}
+                {item.item.item_name} x{item.item.quantity}
               </Text>
             </View>
           )}
@@ -204,26 +190,26 @@ const styles = StyleSheet.create({
     borderRadius: 16,
   },
   header: {
-    width: '90%',
-    alignSelf: 'center',
-    flexDirection: 'row',
-    alignItems: 'center',
+    width: "90%",
+    alignSelf: "center",
+    flexDirection: "row",
+    alignItems: "center",
     marginTop: 10,
-    justifyContent: 'center',
+    justifyContent: "center",
   },
   headingText: {
-    textAlign: 'center',
+    textAlign: "center",
     fontSize: 28,
     color: GlobalColours.darkGreen,
-    fontWeight: 'bold',
+    fontWeight: "bold",
   },
   backButton: {
-    position: 'absolute',
+    position: "absolute",
     top: 17,
   },
   sectionHeader: {
     fontSize: 20,
-    fontWeight: 'bold',
+    fontWeight: "bold",
     marginBottom: 5,
     color: GlobalColours.darkGreen,
   },
@@ -324,5 +310,5 @@ const styles = StyleSheet.create({
     fontWeight: "bold",
     fontSize: 18,
     color: GlobalColours.lightGreen,
-  }
+  },
 });

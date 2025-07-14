@@ -5,10 +5,18 @@ import RecipeCard from "@/components/RecipeCard";
 import Slider from "@/components/Slider";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { useState } from "react";
-import { FlatList, ScrollView, StyleSheet, Text, View, TouchableOpacity } from "react-native";
+import {
+  FlatList,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
+  TouchableOpacity,
+} from "react-native";
 import GlobalColours from "../styles/colours";
-import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
-import { useNavigation } from '@react-navigation/native';
+import MaterialIcons from "react-native-vector-icons/MaterialIcons";
+import { useNavigation } from "@react-navigation/native";
+import { useGet } from "@/hooks/useApi";
 
 const CUISINES = [
   "Italian",
@@ -101,7 +109,10 @@ const DUMMY_DATA: Recipe[] = [
 
 const Thumb = (type: "high" | "low") => (
   <View
-    style={[styles.thumb, { backgroundColor: type === "high" ? "pink": GlobalColours.lightGreen }]}
+    style={[
+      styles.thumb,
+      { backgroundColor: type === "high" ? "pink" : GlobalColours.lightGreen },
+    ]}
   />
 );
 const Rail = () => <View style={styles.rail} />;
@@ -116,8 +127,14 @@ export default function Find() {
   const [minTime, setMinTime] = useState(0);
   const [maxTime, setMaxTime] = useState(180);
 
+  const { data, loading, error } = useGet<Recipe[]>("/recipes/search", []);
+
   // Map difficulty string to a number for filtering
-  const difficultyMap: { [key: string]: number } = { "Easy": 0, "Medium": 1, "Hard": 2 };
+  const difficultyMap: { [key: string]: number } = {
+    Easy: 0,
+    Medium: 1,
+    Hard: 2,
+  };
   const difficultyMapSlider = ["Easy", "Medium", "Hard"];
 
   // console.log("Selected cuisines:", cuisines);
@@ -125,20 +142,29 @@ export default function Find() {
   const navigation = useNavigation();
 
   // Filter recipes based on selected filters
-  const filteredRecipes = DUMMY_DATA.filter(recipe =>
-    (cuisines.length === 0 || cuisines.includes(recipe.cuisine)) &&
-    difficultyMap[recipe.difficulty] >= minDifficulty &&
-    difficultyMap[recipe.difficulty] <= maxDifficulty &&
-    recipe.calories >= minCalories &&
-    recipe.calories <= maxCalories &&
-    recipe.cooking_time >= minTime &&
-    recipe.cooking_time <= maxTime
+  const filteredRecipes = data.filter(
+    (recipe) =>
+      (recipe.cuisine === "N/A" ||
+        cuisines.length === 0 ||
+        cuisines.includes(recipe.cuisine)) &&
+      ((difficultyMap[recipe.difficulty] >= minDifficulty &&
+        difficultyMap[recipe.difficulty] <= maxDifficulty) ||
+        recipe.difficulty === "N/A") &&
+      (recipe.calories === "N/A" ||
+        (recipe.calories >= minCalories && recipe.calories <= maxCalories)) &&
+      (recipe.time === "N/A" ||
+        (recipe.time >= minTime && recipe.time <= maxTime)),
   );
 
   return (
     <View style={styles.container}>
       <TouchableOpacity onPress={() => navigation.goBack()}>
-        <MaterialIcons name="arrow-back-ios-new" size={30} color={GlobalColours.darkGreen} style={styles.backButton} />
+        <MaterialIcons
+          name="arrow-back-ios-new"
+          size={30}
+          color={GlobalColours.darkGreen}
+          style={styles.backButton}
+        />
       </TouchableOpacity>
 
       <View style={styles.header}>
@@ -163,8 +189,16 @@ export default function Find() {
               high={maxDifficulty}
               setLow={setMinDifficulty}
               setHigh={setMaxDifficulty}
-              renderLowValue={(value) => <Text style={styles.sliderText}>{difficultyMapSlider[value]}</Text>}
-              renderHighValue={(value) => <Text style={styles.sliderText}>{difficultyMapSlider[value]}</Text>}
+              renderLowValue={(value) => (
+                <Text style={styles.sliderText}>
+                  {difficultyMapSlider[value]}
+                </Text>
+              )}
+              renderHighValue={(value) => (
+                <Text style={styles.sliderText}>
+                  {difficultyMapSlider[value]}
+                </Text>
+              )}
               style={styles.slider}
               renderThumb={Thumb}
               renderRail={Rail}
@@ -180,8 +214,12 @@ export default function Find() {
               high={maxCalories}
               setLow={setMinCalories}
               setHigh={setMaxCalories}
-              renderLowValue={(value) => <Text style={styles.sliderText}>{value}</Text>}
-              renderHighValue={(value) => <Text style={styles.sliderText}>{value}</Text>}
+              renderLowValue={(value) => (
+                <Text style={styles.sliderText}>{value}</Text>
+              )}
+              renderHighValue={(value) => (
+                <Text style={styles.sliderText}>{value}</Text>
+              )}
               style={styles.slider}
               renderThumb={Thumb}
               renderRail={Rail}
@@ -197,8 +235,12 @@ export default function Find() {
               high={maxTime}
               setLow={setMinTime}
               setHigh={setMaxTime}
-              renderLowValue={(value) => <Text style={styles.sliderText}>{value}</Text>}
-              renderHighValue={(value) => <Text style={styles.sliderText}>{value}</Text>}
+              renderLowValue={(value) => (
+                <Text style={styles.sliderText}>{value}</Text>
+              )}
+              renderHighValue={(value) => (
+                <Text style={styles.sliderText}>{value}</Text>
+              )}
               style={styles.slider}
               renderThumb={Thumb}
               renderRail={Rail}
@@ -209,25 +251,25 @@ export default function Find() {
 
         <View style={styles.button}>
           <Ionicons
-              name="trash-bin"
-              size={30}
-              color= {GlobalColours.darkGreen}
-              paddingRight={3}
-              paddingLeft= {3}
-              onPress={() => {
-                setCuisines(CUISINES);         // Reset cuisines to all
-                setMinDifficulty(0);           // Reset difficulty
-                setMaxDifficulty(2);
-                setMinCalories(0);             // Reset calories
-                setMaxCalories(1000);
-                setMinTime(0);                 // Reset time
-                setMaxTime(180);
-              }}
+            name="trash-bin"
+            size={30}
+            color={GlobalColours.darkGreen}
+            paddingRight={3}
+            paddingLeft={3}
+            onPress={() => {
+              setCuisines(CUISINES); // Reset cuisines to all
+              setMinDifficulty(0); // Reset difficulty
+              setMaxDifficulty(2);
+              setMinCalories(0); // Reset calories
+              setMaxCalories(1000);
+              setMinTime(0); // Reset time
+              setMaxTime(180);
+            }}
           />
         </View>
       </View>
 
-      <FlatList 
+      <FlatList
         data={filteredRecipes}
         keyExtractor={(r) => r.id}
         renderItem={({ item }) => <RecipeCard recipe={item} />}
@@ -241,27 +283,27 @@ export default function Find() {
 const THUMB_RADIUS = 10;
 
 const styles = StyleSheet.create({
-  container: { 
+  container: {
     flex: 1,
-    padding: 15, 
+    padding: 15,
     backgroundColor: GlobalColours.lightGreen,
   },
   header: {
-    width: '90%',
-    alignSelf: 'center',
-    flexDirection: 'row',
-    alignItems: 'center',
+    width: "90%",
+    alignSelf: "center",
+    flexDirection: "row",
+    alignItems: "center",
     marginBottom: 10,
-    justifyContent: 'center',
+    justifyContent: "center",
   },
   headingText: {
-    textAlign: 'center',
+    textAlign: "center",
     fontSize: 28,
     color: GlobalColours.darkGreen,
-    fontWeight: 'bold',
+    fontWeight: "bold",
   },
   backButton: {
-    position: 'absolute',
+    position: "absolute",
     top: 5,
   },
   recipeContainer: {

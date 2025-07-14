@@ -24,10 +24,10 @@ export interface Recipe {
   id: string;
   name: string;
   cuisine: string;
-  calories: number;
+  calories: number | "N/A";
   difficulty: string;
   cookware: number;
-  cooking_time: number;
+  time: number | "N/A";
   image_url: string;
 }
 

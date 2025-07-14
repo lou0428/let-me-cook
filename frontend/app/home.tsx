@@ -32,7 +32,6 @@ function HorizontalScrollRecipes({
   if (error) {
     return <Text>Error: {error}</Text>;
   }
-  console.log(data);
 
   return (
     <View>
