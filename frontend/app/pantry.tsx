@@ -255,13 +255,14 @@ const styles = StyleSheet.create({
   },
   headingText: {
     textAlign: 'center',
-    fontSize: 30,
+    fontSize: 28,
     color: GlobalColours.darkGreen,
+    fontWeight: 'bold',
   },
   backButton: {
     position: 'absolute',
-    left: 15,
-    top: 18,
+    top: 17,
+    left: 20,
   },
   searchContainer: {
     marginTop: 15,

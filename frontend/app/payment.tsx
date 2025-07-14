@@ -114,12 +114,13 @@ const styles = StyleSheet.create({
     },
     headingText: {
         textAlign: 'center',
-        fontSize: 30,
+        fontSize: 28,
         color: GlobalColours.darkGreen,
+        fontWeight: 'bold',
     },
     backButton: {
         position: 'absolute',
-        top: 7,
+        top: 5,
     },
     paymentPlans: {
         flexDirection: 'column',

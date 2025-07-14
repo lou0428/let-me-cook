@@ -251,18 +251,18 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
     flexDirection: 'row',
     alignItems: 'center',
-    marginTop: 0,
     marginBottom: 10,
     justifyContent: 'center',
   },
   headingText: {
     textAlign: 'center',
-    fontSize: 30,
+    fontSize: 28,
     color: GlobalColours.darkGreen,
+    fontWeight: 'bold',
   },
   backButton: {
     position: 'absolute',
-    top: 7,
+    top: 5,
   },
   recipeContainer: {
     flex: 1,

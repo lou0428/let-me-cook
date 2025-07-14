@@ -9,6 +9,8 @@ import {
   View
 } from "react-native";
 import StarRating from "react-native-star-rating-widget";
+import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
+import { useNavigation } from '@react-navigation/native';
 
 import { RecipeFull } from "@/api/types";
 import PopupModal from "@/components/PopupModal";
@@ -62,6 +64,8 @@ const RatingDifficulty = () => {
 };
 
 export default function RecipePage() {
+  const navigation = useNavigation();
+
   const { id } = useLocalSearchParams();
   // const {
   //   data: recipe,
@@ -96,39 +100,52 @@ export default function RecipePage() {
 
   return (
     <View style={styles.container}>
+      <TouchableOpacity onPress={() => navigation.goBack()}>
+          <MaterialIcons 
+              name="arrow-back-ios-new" 
+              size={30} 
+              color={GlobalColours.darkGreen} 
+              style={styles.backButton} 
+          />
+      </TouchableOpacity>
+
+      <View style={styles.header}>
+          <Text style={styles.headingText}>{recipe.name}</Text>
+      </View>
+
       <Image source={{ uri: recipe.image }} style={styles.recipeImage} />
 
-      <Text style={styles.heading}>{recipe.name}</Text>
+      <View style={styles.recipeInfoSection}>
+        <View style={styles.recipeMainInfo}>
+          <Text
+            style={[styles.difficultyText, getDifficultyStyle(recipe.difficulty)]}
+          >
+            {recipe.difficulty}
+          </Text>
+          <Text style={styles.infoText}>{recipe.cuisine}</Text>
+          <Text style={styles.infoText}>
+            Cook time: {recipe.cooking_time} min
+          </Text>
+        </View>
 
-      <View style={styles.recipeMainInfo}>
-        <Text
-          style={[styles.difficultyText, getDifficultyStyle(recipe.difficulty)]}
-        >
-          {recipe.difficulty}
-        </Text>
-        <Text style={styles.infoText}>{recipe.cuisine}</Text>
-        <Text style={styles.infoText}>
-          Cook time: {recipe.cooking_time} min
-        </Text>
+        <View style={styles.recipeInfo}>
+          <Text style={styles.infoText}>Calories: {recipe.calories}</Text>
+          <Text style={styles.infoText}>Cookware: {recipe.cookware}</Text>
+        </View>
       </View>
 
-      <View style={styles.recipeInfo}>
-        <Text style={styles.infoText}>Calories: {recipe.calories}</Text>
-        <Text style={styles.infoText}>Cookware: {recipe.cookware}</Text>
-      </View>
+      <Text style={styles.sectionHeader}>Description</Text>
+      <Text style={[styles.contentTextContainer, styles.contentText]}>{recipe.description}</Text>
 
-      <Text style={styles.heading}>Description</Text>
-      <Text>{recipe.description}</Text>
-
-      <Text style={styles.heading}>Ingredients</Text>
+      <Text style={styles.sectionHeader}>Ingredients</Text>
       <View>
         <FlatList
           data={recipe.ingredients}
           keyExtractor={(item) => item.name}
           renderItem={(item) => (
-            <View style={styles.bulletRow}>
+            <View style={[styles.bulletRow, styles.contentTextContainer]}>
               <View style={styles.bulletPoint} />
-              <Text>
+              <Text style={styles.contentText}>
                 {item.item.name} x{item.item.quantity}
               </Text>
             </View>
@@ -136,11 +153,11 @@ export default function RecipePage() {
         />
       </View>
 
-      <Text style={styles.heading}>Directions</Text>
-      <View>
+      <Text style={styles.sectionHeader}>Directions</Text>
+      <View style={styles.contentTextContainer}>
         {recipe.instructions.map((step, index) => (
           <View key={index}>
-            <Text>
+            <Text style={styles.contentText}>
               {index + 1}. {step}
             </Text>
           </View>
@@ -186,16 +203,38 @@ const styles = StyleSheet.create({
     alignSelf: "center",
     borderRadius: 16,
   },
-  heading: {
-    fontFamily: Fonts.titleBold,
-    fontSize: 24,
-    marginBottom: 10,
+  header: {
+    width: '90%',
+    alignSelf: 'center',
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginTop: 10,
+    justifyContent: 'center',
+  },
+  headingText: {
+    textAlign: 'center',
+    fontSize: 28,
+    color: GlobalColours.darkGreen,
+    fontWeight: 'bold',
+  },
+  backButton: {
+    position: 'absolute',
+    top: 17,
+  },
+  sectionHeader: {
+    fontSize: 20,
+    fontWeight: 'bold',
+    marginBottom: 5,
+    color: GlobalColours.darkGreen,
   },
   recipeImage: {
     height: 200,
     width: 300,
     resizeMode: "contain",
     alignSelf: "center",
+  },
+  recipeInfoSection: {
+    marginBottom: 10,
   },
   difficultyText: {
     paddingHorizontal: 8,
@@ -235,6 +274,12 @@ const styles = StyleSheet.create({
     backgroundColor: GlobalColours.green,
     color: GlobalColours.white,
   },
+  contentTextContainer: {
+    marginBottom: 20,
+  },
+  contentText: {
+    fontSize: 16,
+  },
   recipeMainInfo: {
     flexDirection: "row",
   },
@@ -273,11 +318,11 @@ const styles = StyleSheet.create({
     padding: 10,
     borderRadius: 8,
     alignItems: "center",
-    marginTop: 20,
+    marginTop: 10,
   },
   finishedButtonText: {
     fontWeight: "bold",
-    fontSize: 16,
+    fontSize: 18,
     color: GlobalColours.lightGreen,
   }
 });
