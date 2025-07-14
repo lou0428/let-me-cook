@@ -1,9 +1,7 @@
-import { ImageReq } from "@/api/types";
 import { GlobalContext } from "@/context/global";
-import { useCvApi } from "@/hooks/useApi";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { useNavigation } from "@react-navigation/native";
-import { CameraView, ScanningResult, useCameraPermissions } from "expo-camera";
+import { CameraView, useCameraPermissions } from "expo-camera";
 import { ImageManipulator } from "expo-image-manipulator";
 import { launchImageLibraryAsync } from "expo-image-picker";
 import { useRouter } from "expo-router";
@@ -91,9 +89,8 @@ function Camera({ onPhotoTaken }: PhotoTakerProps) {
 
 export default function Scan() {
   const [isReceiptScan, setIsReceiptScan] = useState(false);
-  const { setScanningResult } = useContext(GlobalContext);
+  const { setImage } = useContext(GlobalContext);
   const [uri, setUri] = useState<string | null>(null);
-  const scanItems = useCvApi<ImageReq, ScanningResult>("/fridge/scan_items");
   const router = useRouter();
   const navigation = useNavigation();
 
@@ -105,8 +102,7 @@ export default function Scan() {
       })
       .renderAsync();
     const saved = await resized.saveAsync({ base64: true });
-    const promise = scanItems({ image: saved.base64! });
-    setScanningResult(promise);
+    setImage(saved);
     router.push("/scan-result");
   }
 

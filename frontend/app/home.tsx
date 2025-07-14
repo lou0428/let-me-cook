@@ -5,64 +5,6 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 import { FlatList, Image, StyleSheet, Text, View } from "react-native";
 import GlobalColours from "../styles/colours";
 
-const DUMMY_DATA: Recipe[] = [
-  {
-    name: "Raw Egg",
-    id: "1",
-    cuisine: "French",
-    calories: 100,
-    cookware: 2,
-    difficulty: "Easy",
-    cooking_time: 0,
-    image:
-      "https://www.australianeggs.org.au/assets/tiles/eggs-on-plate__FocusFillWyIwLjAwIiwiMC4wMCIsMTIwMCw2Mjhd.png",
-  },
-  {
-    name: "Raw Egg",
-    id: "2",
-    cuisine: "French",
-    calories: 100,
-    cookware: 2,
-    difficulty: "Easy",
-    cooking_time: 0,
-    image:
-      "https://www.australianeggs.org.au/assets/tiles/eggs-on-plate__FocusFillWyIwLjAwIiwiMC4wMCIsMTIwMCw2Mjhd.png",
-  },
-  {
-    name: "Raw Egg",
-    id: "3",
-    cuisine: "French",
-    calories: 100,
-    cookware: 2,
-    difficulty: "Easy",
-    cooking_time: 0,
-    image:
-      "https://www.australianeggs.org.au/assets/tiles/eggs-on-plate__FocusFillWyIwLjAwIiwiMC4wMCIsMTIwMCw2Mjhd.png",
-  },
-  {
-    name: "Raw Egg",
-    id: "4",
-    cuisine: "French",
-    calories: 100,
-    cookware: 2,
-    difficulty: "Easy",
-    cooking_time: 0,
-    image:
-      "https://www.australianeggs.org.au/assets/tiles/eggs-on-plate__FocusFillWyIwLjAwIiwiMC4wMCIsMTIwMCw2Mjhd.png",
-  },
-  {
-    name: "Raw Egg",
-    id: "5",
-    cuisine: "French",
-    calories: 100,
-    cookware: 2,
-    difficulty: "Easy",
-    cooking_time: 0,
-    image:
-      "https://www.australianeggs.org.au/assets/tiles/eggs-on-plate__FocusFillWyIwLjAwIiwiMC4wMCIsMTIwMCw2Mjhd.png",
-  },
-];
-
 const NO_RECIPES = {
   recipes: [],
 };
@@ -70,7 +12,7 @@ const NO_RECIPES = {
 function RecipePreview({ recipe }: { recipe: Recipe }) {
   return (
     <LinkView style={styles.card} href={`/recipe/${recipe.id}`}>
-      <Image src={recipe.image} style={styles.previewImage} />
+      <Image src={recipe.image_url} style={styles.previewImage} />
       <Text style={styles.previewText}>{recipe.name}</Text>
     </LinkView>
   );
@@ -87,7 +29,7 @@ function HorizontalScrollRecipes({
 }: HorizontalScrollRecipesProps) {
   const { data, loading, error } = useGet<RecipeResponse>(
     recipeEndpoint,
-    NO_RECIPES
+    NO_RECIPES,
   );
 
   if (loading) {
@@ -116,7 +58,7 @@ export default function Home() {
     <View style={styles.container}>
       <HorizontalScrollRecipes
         heading="Suggested"
-        recipeEndpoint="/recipes/recommendations"
+        recipeEndpoint="/recipes/search"
       />
       <HorizontalScrollRecipes
         heading="Recent"

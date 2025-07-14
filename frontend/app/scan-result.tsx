@@ -1,9 +1,17 @@
 import { GlobalContext } from "@/context/global";
 import { useContext, useEffect, useState } from "react";
-import { Button, Text, View, TouchableOpacity, StyleSheet } from "react-native";
+import { Text, View, TouchableOpacity, StyleSheet, Image } from "react-native";
 import GlobalColours from "../styles/colours";
 import MaterialIcons from "react-native-vector-icons/MaterialIcons";
 import { useNavigation } from "@react-navigation/native";
+import { useCvApi } from "@/hooks/useApi";
+import { ImageReq, ScanReponse } from "@/api/types";
+import { ImageManipulator } from "expo-image-manipulator";
+
+function div(n: number) {
+  return n / 2;
+  // return Math.max(Math.floor(n / 2 - 1), 0);
+}
 
 /**
  * Page the user is directed to when they finish scanning so they can manually adjust the
@@ -11,19 +19,24 @@ import { useNavigation } from "@react-navigation/native";
  */
 export default function ScanResult() {
   const navigation = useNavigation();
+  const scanItems = useCvApi<ImageReq, ScanReponse>("/fridge/scan_items");
 
-  const { scanningResult } = useContext(GlobalContext);
+  const { image } = useContext(GlobalContext);
   const [loading, setLoading] = useState(true);
+  const [uri, setUri] = useState<string>("");
+  const [boxes, setBoxes] = useState<ScanReponse["boxes"]>([]);
 
   useEffect(() => {
-    scanningResult
-      ?.then((result) => {
-        setLoading(false);
-        console.log(result);
-      })
-      .catch((error) => {
-        console.log(error);
-      });
+    async function inner() {
+      const scannedResult = await scanItems({ image: image!.base64! });
+      console.log(scannedResult);
+      setUri(image!.uri);
+      setBoxes(scannedResult.boxes);
+
+      for (const box of scannedResult.boxes) {
+      }
+    }
+    inner();
   }, []);
 
   return (
@@ -39,6 +52,24 @@ export default function ScanResult() {
 
       <View style={styles.header}>
         <Text style={styles.headingText}>Adjust Scan Results</Text>
+      </View>
+
+      <View style={styles.imageContainer}>
+        <Image source={{ uri }} style={styles.image} />
+        {boxes.map((box, index) => (
+          <View
+            key={index}
+            style={[
+              styles.box,
+              {
+                left: div(box.x1),
+                top: div(box.y1),
+                width: div(box.x2 - box.x1),
+                height: div(box.y2 - box.y1),
+              },
+            ]}
+          />
+        ))}
       </View>
 
       <View style={styles.buttonContainer}>
@@ -98,5 +129,19 @@ const styles = StyleSheet.create({
     padding: 12,
     borderRadius: 100,
     alignItems: "center",
+  },
+  imageContainer: {
+    height: 320,
+    width: 320,
+    position: "relative",
+  },
+  image: {
+    height: "100%",
+    width: "100%",
+  },
+  box: {
+    borderWidth: 1,
+    borderColor: "red",
+    position: "absolute",
   },
 });
