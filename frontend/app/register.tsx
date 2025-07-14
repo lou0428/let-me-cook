@@ -1,5 +1,5 @@
 import { Link, useRouter } from "expo-router";
-import { Text, View } from "react-native";
+import { Text, View, StyleSheet } from "react-native";
 import { Formik } from "formik";
 import {
   EmailInput,
@@ -13,6 +13,7 @@ import { useApi } from "@/hooks/useApi";
 import { GlobalContext } from "@/context/global";
 import { useContext } from "react";
 import { setItemAsync } from "expo-secure-store";
+import GlobalColours from "../styles/colours";
 
 export default function Register() {
   const router = useRouter();
@@ -29,17 +30,8 @@ export default function Register() {
   }
 
   return (
-    <View>
-      <Text
-        style={{
-          fontSize: 20,
-          fontWeight: "bold",
-          textAlign: "center",
-          marginTop: 20,
-        }}
-      >
-        Register
-      </Text>
+    <View style={styles.container}>
+      <Text style={styles.header}>Register</Text>
       <Formik
         onSubmit={handleRegister}
         initialValues={{ email: "", password: "", name: "" }}
@@ -57,11 +49,42 @@ export default function Register() {
       </Formik>
 
       <View>
-        <Text>Already have an account? </Text>
-        <Link href="/" dismissTo>
+        <Text style={styles.subtext}>Already have an account? </Text>
+        <Link style={styles.loginLink} href="/" dismissTo>
           Login
         </Link>
       </View>
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    padding: 15, 
+    backgroundColor: GlobalColours.lightGreen,
+    width: '95%',
+    alignSelf: 'center',
+    borderRadius: 18,
+  },
+  header: {
+    fontSize: 32,
+    fontWeight: "bold",
+    textAlign: "center",
+    marginTop: 20,
+    marginBottom: 10,
+    color: GlobalColours.darkGreen,
+  },
+  subtext: {
+    marginTop: 20,
+    textAlign: 'center',
+    fontSize: 16,
+  },
+  loginLink: {
+    color: GlobalColours.green,
+    textAlign: 'center',
+    marginTop: 3,
+    fontWeight: 'bold',
+    fontSize: 16,
+  },
+})

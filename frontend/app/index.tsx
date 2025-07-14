@@ -1,5 +1,5 @@
 import { Link, useRouter } from "expo-router";
-import { Text, View } from "react-native";
+import { Text, View, StyleSheet } from "react-native";
 import { Formik } from "formik";
 import {
   EmailInput,
@@ -12,6 +12,7 @@ import { useApi } from "@/hooks/useApi";
 import { useContext, useEffect } from "react";
 import { GlobalContext } from "@/context/global";
 import { getItemAsync, setItemAsync } from "expo-secure-store";
+import GlobalColours from "../styles/colours";
 
 /** Login page */
 export default function Index() {
@@ -38,17 +39,8 @@ export default function Index() {
   }
 
   return (
-    <View>
-      <Text
-        style={{
-          fontSize: 20,
-          fontWeight: "bold",
-          textAlign: "center",
-          marginTop: 20,
-        }}
-      >
-        Login
-      </Text>
+    <View style={styles.container}>
+      <Text style={styles.header}>Login</Text>
       <Formik
         onSubmit={handleLogin}
         initialValues={{ email: "", password: "" }}
@@ -58,15 +50,48 @@ export default function Index() {
           <>
             <EmailInput form={form} />
             <PasswordInput form={form} />
-            <Submit form={form}>Login</Submit>
+            <View>
+              <Submit form={form}>Login</Submit>
+            </View>
           </>
         )}
       </Formik>
 
       <View>
-        <Text>Don't have an account? </Text>
-        <Link href="/register">Register</Link>
+        <Text style={styles.subtext}>Don't have an account? </Text>
+        <Link style={styles.registerLink} href="/register">Register</Link>
       </View>
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    padding: 15, 
+    backgroundColor: GlobalColours.lightGreen,
+    width: '95%',
+    alignSelf: 'center',
+    borderRadius: 18,
+  },
+  header: {
+    fontSize: 32,
+    fontWeight: "bold",
+    textAlign: "center",
+    marginTop: 20,
+    marginBottom: 10,
+    color: GlobalColours.darkGreen,
+  },
+  subtext: {
+    marginTop: 20,
+    textAlign: 'center',
+    fontSize: 16,
+  },
+  registerLink: {
+    color: GlobalColours.green,
+    textAlign: 'center',
+    marginTop: 3,
+    fontWeight: 'bold',
+    fontSize: 16,
+  },
+})
