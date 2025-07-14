@@ -132,3 +132,46 @@ def mark_recipe_cooked(recipe_id):
         return jsonify({'error': 'Failed to mark recipe as cooked'}), 500
     finally:
         db_util.retire_cursor(conn, cur)
+
+
+
+@recipes.route('/recent', methods=['GET'])
+@verify_session_token()
+def get_recently_cooked_recipes():
+    """Get the most recently cooked recipes by the user."""
+    user_id = request.user_id
+    conn, cur = db_util.request_curcon()
+
+    try:
+        # get recipe info from recipe_analysis table using ids collected from cooked_recipes ordered by cooked_at
+        cur.execute('''
+            SELECT recipe_analysis.recipe_id, recipe_analysis.cuisine, recipe_analysis.difficulty, 
+                   recipe_analysis.cookware_count, recipe_analysis.estimated_time, 
+                   cooked_recipes.cooked_at
+            FROM cooked_recipes
+            JOIN recipe_analysis ON cooked_recipes.recipe_id = recipe_analysis.recipe_id
+            WHERE cooked_recipes.user_id = ?
+            ORDER BY cooked_recipes.cooked_at DESC
+            LIMIT 10
+        ''', (user_id,))
+        recipes = cur.fetchall()
+
+        if not recipes:
+            return jsonify({'message': 'No recently cooked recipes found'}), 404
+        
+        result = []
+        for recipe in recipes:
+            result.append({
+                'id': recipe[0],
+                'cuisine': recipe[1],
+                'difficulty': recipe[2],
+                'cookware_count': int(recipe[3]),
+                'time': int(recipe[4]),
+                'cooked_at': recipe[5]
+            })
+        return jsonify(result), 200
+    except Exception as e:
+        print(f"Error retrieving recently cooked recipes: {e}")
+        return jsonify({'error': 'Failed to retrieve recently cooked recipes'}), 500
+    finally:
+        db_util.retire_cursor(conn, cur)
