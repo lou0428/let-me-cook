@@ -1,5 +1,12 @@
+import GlobalColours from "@/styles/colours";
 import { FormikProps, FormikValues } from "formik";
-import { Button, StyleSheet, TextInput, TextInputProps } from "react-native";
+import {
+  StyleSheet,
+  Text,
+  TextInput,
+  TextInputProps,
+  TouchableOpacity,
+} from "react-native";
 
 export function nonEmpty(values: object) {
   return Object.entries(values).reduce(
@@ -69,12 +76,15 @@ export function Submit<T extends FormikValues>({
   children,
 }: SubmitProps<T>) {
   return (
-    <Button
+    <TouchableOpacity
       //@ts-ignore the type of handleSubmit is not what it says
       onPress={form.handleSubmit}
       title={children}
       disabled={form.isSubmitting || !form.isValid}
-    />
+      style={styles.submitButton}
+    >
+      <Text style={styles.submitButtonText}>{children}</Text>
+    </TouchableOpacity>
   );
 }
 
@@ -87,5 +97,19 @@ const styles = StyleSheet.create({
     margin: 12,
     paddingLeft: 10,
     borderRadius: 5,
+  },
+  submitButtonText: {
+    justifyContent: "center",
+    textAlign: "center",
+    fontSize: 16,
+    color: GlobalColours.lightGreen,
+    backgroundColor: GlobalColours.darkGreen,
+    padding: 10,
+    borderRadius: 8,
+    width: "94%",
+  },
+  submitButton: {
+    alignItems: "center",
+    paddingTop: 14,
   },
 });

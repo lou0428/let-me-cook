@@ -1,17 +1,17 @@
-import { Link, useRouter } from "expo-router";
-import { Text, View, StyleSheet } from "react-native";
-import { Formik } from "formik";
+import { LoginResponse, User } from "@/api/types";
 import {
   EmailInput,
   nonEmpty,
   PasswordInput,
   Submit,
 } from "@/components/FormInput";
-import { LoginResponse, User } from "@/api/types";
-import { useApi } from "@/hooks/useApi";
-import { useContext, useEffect } from "react";
 import { GlobalContext } from "@/context/global";
+import { useApi } from "@/hooks/useApi";
+import { Link, useRouter } from "expo-router";
 import { getItemAsync, setItemAsync } from "expo-secure-store";
+import { Formik } from "formik";
+import { useContext, useEffect } from "react";
+import { StyleSheet, Text, View } from "react-native";
 import GlobalColours from "../styles/colours";
 
 /** Login page */
