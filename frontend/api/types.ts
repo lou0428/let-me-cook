@@ -14,7 +14,7 @@ export interface Quantity {
 }
 
 export interface Ingredient {
-  name: string;
+  item_name: string;
   quantity: number;
 }
 
@@ -28,7 +28,7 @@ export interface Recipe {
   difficulty: string;
   cookware: number;
   cooking_time: number;
-  image: string;
+  image_url: string;
 }
 
 export interface RecipeFull extends Recipe {
@@ -57,4 +57,10 @@ export interface ScanReponse {
 
 export interface RecipeResponse {
   recipes: Recipe[];
+}
+
+export type SupermarketResponse = { name: string; category: string }[];
+
+export interface IngredientAddReq {
+  items: { item_id: string; quantity: number }[];
 }

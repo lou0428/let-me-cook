@@ -13,17 +13,72 @@ import PopupModal from "@/components/PopupModal";
 import MaterialIcons from "react-native-vector-icons/MaterialIcons";
 import GlobalColours from "../styles/colours";
 import Fonts from "../styles/fonts";
-import { useGet } from "@/hooks/useApi";
-import { Ingredient, Ingredients } from "@/api/types";
+import { useApi, useGet } from "@/hooks/useApi";
+import {
+  Ingredient,
+  IngredientAddReq,
+  Ingredients,
+  SupermarketResponse,
+} from "@/api/types";
 import { GlobalContext } from "@/context/global";
 import { apiRequest, BACKEND_URL } from "@/api/api";
+import ButtonModal from "@/components/ButtonModal";
+import { SingleDropdown } from "@/components/SingleDropdown";
+import { Formik } from "formik";
+import { FormInput, Submit } from "@/components/FormInput";
+import { capitalise } from "@/utils";
+
+interface FormIngredient {
+  ingredient: string;
+  amount: string;
+}
+
+function AddIngredient({ refresh }: { refresh: () => void }) {
+  const { data } = useGet<SupermarketResponse>("/supermarket/all", []);
+  const add = useApi<IngredientAddReq, undefined>("/pantry/items", "POST");
+
+  async function handleSubmit(values: FormIngredient) {
+    await add({
+      items: [
+        { item_id: values.ingredient, quantity: parseInt(values.amount) },
+      ],
+    });
+    refresh();
+    // TODO: close modal
+  }
+
+  // TODO: prevent user from doing < 1
+  return (
+    <ButtonModal title="Add Ingredient">
+      <Formik
+        onSubmit={handleSubmit}
+        initialValues={{ ingredient: "", amount: "1" }}
+      >
+        {(form) => (
+          <>
+            <SingleDropdown
+              form={form}
+              options={data.map((item) => item.name)}
+              name="ingredient"
+              label="Ingredient"
+            />
+            <FormInput
+              name="amount"
+              label="Amount"
+              inputMode="numeric"
+              form={form}
+            />
+            <Submit form={form}>Add</Submit>
+          </>
+        )}
+      </Formik>
+    </ButtonModal>
+  );
+}
 
 export default function Pantry() {
   const { uuid } = useContext(GlobalContext);
-  const { refreshData, data, loading, error } = useGet<Ingredients>(
-    "/pantry/items",
-    {},
-  );
+  const { refreshData, data } = useGet<Ingredients>("/pantry/items", {});
   const [ys, setYs] = useState<Record<string, number>>({});
 
   const navigation = useNavigation();
@@ -50,7 +105,7 @@ export default function Pantry() {
   const [inputError, setInputError] = useState<string | null>(null);
 
   const handleEditClick = (ingredient: Ingredient) => {
-    setCurrentItem(ingredient.name);
+    setCurrentItem(ingredient.item_name);
     setNewQuantity(ingredient.quantity.toString());
     setIsModalVisible(true);
   };
@@ -120,7 +175,7 @@ export default function Pantry() {
           {Object.entries(data).map(([key, value]) => (
             <TouchableOpacity key={key} onPress={() => handleScroll(key)}>
               <View style={styles.contentsBlock}>
-                <Text style={styles.sectionText}>{key}</Text>
+                <Text style={styles.sectionText}>{capitalise(key)}</Text>
                 <Text style={styles.sectionQuantityText}>{value.length}</Text>
               </View>
             </TouchableOpacity>
@@ -137,15 +192,17 @@ export default function Pantry() {
             }}
           >
             <View style={styles.contentsBlock}>
-              <Text style={styles.sectionText}>{key}</Text>
+              <Text style={styles.sectionText}>{capitalise(key)}</Text>
             </View>
-            {value.map(({ name, quantity }) => (
+            {value.map(({ item_name: name, quantity }) => (
               <View key={name} style={styles.ingredientContents}>
-                <Text style={styles.ingredientText}>{name}</Text>
+                <Text style={styles.ingredientText}>{capitalise(name)}</Text>
                 <View style={styles.rightDisplay}>
                   <Text style={styles.quantityText}>{quantity}</Text>
                   <TouchableOpacity
-                    onPress={() => handleEditClick({ name, quantity })}
+                    onPress={() =>
+                      handleEditClick({ item_name: name, quantity })
+                    }
                   >
                     <MaterialIcons
                       name="edit"
@@ -158,6 +215,7 @@ export default function Pantry() {
             ))}
           </View>
         ))}
+        <AddIngredient refresh={refreshData} />
       </ScrollView>
       <PopupModal
         title="Edit Item"

@@ -11,11 +11,11 @@ import {
 export function nonEmpty(values: object) {
   return Object.entries(values).reduce(
     (prev, [k, v]) => (v ? prev : { ...prev, [k]: `${k} is required` }),
-    {}
+    {},
   );
 }
 
-interface FormInputProps<T extends FormikValues> extends TextInputProps {
+export interface FormInputProps<T extends FormikValues> extends TextInputProps {
   name: keyof T;
   label: string;
   form: FormikProps<T>;
