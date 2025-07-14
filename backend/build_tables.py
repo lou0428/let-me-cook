@@ -159,4 +159,19 @@ recipe_analysis_cur.close()
 recipe_analysis_conn.close()
 
 
+
+# cooked recipes table (many to many : user_id to recipe_id)
+cur.execute('''
+CREATE TABLE IF NOT EXISTS cooked_recipes (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER NOT NULL,
+    recipe_id TEXT NOT NULL,
+    cooked_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+    FOREIGN KEY (recipe_id) REFERENCES recipe_analysis(recipe_id) ON DELETE CASCADE
+);''')
+
+conn.commit()
+
+
 db_util.retire_cursor(conn, cur)

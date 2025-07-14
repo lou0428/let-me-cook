@@ -31,3 +31,5 @@ backend/recipes.db
 **/ios
 backend/let_me_cook_ai.db
 backend/recipes_analysis.db
+backend/let_me_cook_ai.db
+cv-backend/swagger.yaml

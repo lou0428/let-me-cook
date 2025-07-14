@@ -110,3 +110,25 @@ def get_recipe(recipe_id):
         return jsonify({'error': 'Failed to retrieve recipe'}), 500
     finally:
         db_util.retire_cursor(conn, cur)
+
+
+
+
+@recipes.route('/<recipe_id>/cooked', methods=['POST'])
+@verify_session_token()
+def mark_recipe_cooked(recipe_id):
+    """Mark a recipe as cooked by the user."""
+    user_id = request.user_id
+    conn, cur = db_util.request_curcon()
+
+    try:
+        cur.execute('''
+            INSERT INTO cooked_recipes (user_id, recipe_id) VALUES (?, ?)
+        ''', (user_id, recipe_id))
+        conn.commit()
+        return jsonify({'message': 'Recipe marked as cooked'}), 200
+    except Exception as e:
+        print(f"Error marking recipe as cooked: {e}")
+        return jsonify({'error': 'Failed to mark recipe as cooked'}), 500
+    finally:
+        db_util.retire_cursor(conn, cur)
