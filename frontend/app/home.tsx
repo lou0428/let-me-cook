@@ -1,9 +1,9 @@
 import { Recipe, RecipeResponse } from "@/api/types";
 import LinkView from "@/components/LinkView";
+import { useGet } from "@/hooks/useApi";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { FlatList, Image, StyleSheet, Text, View } from "react-native";
 import GlobalColours from "../styles/colours";
-import { useGet } from "@/hooks/useApi";
 
 const DUMMY_DATA: Recipe[] = [
   {
@@ -87,7 +87,7 @@ function HorizontalScrollRecipes({
 }: HorizontalScrollRecipesProps) {
   const { data, loading, error } = useGet<RecipeResponse>(
     recipeEndpoint,
-    NO_RECIPES,
+    NO_RECIPES
   );
 
   if (loading) {

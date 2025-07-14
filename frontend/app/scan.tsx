@@ -1,22 +1,23 @@
-import {
-  StyleSheet,
-  Text,
-  View,
-  TouchableOpacity,
-  Image,
-  Button,
-} from "react-native";
-import GlobalColours from "../styles/colours";
+import { ImageReq } from "@/api/types";
+import { GlobalContext } from "@/context/global";
+import { useCvApi } from "@/hooks/useApi";
+import Ionicons from "@expo/vector-icons/Ionicons";
+import { useNavigation } from "@react-navigation/native";
 import { CameraView, ScanningResult, useCameraPermissions } from "expo-camera";
 import { ImageManipulator } from "expo-image-manipulator";
 import { launchImageLibraryAsync } from "expo-image-picker";
-import { useContext, useRef, useState } from "react";
-import { useCvApi } from "@/hooks/useApi";
-import { ImageReq } from "@/api/types";
-import { GlobalContext } from "@/context/global";
 import { useRouter } from "expo-router";
-import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
-import { useNavigation } from '@react-navigation/native';
+import { useContext, useRef, useState } from "react";
+import {
+  Button,
+  Image,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+} from "react-native";
+import MaterialIcons from "react-native-vector-icons/MaterialIcons";
+import GlobalColours from "../styles/colours";
 
 interface PhotoTakerProps {
   onPhotoTaken: (uri: string) => void;
@@ -24,7 +25,7 @@ interface PhotoTakerProps {
 
 /** A photo picker. */
 function Photo({ onPhotoTaken }: PhotoTakerProps) {
-  /** Set the photo the the selected image. */
+  /** Set the photo to the selected image. */
   async function handleImagePress() {
     const result = await launchImageLibraryAsync({
       allowsEditing: true,
@@ -39,7 +40,12 @@ function Photo({ onPhotoTaken }: PhotoTakerProps) {
   return (
     <TouchableOpacity onPress={handleImagePress}>
       <View style={[styles.image, styles.addPhoto]}>
-        <Text>Tap to add photo</Text>
+        <Ionicons
+          name="images"
+          size={26}
+          color={GlobalColours.green}
+          style={styles.galleryIcon}
+        />
       </View>
     </TouchableOpacity>
   );
@@ -71,9 +77,14 @@ function Camera({ onPhotoTaken }: PhotoTakerProps) {
             }
           }}
         >
-          <MaterialIcons name="circle" size={58} color={GlobalColours.green} style={styles.cameraButton}/>
+          <MaterialIcons
+            name="circle"
+            size={58}
+            color={GlobalColours.green}
+            style={styles.cameraButton}
+          />
         </TouchableOpacity>
-        </View>
+      </View>
     </>
   );
 }
@@ -102,7 +113,12 @@ export default function Scan() {
   return (
     <View style={styles.container}>
       <TouchableOpacity onPress={() => navigation.goBack()}>
-        <MaterialIcons name="arrow-back-ios-new" size={30} color={GlobalColours.darkGreen} style={styles.backButton} />
+        <MaterialIcons
+          name="arrow-back-ios-new"
+          size={30}
+          color={GlobalColours.darkGreen}
+          style={styles.backButton}
+        />
       </TouchableOpacity>
 
       <View style={styles.header}>
@@ -110,7 +126,7 @@ export default function Scan() {
       </View>
 
       <View style={styles.cameraSection}>
-        <View style={{ flexDirection: "row" }}>
+        <View style={{ flexDirection: "row", marginTop: 50, marginBottom: 10 }}>
           <TouchableOpacity
             style={[
               styles.scanType,
@@ -119,7 +135,7 @@ export default function Scan() {
             ]}
             onPress={() => setIsReceiptScan(false)}
           >
-          <Text style={styles.sectionText}>Item</Text>
+            <Text style={styles.sectionText}>Items</Text>
           </TouchableOpacity>
 
           <TouchableOpacity
@@ -135,8 +151,11 @@ export default function Scan() {
         </View>
 
         <Camera onPhotoTaken={scanPhoto} />
-        <Photo onPhotoTaken={scanPhoto} />
-        {uri && <Image source={{ uri }} style={styles.image} />}
+
+        <View style={styles.chooseImage}>
+          <Photo onPhotoTaken={scanPhoto} />
+          {uri && <Image source={{ uri }} style={styles.image} />}
+        </View>
       </View>
     </View>
   );
@@ -145,7 +164,7 @@ export default function Scan() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    padding: 15, 
+    padding: 15,
     backgroundColor: GlobalColours.lightGreen,
   },
   notActive: {
@@ -156,14 +175,15 @@ const styles = StyleSheet.create({
   },
   scanType: {
     padding: 10,
-    width: '50%',
+    width: "38%",
     borderRadius: 8,
-    alignItems: 'center',
+    alignItems: "center",
+    margin: 5,
   },
   sectionText: {
     fontSize: 18,
     color: GlobalColours.darkGreen,
-    fontWeight: 'bold',
+    fontWeight: "bold",
   },
   camera: {
     width: 300,
@@ -171,8 +191,9 @@ const styles = StyleSheet.create({
     height: 400,
   },
   image: {
-    height: 150,
-    width: 150,
+    height: 50,
+    width: 50,
+    borderRadius: 8,
   },
   addPhoto: {
     backgroundColor: "#ddd",
@@ -194,22 +215,33 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   header: {
-    width: '90%',
-    alignSelf: 'center',
-    flexDirection: 'row',
-    alignItems: 'center',
+    width: "90%",
+    alignSelf: "center",
+    flexDirection: "row",
+    alignItems: "center",
     marginTop: 0,
-    marginBottom: 10,
-    justifyContent: 'center',
+    marginBottom: -75,
+    justifyContent: "center",
   },
   headingText: {
-    textAlign: 'center',
+    textAlign: "center",
     fontSize: 28,
     color: GlobalColours.darkGreen,
-    fontWeight: 'bold',
+    fontWeight: "bold",
   },
   backButton: {
-    position: 'absolute',
+    position: "absolute",
     top: 5,
+  },
+  chooseImage: {
+    flexDirection: "row",
+    justifyContent: "center",
+    alignItems: "center",
+    position: "relative",
+    bottom: 70,
+    right: 95,
+  },
+  galleryIcon: {
+    alignItems: "center",
   },
 });
