@@ -22,6 +22,8 @@ def search_recipes():
     min_cookware = request.args.get('min_cookware', type=int)
     max_cookware = request.args.get('max_cookware', type=int)
     name = request.args.get('name')
+    max_responses = request.args.get('max_responses', default=10, type=int)
+    page = request.args.get('page', default=1, type=int)
 
     # do we want to filter by cooking time too?
 
@@ -67,6 +69,10 @@ def search_recipes():
                     'missing_ingredients_count': int(missing_count),
                     'image_url': "https://placehold.co/600x400.png?text=Recipe+Image"
                 })
+
+        # only return the top max_responses recipes offset by page
+        if max_responses:
+            recipes = recipes[(page - 1) * max_responses: page * max_responses]
         
         # return recipes
         if not recipes:
