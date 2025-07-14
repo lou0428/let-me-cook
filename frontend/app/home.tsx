@@ -1,13 +1,9 @@
-import { Recipe, RecipeResponse } from "@/api/types";
+import { Recipe } from "@/api/types";
 import LinkView from "@/components/LinkView";
 import { useGet } from "@/hooks/useApi";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { FlatList, Image, StyleSheet, Text, View } from "react-native";
 import GlobalColours from "../styles/colours";
-
-const NO_RECIPES = {
-  recipes: [],
-};
 
 function RecipePreview({ recipe }: { recipe: Recipe }) {
   return (
@@ -27,10 +23,7 @@ function HorizontalScrollRecipes({
   heading,
   recipeEndpoint,
 }: HorizontalScrollRecipesProps) {
-  const { data, loading, error } = useGet<RecipeResponse>(
-    recipeEndpoint,
-    NO_RECIPES,
-  );
+  const { data, loading, error } = useGet<Recipe[]>(recipeEndpoint, []);
 
   if (loading) {
     return <Text>Loading...</Text>;
@@ -39,12 +32,13 @@ function HorizontalScrollRecipes({
   if (error) {
     return <Text>Error: {error}</Text>;
   }
+  console.log(data);
 
   return (
     <View>
       <Text style={styles.heading}>{heading}</Text>
       <FlatList
-        data={data.recipes}
+        data={data}
         keyExtractor={(r) => r.id}
         renderItem={(r) => <RecipePreview recipe={r.item} />}
         horizontal={true}

@@ -5,12 +5,11 @@ import GlobalColours from "../styles/colours";
 import MaterialIcons from "react-native-vector-icons/MaterialIcons";
 import { useNavigation } from "@react-navigation/native";
 import { useCvApi } from "@/hooks/useApi";
-import { ImageReq, ScanReponse } from "@/api/types";
+import { ClassifyResponse, ImageReq, ScanReponse } from "@/api/types";
 import { ImageManipulator } from "expo-image-manipulator";
 
 function div(n: number) {
-  return n / 2;
-  // return Math.max(Math.floor(n / 2 - 1), 0);
+  return Math.min(Math.max(n / 2, 0), 320);
 }
 
 /**
@@ -20,11 +19,14 @@ function div(n: number) {
 export default function ScanResult() {
   const navigation = useNavigation();
   const scanItems = useCvApi<ImageReq, ScanReponse>("/fridge/scan_items");
+  const classifyItem = useCvApi<ImageReq, ClassifyResponse>(
+    "/fridge/classify_item",
+  );
 
   const { image } = useContext(GlobalContext);
-  const [loading, setLoading] = useState(true);
   const [uri, setUri] = useState<string>("");
   const [boxes, setBoxes] = useState<ScanReponse["boxes"]>([]);
+  const [classifications, setClassifications] = useState<string[]>([]);
 
   useEffect(() => {
     async function inner() {
