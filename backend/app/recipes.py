@@ -40,7 +40,7 @@ def search_recipes():
         recipes = []
         for recipe_id, missing_count in results:
             cur.execute('''
-                SELECT recipe_id, cuisine, difficulty, cookware_count, estimated_time FROM recipe_analysis WHERE recipe_id = ?
+                SELECT recipe_id, cuisine, difficulty, cookware_count, estimated_time, image_url FROM recipe_analysis WHERE recipe_id = ?
             ''', (recipe_id,))
             recipe = cur.fetchone()
             if recipe:
@@ -52,7 +52,8 @@ def search_recipes():
                     'difficulty': recipe[2],
                     'cookware_count': int(recipe[3]),
                     'time': int(recipe[4]),
-                    'missing_ingredients_count': int(missing_count)
+                    'missing_ingredients_count': int(missing_count),
+                    'image_url': recipe[5]
                 })
             else:
                 recipes.append({
@@ -63,7 +64,8 @@ def search_recipes():
                     'difficulty': 'N/A',
                     'cookware_count': 0,
                     'time': 0,
-                    'missing_ingredients_count': int(missing_count)
+                    'missing_ingredients_count': int(missing_count),
+                    'image_url': "https://placehold.co/600x400.png?text=Recipe+Image"
                 })
         
         # return recipes
@@ -86,7 +88,7 @@ def get_recipe(recipe_id):
     conn, cur = db_util.request_curcon()
     try:
         cur.execute('''
-            SELECT recipe_id, cuisine, difficulty, cookware_count, estimated_time, ingredients, instructions, description
+            SELECT recipe_id, cuisine, difficulty, cookware_count, estimated_time, ingredients, instructions, description, image_url
             FROM recipe_analysis WHERE recipe_id LIKE ?
         ''', (recipe_id.strip() + '%',))
         recipe = cur.fetchone()
@@ -102,7 +104,8 @@ def get_recipe(recipe_id):
             'time': int(recipe[4]),
             'ingredients': recipe[5].split('\n') if recipe[5] else [],
             'instructions': recipe[6].split('\n') if recipe[6] else [],
-            'description': recipe[7]
+            'description': recipe[7],
+            'image_url': recipe[8]
         }), 200
 
     except Exception as e:
@@ -147,7 +150,7 @@ def get_recently_cooked_recipes():
         cur.execute('''
             SELECT recipe_analysis.recipe_id, recipe_analysis.cuisine, recipe_analysis.difficulty, 
                    recipe_analysis.cookware_count, recipe_analysis.estimated_time, 
-                   cooked_recipes.cooked_at
+                   cooked_recipes.cooked_at, recipe_analysis.image_url
             FROM cooked_recipes
             JOIN recipe_analysis ON cooked_recipes.recipe_id = recipe_analysis.recipe_id
             WHERE cooked_recipes.user_id = ?
@@ -167,7 +170,8 @@ def get_recently_cooked_recipes():
                 'difficulty': recipe[2],
                 'cookware_count': int(recipe[3]),
                 'time': int(recipe[4]),
-                'cooked_at': recipe[5]
+                'cooked_at': recipe[5],
+                'image_url': recipe[6]
             })
         return jsonify(result), 200
     except Exception as e:

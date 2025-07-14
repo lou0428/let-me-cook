@@ -136,7 +136,8 @@ CREATE TABLE IF NOT EXISTS recipe_analysis (
     estimated_time INTEGER,
     ingredients TEXT,
     instructions TEXT,
-    description TEXT
+    description TEXT,
+    image_url TEXT
 );''')
 
 conn.commit()
@@ -148,9 +149,12 @@ recipe_analysis_cur.execute('SELECT * FROM recipe_analysis')
 recipe_analysis_data = recipe_analysis_cur.fetchall()
 
 for row in recipe_analysis_data:
+    # row.append("https://placehold.co/600x400.png?text=Recipe+Image")  # Add a placeholder image URL
+    # add the image_url to the tuple
+    row = row + (row[8] if len(row) > 8 else "https://placehold.co/600x400.png?text=Recipe+Image",)
     cur.execute('''
-    INSERT OR IGNORE INTO recipe_analysis (recipe_id, cuisine, difficulty, cookware_count, estimated_time, ingredients, instructions, description)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+    INSERT OR IGNORE INTO recipe_analysis (recipe_id, cuisine, difficulty, cookware_count, estimated_time, ingredients, instructions, description, image_url)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
     ''', row)
 conn.commit()
 
