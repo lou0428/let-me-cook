@@ -17,11 +17,11 @@ export default function Header() {
           Let Me Cook
         </Text>      
       </LinkView>
-      <Ionicons onPress={() => router.push("/payment")} name="diamond" size={24} color={GlobalColours.darkGreen} style={styles.premiumButton}/>
+      <Ionicons onPress={() => router.push("/payment")} name="diamond" size={28} color={GlobalColours.darkGreen} style={styles.premiumButton}/>
       <Ionicons
         onPress={() => router.push("/profile")}
         name="person-circle"
-        size={48}
+        size={56}
         color={GlobalColours.white}
       />
     </View>
@@ -51,7 +51,7 @@ const styles = StyleSheet.create({
     height: 70,
   },
   logoAndTitle: {
-    width: 75,
+    width: 90,
     position: "relative",
     flexDirection: 'row',
     alignItems: 'center',
@@ -59,6 +59,6 @@ const styles = StyleSheet.create({
   },
   premiumButton: {
     position: "absolute",
-    right: 75,
+    right: 85,
   },
 });
