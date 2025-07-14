@@ -1,21 +1,20 @@
 import { useLocalSearchParams, useRouter } from "expo-router";
 import React, { useState } from "react";
 import {
-  Button,
   FlatList,
   Image,
   StyleSheet,
   Text,
   TouchableOpacity,
-  View,
+  View
 } from "react-native";
 import StarRating from "react-native-star-rating-widget";
 
 import { RecipeFull } from "@/api/types";
 import PopupModal from "@/components/PopupModal";
+import { useApi } from "@/hooks/useApi";
 import GlobalColours from "../../styles/colours";
 import Fonts from "../../styles/fonts";
-import { useApi, useGet } from "@/hooks/useApi";
 
 const DUMMY_DATA: RecipeFull = {
   name: "Raw Egg",
@@ -148,7 +147,9 @@ export default function RecipePage() {
         ))}
       </View>
 
-      <Button title="Finished!" onPress={handleFinished} />
+      <TouchableOpacity onPress={handleFinished} style={styles.finishedButton}>
+        <Text style={styles.finishedButtonText}>Finished!</Text>
+      </TouchableOpacity>
       <PopupModal
         title="Rate this Recipe"
         visible={isModalVisible}
@@ -267,4 +268,16 @@ const styles = StyleSheet.create({
     fontWeight: "bold",
     fontSize: 16,
   },
+  finishedButton: {
+    backgroundColor: GlobalColours.darkGreen,
+    padding: 10,
+    borderRadius: 8,
+    alignItems: "center",
+    marginTop: 20,
+  },
+  finishedButtonText: {
+    fontWeight: "bold",
+    fontSize: 16,
+    color: GlobalColours.lightGreen,
+  }
 });
