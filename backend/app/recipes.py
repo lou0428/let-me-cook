@@ -22,7 +22,7 @@ def search_recipes():
     min_cookware = request.args.get('min_cookware', type=int)
     max_cookware = request.args.get('max_cookware', type=int)
     name = request.args.get('name')
-    max_responses = request.args.get('max_responses', default=10, type=int)
+    max_responses = request.args.get('max_responses', default=20, type=int)
     page = request.args.get('page', default=1, type=int)
 
     # do we want to filter by cooking time too?
