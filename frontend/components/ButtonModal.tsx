@@ -68,7 +68,7 @@ const styles = StyleSheet.create({
   },
   modal: {
     width: "100%",
-    height: "18%",
+    minHeight: "18%",
     backgroundColor: "white",
     borderRadius: 8,
     padding: 10,
