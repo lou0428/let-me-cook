@@ -9,10 +9,16 @@ export interface UserFull extends User {
   name: string;
 }
 
+export interface Quantity {
+  quantity: number;
+}
+
 export interface Ingredient {
   name: string;
   quantity: number;
 }
+
+export type Ingredients = Record<string, Ingredient[]>;
 
 export interface Recipe {
   id: string;

@@ -59,7 +59,9 @@ export default function Index() {
 
       <View>
         <Text style={styles.subtext}>Don't have an account? </Text>
-        <Link style={styles.registerLink} href="/register">Register</Link>
+        <Link style={styles.registerLink} href="/register">
+          Register
+        </Link>
       </View>
     </View>
   );
@@ -68,10 +70,10 @@ export default function Index() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    padding: 15, 
+    padding: 15,
     backgroundColor: GlobalColours.lightGreen,
-    width: '95%',
-    alignSelf: 'center',
+    width: "95%",
+    alignSelf: "center",
     borderRadius: 18,
   },
   header: {
@@ -84,14 +86,14 @@ const styles = StyleSheet.create({
   },
   subtext: {
     marginTop: 20,
-    textAlign: 'center',
+    textAlign: "center",
     fontSize: 16,
   },
   registerLink: {
     color: GlobalColours.green,
-    textAlign: 'center',
+    textAlign: "center",
     marginTop: 3,
-    fontWeight: 'bold',
+    fontWeight: "bold",
     fontSize: 16,
   },
-})
+});

@@ -4,7 +4,7 @@ import { Button, StyleSheet, TextInput, TextInputProps } from "react-native";
 export function nonEmpty(values: object) {
   return Object.entries(values).reduce(
     (prev, [k, v]) => (v ? prev : { ...prev, [k]: `${k} is required` }),
-    {},
+    {}
   );
 }
 

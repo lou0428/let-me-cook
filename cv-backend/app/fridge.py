@@ -70,10 +70,10 @@ def scan_items():
         boxes = []
         for pred in results.predictions:
             x_center, y_center, w, h = pred.x, pred.y, pred.width, pred.height
-            x1 = int((x_center - w / 2) * img.shape[1])
-            y1 = int((y_center - h / 2) * img.shape[0])
-            x2 = int((x_center + w / 2) * img.shape[1])
-            y2 = int((y_center + h / 2) * img.shape[0])
+            x1 = int((x_center - w / 2))
+            y1 = int((y_center - h / 2))
+            x2 = int((x_center + w / 2))
+            y2 = int((y_center + h / 2))
             boxes.append({
                 'x1': x1,
                 'y1': y1,
