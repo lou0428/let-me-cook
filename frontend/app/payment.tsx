@@ -21,11 +21,8 @@ export default function Payment() {
             return;
         }
 
-        // Process payment logic would go here
+        // process payment logic 
         Alert.alert('Payment Processing', `You've selected the ${selectedPlan} plan`);
-        
-        // In a real app, you would navigate to a payment processing screen
-        // navigation.navigate('PaymentProcessing', { plan: selectedPlan });
     };
 
     const planDetails = {
@@ -61,7 +58,15 @@ export default function Payment() {
                     >
                         <Text style={styles.sectionHeader}>{plan}</Text>
                         {planDetails[plan].map((feature, index) => (
-                            <Text key={index} style={styles.contentText}>{feature}</Text>
+                            <Text 
+                                key={index} 
+                                style={[
+                                styles.contentText,
+                                selectedPlan === plan && styles.selectedContentText
+                                ]}
+                            >
+                                {feature}
+                            </Text>
                         ))}
                         {selectedPlan === plan && (
                             <MaterialIcons 
@@ -75,12 +80,19 @@ export default function Payment() {
                 ))}
             </View>
 
-            <Button 
-                title={selectedPlan ? `Pay for ${selectedPlan}` : 'Select a Plan'} 
+            <TouchableOpacity
                 onPress={handlePayment}
-                color={GlobalColours.darkGreen}
+                style={[
+                    styles.payButton,
+                    (!selectedPlan || selectedPlan === 'Free') && styles.disabledButton
+                ]}
                 disabled={!selectedPlan || selectedPlan === 'Free'}
-            />
+                activeOpacity={0.7}
+                >
+                <Text style={styles.payButtonText}>
+                    {selectedPlan ? `Pay for ${selectedPlan}` : 'Select a Plan'}
+                </Text>
+            </TouchableOpacity>
         </View>
     );
 }
@@ -119,7 +131,7 @@ const styles = StyleSheet.create({
         marginTop: 10,
     },
     plans: {
-        backgroundColor: GlobalColours.darkGreen,
+        backgroundColor: GlobalColours.green,
         alignItems: 'center',
         flex: 1,
         borderRadius: 16,
@@ -127,8 +139,11 @@ const styles = StyleSheet.create({
         position: 'relative',
     },
     selectedPlan: {
-        borderWidth: 2,
+        borderWidth: 5,
         borderColor: GlobalColours.beige,
+        backgroundColor: GlobalColours.darkGreen,
+        borderRadius: 16,
+        elevation: 20,
     },
     sectionHeader: {
         marginTop: 10,
@@ -141,12 +156,33 @@ const styles = StyleSheet.create({
         fontSize: 16,
         width: '85%',
         textAlign: 'left',
-        color: GlobalColours.beige,
+        color: GlobalColours.darkGreen,
         marginVertical: 2,
+    },
+    selectedContentText: {
+        color: GlobalColours.green,
     },
     checkIcon: {
         position: 'absolute',
         right: 15,
         top: 15,
+    },
+    payButton: {
+        backgroundColor: GlobalColours.darkGreen,
+        paddingVertical: 15,
+        paddingHorizontal: 30,
+        borderRadius: 8,
+        alignItems: 'center',
+        justifyContent: 'center',
+        marginTop: 20,
+        marginHorizontal: 20,
+    },
+    payButtonText: {
+        color: GlobalColours.green,
+        fontSize: 16,
+        fontWeight: 'bold',
+    },
+    disabledButton: {
+        backgroundColor: GlobalColours.beige,
     },
 });
