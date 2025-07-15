@@ -8,8 +8,27 @@ import { useCvApi } from "@/hooks/useApi";
 import { ClassifyResponse, ImageReq, ScanReponse } from "@/api/types";
 import { ImageManipulator } from "expo-image-manipulator";
 
-function div(n: number) {
-  return Math.min(Math.max(n / 2, 0), 320);
+function clamp(n: number) {
+  return Math.min(Math.max(n, 0), 640);
+}
+
+function rect(box: ScanReponse["boxes"][number]) {
+  return {
+    originX: clamp(box.x1),
+    originY: clamp(box.y1),
+    width: clamp(box.x2 - box.x1),
+    height: clamp(box.y2 - box.y1),
+  };
+}
+
+function renderedRect(box: ScanReponse["boxes"][number]) {
+  const r = rect(box);
+  return {
+    left: r.originX / 2,
+    top: r.originY / 2,
+    width: r.width / 2,
+    height: r.height / 2,
+  };
 }
 
 /**
@@ -36,23 +55,20 @@ export default function ScanResult() {
       const scannedResult = await scanItems({ image: image!.base64! });
       setUri(image!.uri);
       setBoxes(scannedResult.boxes);
-      console.log(scannedResult.boxes.length);
 
       for (let i = 0; i < scannedResult.boxes.length; i++) {
         const box = scannedResult.boxes[i];
-        const cropped = await ImageManipulator.manipulate(image!.uri)
-          .crop({
-            originX: box.x1,
-            originY: box.y1,
-            width: box.x2 - box.x1,
-            height: box.y2 - box.y1,
-          })
-          .renderAsync();
-        const saved = await cropped.saveAsync({ base64: true });
-        classifyItem({ image: saved.base64! }).then((res) => {
-          console.log("finished classifying", i, res);
-          setClassifications((prev) => ({ ...prev, [i]: res }));
-        });
+        try {
+          const cropped = await ImageManipulator.manipulate(image!.uri)
+            .crop(rect(box))
+            .renderAsync();
+          const saved = await cropped.saveAsync({ base64: true });
+          classifyItem({ image: saved.base64! }).then((res) => {
+            setClassifications((prev) => ({ ...prev, [i]: res }));
+          });
+        } catch (err) {
+          console.warn(i, err);
+        }
       }
     }
     inner();
@@ -76,18 +92,7 @@ export default function ScanResult() {
       <View style={styles.imageContainer}>
         {uri && <Image source={{ uri }} style={styles.image} />}
         {boxes.map((box, index) => (
-          <View
-            key={index}
-            style={[
-              styles.box,
-              {
-                left: div(box.x1),
-                top: div(box.y1),
-                width: div(box.x2 - box.x1),
-                height: div(box.y2 - box.y1),
-              },
-            ]}
-          />
+          <View key={index} style={[styles.box, renderedRect(box)]} />
         ))}
       </View>
 
