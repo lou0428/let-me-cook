@@ -49,30 +49,32 @@ function AddIngredient({ refresh }: { refresh: () => void }) {
 
   // TODO: prevent user from doing < 1
   return (
-    <ButtonModal title="Add Ingredient">
-      <Formik
-        onSubmit={handleSubmit}
-        initialValues={{ ingredient: "", amount: "1" }}
-      >
-        {(form) => (
-          <>
-            <SingleDropdown
-              form={form}
-              options={data.map((item) => item.name)}
-              name="ingredient"
-              label="Ingredient"
-            />
-            <FormInput
-              name="amount"
-              label="Amount"
-              inputMode="numeric"
-              form={form}
-            />
-            <Submit form={form}>Add</Submit>
-          </>
-        )}
-      </Formik>
-    </ButtonModal>
+    <View style={styles.addButton}>
+      <ButtonModal title="Add Ingredient">
+        <Formik
+          onSubmit={handleSubmit}
+          initialValues={{ ingredient: "", amount: "1" }}
+        >
+          {(form) => (
+            <>
+              <SingleDropdown
+                form={form}
+                options={data.map((item) => item.name)}
+                name="ingredient"
+                label="Ingredient"
+              />
+              <FormInput
+                name="amount"
+                label="Amount"
+                inputMode="numeric"
+                form={form}
+              />
+              <Submit form={form}>Add</Submit>
+            </>
+          )}
+        </Formik>
+      </ButtonModal>
+    </View>
   );
 }
 
@@ -261,6 +263,9 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: GlobalColours.lightGreen,
     padding: 0,
+    width: "90%",
+    alignSelf: "center",
+    borderRadius: 16,
   },
   header: {
     width: "90%",
@@ -381,5 +386,9 @@ const styles = StyleSheet.create({
   editButtonText: {
     fontWeight: "bold",
     fontSize: 16,
+  },
+  addButton: {
+    width: "90%",
+    alignSelf: "center",
   },
 });
