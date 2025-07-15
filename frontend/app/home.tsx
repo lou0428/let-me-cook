@@ -105,6 +105,9 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: GlobalColours.beige,
     padding: 20,
+    width: "90%",
+    alignSelf: "center",
+    borderRadius: 16,
   },
   button: {
     flexDirection: "row",

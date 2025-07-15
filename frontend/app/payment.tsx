@@ -130,6 +130,9 @@ const styles = StyleSheet.create({
     padding: 15,
     backgroundColor: GlobalColours.lightGreen,
     minHeight: "100%",
+    width: "90%",
+    alignSelf: "center",
+    borderRadius: 16,
   },
   header: {
     width: "90%",
