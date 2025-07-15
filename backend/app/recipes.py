@@ -97,8 +97,8 @@ def get_recipe(recipe_id):
         print(recipe_id)
         cur.execute('''
             SELECT recipe_id, cuisine, difficulty, cookware_count, estimated_time, ingredients, instructions, description, image_url
-            FROM recipe_analysis WHERE recipe_id = ?
-        ''', (recipe_id,))
+            FROM recipe_analysis WHERE recipe_id LIKE ?
+        ''', (recipe_id.strip() + '%',))
         recipe = cur.fetchone()
 
         if not recipe:
