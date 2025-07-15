@@ -125,18 +125,15 @@ export default function RecipePage() {
 
       <Text style={styles.sectionHeader}>Ingredients</Text>
       <View>
-        <FlatList
-          data={recipe.ingredients}
-          keyExtractor={(item) => item.item_name}
-          renderItem={(item) => (
-            <View style={[styles.bulletRow, styles.contentTextContainer]}>
-              <View style={styles.bulletPoint} />
-              <Text style={styles.contentText}>
-                {item.item.item_name} x{item.item.quantity}
-              </Text>
-            </View>
-          )}
-        />
+        {recipe.ingredients.map((item) => (
+          <View
+            key={item}
+            style={[styles.bulletRow, styles.contentTextContainer]}
+          >
+            <View style={styles.bulletPoint} />
+            <Text style={styles.contentText}>{item}</Text>
+          </View>
+        ))}
       </View>
 
       <Text style={styles.sectionHeader}>Directions</Text>
