@@ -162,6 +162,9 @@ const styles = StyleSheet.create({
     flex: 1,
     padding: 15,
     backgroundColor: GlobalColours.lightGreen,
+    width: "90%",
+    alignSelf: "center",
+    borderRadius: 16,
   },
   notActive: {
     backgroundColor: GlobalColours.white,
@@ -192,7 +195,9 @@ const styles = StyleSheet.create({
     borderRadius: 8,
   },
   addPhoto: {
-    backgroundColor: "#ddd",
+    backgroundColor: GlobalColours.white,
+    borderColor: GlobalColours.beige,
+    borderWidth: 3,
     justifyContent: "center",
     alignItems: "center",
   },

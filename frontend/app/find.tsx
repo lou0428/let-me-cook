@@ -153,7 +153,7 @@ export default function Find() {
       (recipe.calories === "N/A" ||
         (recipe.calories >= minCalories && recipe.calories <= maxCalories)) &&
       (recipe.time === "N/A" ||
-        (recipe.time >= minTime && recipe.time <= maxTime)),
+        (recipe.time >= minTime && recipe.time <= maxTime))
   );
 
   return (
@@ -287,6 +287,9 @@ const styles = StyleSheet.create({
     flex: 1,
     padding: 15,
     backgroundColor: GlobalColours.lightGreen,
+    width: "90%",
+    alignSelf: "center",
+    borderRadius: 16,
   },
   header: {
     width: "90%",
