@@ -1,7 +1,7 @@
 import { useLocalSearchParams, useRouter } from "expo-router";
 import React, { useState } from "react";
 import {
-  ScrollView,
+  FlatList,
   Image,
   StyleSheet,
   Text,
@@ -56,7 +56,6 @@ export default function RecipePage() {
     loading,
     error,
   } = useGet<RecipeFull>(`/recipes/${id}`, null!);
-  console.log(recipe);
   const cooked = useApi(`/recipes/${id}/cooked`, "POST");
   // TODO: use actual data. Don't currently since don't have ids that work yet
   const router = useRouter();
@@ -83,7 +82,7 @@ export default function RecipePage() {
   }
 
   return (
-    <ScrollView style={styles.container}>
+    <View style={styles.container}>
       <TouchableOpacity onPress={() => navigation.goBack()}>
         <MaterialIcons
           name="arrow-back-ios-new"
@@ -94,7 +93,7 @@ export default function RecipePage() {
       </TouchableOpacity>
 
       <View style={styles.header}>
-        <Text style={styles.headingText}>{recipe.id}</Text>
+        <Text style={styles.headingText}>{recipe.name}</Text>
       </View>
 
       <Image source={{ uri: recipe.image_url }} style={styles.recipeImage} />
@@ -115,7 +114,7 @@ export default function RecipePage() {
 
         <View style={styles.recipeInfo}>
           <Text style={styles.infoText}>Calories: {recipe.calories}</Text>
-          <Text style={styles.infoText}>Cookware: {recipe.cookware_count}</Text>
+          <Text style={styles.infoText}>Cookware: {recipe.cookware}</Text>
         </View>
       </View>
 
@@ -126,12 +125,18 @@ export default function RecipePage() {
 
       <Text style={styles.sectionHeader}>Ingredients</Text>
       <View>
-        {recipe.ingredients.map((item) => (
-          <View style={[styles.bulletRow, styles.contentTextContainer]}>
-            <View style={styles.bulletPoint} />
-            <Text style={styles.contentText}>{item}</Text>
-          </View>
-        ))}
+        <FlatList
+          data={recipe.ingredients}
+          keyExtractor={(item) => item.item_name}
+          renderItem={(item) => (
+            <View style={[styles.bulletRow, styles.contentTextContainer]}>
+              <View style={styles.bulletPoint} />
+              <Text style={styles.contentText}>
+                {item.item.item_name} x{item.item.quantity}
+              </Text>
+            </View>
+          )}
+        />
       </View>
 
       <Text style={styles.sectionHeader}>Directions</Text>
@@ -171,7 +176,7 @@ export default function RecipePage() {
           </View>
         </View>
       </PopupModal>
-    </ScrollView>
+    </View>
   );
 }
 
