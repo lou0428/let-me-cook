@@ -26,16 +26,33 @@ export default function ScanResult() {
   const { image } = useContext(GlobalContext);
   const [uri, setUri] = useState<string>("");
   const [boxes, setBoxes] = useState<ScanReponse["boxes"]>([]);
-  const [classifications, setClassifications] = useState<string[]>([]);
+  const [classifications, setClassifications] = useState<
+    Record<number, ClassifyResponse>
+  >({});
+  const [done, setDone] = useState(false);
 
   useEffect(() => {
     async function inner() {
       const scannedResult = await scanItems({ image: image!.base64! });
-      console.log(scannedResult);
       setUri(image!.uri);
       setBoxes(scannedResult.boxes);
+      console.log(scannedResult.boxes.length);
 
-      for (const box of scannedResult.boxes) {
+      for (let i = 0; i < scannedResult.boxes.length; i++) {
+        const box = scannedResult.boxes[i];
+        const cropped = await ImageManipulator.manipulate(image!.uri)
+          .crop({
+            originX: box.x1,
+            originY: box.y1,
+            width: box.x2 - box.x1,
+            height: box.y2 - box.y1,
+          })
+          .renderAsync();
+        const saved = await cropped.saveAsync({ base64: true });
+        classifyItem({ image: saved.base64! }).then((res) => {
+          console.log("finished classifying", i, res);
+          setClassifications((prev) => ({ ...prev, [i]: res }));
+        });
       }
     }
     inner();
@@ -57,7 +74,7 @@ export default function ScanResult() {
       </View>
 
       <View style={styles.imageContainer}>
-        <Image source={{ uri }} style={styles.image} />
+        {uri && <Image source={{ uri }} style={styles.image} />}
         {boxes.map((box, index) => (
           <View
             key={index}
@@ -73,6 +90,12 @@ export default function ScanResult() {
           />
         ))}
       </View>
+
+      {Object.entries(classifications).map(([index, ingredient]) => (
+        <Text key={index}>
+          {ingredient.ingredient} confidence {ingredient.confidence}
+        </Text>
+      ))}
 
       <View style={styles.buttonContainer}>
         <TouchableOpacity style={styles.optionButton}>

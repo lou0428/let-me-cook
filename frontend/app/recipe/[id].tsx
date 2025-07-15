@@ -127,7 +127,10 @@ export default function RecipePage() {
       <Text style={styles.sectionHeader}>Ingredients</Text>
       <View>
         {recipe.ingredients.map((item) => (
-          <View style={[styles.bulletRow, styles.contentTextContainer]}>
+          <View
+            key={item}
+            style={[styles.bulletRow, styles.contentTextContainer]}
+          >
             <View style={styles.bulletPoint} />
             <Text style={styles.contentText}>{item}</Text>
           </View>
