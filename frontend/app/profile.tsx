@@ -153,7 +153,7 @@ export default function UserProfile() {
       </View>
 
       {/* Cooking Time */}
-      <View style={styles.slider}>
+      <View style={styles.sliderView}>
         <ButtonModal
           title={`Cooking Time: ${cookTimeLow}-${cookTimeHigh} minutes`}
         >
