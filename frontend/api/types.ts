@@ -26,13 +26,20 @@ export interface Recipe {
   cuisine: string;
   calories: number | "N/A";
   difficulty: string;
-  cookware: number;
+  cookware_count: number;
   time: number | "N/A";
   image_url: string;
 }
 
-export interface RecipeFull extends Recipe {
-  ingredients: Ingredient[];
+export interface RecipeFull {
+  id: string;
+  cuisine: string;
+  calories: number | "N/A";
+  difficulty: string;
+  cookware_count: number;
+  time: number | "N/A";
+  image_url: string;
+  ingredients: string[];
   description: string;
   instructions: string[];
 }
