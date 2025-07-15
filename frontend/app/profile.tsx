@@ -10,14 +10,24 @@ import {
 import ButtonModal from "@/components/ButtonModal";
 import MultiSelectComponent from "@/components/MultiDropdown";
 import Slider from "@/components/Slider";
-import { Button } from "react-native";
-import { useApi } from "@/hooks/useApi";
-import { setItemAsync } from "expo-secure-store";
 import { GlobalContext } from "@/context/global";
-import { useRouter } from "expo-router";
+import { useApi } from "@/hooks/useApi";
 import GlobalColours from "@/styles/colours";
-import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
-import { useNavigation } from '@react-navigation/native';
+import { useNavigation } from "@react-navigation/native";
+import { useRouter } from "expo-router";
+import { setItemAsync } from "expo-secure-store";
+import MaterialIcons from "react-native-vector-icons/MaterialIcons";
+
+const Thumb = (type: "high" | "low") => (
+  <View
+    style={[
+      styles.thumb,
+      { backgroundColor: type === "high" ? "pink" : GlobalColours.lightGreen },
+    ]}
+  />
+);
+const Rail = () => <View style={styles.rail} />;
+const RailSelected = () => <View style={styles.railSelected} />;
 
 export default function UserProfile() {
   const router = useRouter();
@@ -63,7 +73,12 @@ export default function UserProfile() {
   return (
     <ScrollView contentContainerStyle={styles.container}>
       <TouchableOpacity onPress={() => navigation.goBack()}>
-        <MaterialIcons name="arrow-back-ios-new" size={30} color={GlobalColours.darkGreen} style={styles.backButton} />
+        <MaterialIcons
+          name="arrow-back-ios-new"
+          size={30}
+          color={GlobalColours.darkGreen}
+          style={styles.backButton}
+        />
       </TouchableOpacity>
 
       <View style={styles.header}>
@@ -72,13 +87,18 @@ export default function UserProfile() {
 
       <TouchableOpacity style={styles.profileSection}>
         <View style={styles.profileSection}>
-          <MaterialIcons name="account-circle" size={58} color={GlobalColours.darkGreen} style={styles.accountIcon} />
+          <MaterialIcons
+            name="account-circle"
+            size={58}
+            color={GlobalColours.darkGreen}
+            style={styles.accountIcon}
+          />
           <Text style={styles.usernameText}>Klaus</Text>
         </View>
       </TouchableOpacity>
 
       {/*Calorie Button */}
-      <View style={styles.slider}>
+      <View style={styles.sliderView}>
         <ButtonModal title={`Calorie Range: ${calLow}-${calHigh} kcal`}>
           <Slider
             low={calLow}
@@ -88,6 +108,16 @@ export default function UserProfile() {
             min={1000}
             max={4000}
             step={200}
+            renderLowValue={(value) => (
+              <Text style={styles.sliderText}>{value}</Text>
+            )}
+            renderHighValue={(value) => (
+              <Text style={styles.sliderText}>{value}</Text>
+            )}
+            style={styles.slider}
+            renderThumb={Thumb}
+            renderRail={Rail}
+            renderRailSelected={RailSelected}
           />
         </ButtonModal>
       </View>
@@ -135,6 +165,16 @@ export default function UserProfile() {
             min={10}
             max={180}
             step={5}
+            renderLowValue={(value) => (
+              <Text style={styles.sliderText}>{value}</Text>
+            )}
+            renderHighValue={(value) => (
+              <Text style={styles.sliderText}>{value}</Text>
+            )}
+            style={styles.slider}
+            renderThumb={Thumb}
+            renderRail={Rail}
+            renderRailSelected={RailSelected}
           />
         </ButtonModal>
       </View>
@@ -150,45 +190,47 @@ export default function UserProfile() {
   );
 }
 
+const THUMB_RADIUS = 10;
+
 const styles = StyleSheet.create({
   container: {
     backgroundColor: GlobalColours.lightGreen,
     padding: 16,
     borderRadius: 16,
-    width: '90%',
-    alignSelf: 'center',
+    width: "90%",
+    alignSelf: "center",
   },
   header: {
-    width: '90%',
-    alignSelf: 'center',
-    flexDirection: 'row',
-    alignItems: 'center',
+    width: "90%",
+    alignSelf: "center",
+    flexDirection: "row",
+    alignItems: "center",
     marginTop: 0,
     marginBottom: 10,
-    justifyContent: 'center',
+    justifyContent: "center",
   },
   headingText: {
-    textAlign: 'center',
+    textAlign: "center",
     fontSize: 28,
     color: GlobalColours.darkGreen,
-    fontWeight: 'bold',
+    fontWeight: "bold",
   },
   backButton: {
-    position: 'absolute',
+    position: "absolute",
     top: 5,
   },
   profileSection: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     marginTop: 10,
   },
   accountIcon: {
     marginRight: 10,
   },
   usernameText: {
-    fontWeight: 'bold',
+    fontWeight: "bold",
     fontSize: 24,
-    textAlign: 'center',
+    textAlign: "center",
   },
   heading: {
     fontSize: 20,
@@ -200,9 +242,35 @@ const styles = StyleSheet.create({
     borderRadius: 16,
     backgroundColor: GlobalColours.beige,
   },
-  slider: {
+  sliderView: {
     marginTop: 20,
     marginBottom: 10,
+  },
+  slider: {
+    margin: 20,
+    paddingTop: 10,
+  },
+  sliderText: {
+    textAlign: "left",
+    color: "black",
+    width: 80,
+  },
+  thumb: {
+    width: THUMB_RADIUS * 2,
+    height: THUMB_RADIUS * 2,
+    borderRadius: THUMB_RADIUS,
+    borderWidth: 3,
+    borderColor: "black",
+  },
+  rail: {
+    flex: 1,
+    height: 3,
+    borderRadius: 3,
+    backgroundColor: GlobalColours.lightGreen,
+  },
+  railSelected: {
+    height: 3,
+    backgroundColor: GlobalColours.darkGreen,
   },
   logoutSection: {
     marginTop: 20,
@@ -210,15 +278,15 @@ const styles = StyleSheet.create({
   logoutButton: {
     backgroundColor: GlobalColours.darkGreen,
     borderRadius: 16,
-    alignItems: 'center',
-    textAlign: 'center',
-    width: '100%',
+    alignItems: "center",
+    textAlign: "center",
+    width: "100%",
     paddingTop: 10,
     paddingBottom: 10,
   },
   logoutText: {
     color: GlobalColours.beige,
-    fontWeight: 'bold',
+    fontWeight: "bold",
     fontSize: 18,
   },
 });

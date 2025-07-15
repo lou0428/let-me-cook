@@ -3,20 +3,20 @@ import ButtonModal from "@/components/ButtonModal";
 import MultiDropdown from "@/components/MultiDropdown";
 import RecipeCard from "@/components/RecipeCard";
 import Slider from "@/components/Slider";
+import { useGet } from "@/hooks/useApi";
 import Ionicons from "@expo/vector-icons/Ionicons";
+import { useNavigation } from "@react-navigation/native";
 import { useState } from "react";
 import {
   FlatList,
   ScrollView,
   StyleSheet,
   Text,
-  View,
   TouchableOpacity,
+  View,
 } from "react-native";
-import GlobalColours from "../styles/colours";
 import MaterialIcons from "react-native-vector-icons/MaterialIcons";
-import { useNavigation } from "@react-navigation/native";
-import { useGet } from "@/hooks/useApi";
+import GlobalColours from "../styles/colours";
 
 const CUISINES = [
   "Italian",
@@ -153,7 +153,7 @@ export default function Find() {
       (recipe.calories === "N/A" ||
         (recipe.calories >= minCalories && recipe.calories <= maxCalories)) &&
       (recipe.time === "N/A" ||
-        (recipe.time >= minTime && recipe.time <= maxTime)),
+        (recipe.time >= minTime && recipe.time <= maxTime))
   );
 
   return (

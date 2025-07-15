@@ -1,6 +1,4 @@
-import { Link, useRouter } from "expo-router";
-import { Text, View, StyleSheet } from "react-native";
-import { Formik } from "formik";
+import { LoginResponse, User, UserFull } from "@/api/types";
 import {
   EmailInput,
   FormInput,
@@ -8,11 +6,13 @@ import {
   PasswordInput,
   Submit,
 } from "@/components/FormInput";
-import { LoginResponse, User, UserFull } from "@/api/types";
-import { useApi } from "@/hooks/useApi";
 import { GlobalContext } from "@/context/global";
-import { useContext } from "react";
+import { useApi } from "@/hooks/useApi";
+import { Link, useRouter } from "expo-router";
 import { setItemAsync } from "expo-secure-store";
+import { Formik } from "formik";
+import { useContext } from "react";
+import { StyleSheet, Text, View } from "react-native";
 import GlobalColours from "../styles/colours";
 
 export default function Register() {
@@ -61,10 +61,10 @@ export default function Register() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    padding: 15, 
+    padding: 15,
     backgroundColor: GlobalColours.lightGreen,
-    width: '95%',
-    alignSelf: 'center',
+    width: "95%",
+    alignSelf: "center",
     borderRadius: 18,
   },
   header: {
@@ -77,14 +77,14 @@ const styles = StyleSheet.create({
   },
   subtext: {
     marginTop: 20,
-    textAlign: 'center',
+    textAlign: "center",
     fontSize: 16,
   },
   loginLink: {
     color: GlobalColours.green,
-    textAlign: 'center',
+    textAlign: "center",
     marginTop: 3,
-    fontWeight: 'bold',
+    fontWeight: "bold",
     fontSize: 16,
   },
-})
+});
