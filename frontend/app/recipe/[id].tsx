@@ -1,7 +1,7 @@
 import { useLocalSearchParams, useRouter } from "expo-router";
 import React, { useState } from "react";
 import {
-  FlatList,
+  ScrollView,
   Image,
   StyleSheet,
   Text,
@@ -56,6 +56,7 @@ export default function RecipePage() {
     loading,
     error,
   } = useGet<RecipeFull>(`/recipes/${id}`, null!);
+  console.log(recipe);
   const cooked = useApi(`/recipes/${id}/cooked`, "POST");
   const router = useRouter();
 
@@ -83,7 +84,7 @@ export default function RecipePage() {
   }
 
   return (
-    <View style={styles.container}>
+    <ScrollView style={styles.container}>
       <TouchableOpacity onPress={() => navigation.goBack()}>
         <MaterialIcons
           name="arrow-back-ios-new"
@@ -94,7 +95,7 @@ export default function RecipePage() {
       </TouchableOpacity>
 
       <View style={styles.header}>
-        <Text style={styles.headingText}>{recipe.name}</Text>
+        <Text style={styles.headingText}>{recipe.id}</Text>
       </View>
 
       <Image source={{ uri: recipe.image_url }} style={styles.recipeImage} />
@@ -115,7 +116,7 @@ export default function RecipePage() {
 
         <View style={styles.recipeInfo}>
           <Text style={styles.infoText}>Calories: {recipe.calories}</Text>
-          <Text style={styles.infoText}>Cookware: {recipe.cookware}</Text>
+          <Text style={styles.infoText}>Cookware: {recipe.cookware_count}</Text>
         </View>
       </View>
 
@@ -174,7 +175,7 @@ export default function RecipePage() {
           </View>
         </View>
       </PopupModal>
-    </View>
+    </ScrollView>
   );
 }
 

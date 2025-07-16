@@ -19,7 +19,7 @@ export async function apiRequest<T>(
   endpoint: string,
   method: Method,
   uuid?: string,
-  body?: object
+  body?: object,
 ): Promise<T> {
   const options = {
     method,
