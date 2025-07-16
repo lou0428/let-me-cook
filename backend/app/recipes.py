@@ -92,7 +92,9 @@ def search_recipes():
 def get_recipe(recipe_id):
     """Get a recipe by its ID."""
     conn, cur = db_util.request_curcon()
+
     try:
+        print(recipe_id)
         cur.execute('''
             SELECT recipe_id, cuisine, difficulty, cookware_count, estimated_time, ingredients, instructions, description, image_url
             FROM recipe_analysis WHERE recipe_id LIKE ?
