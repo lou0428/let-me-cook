@@ -12,6 +12,8 @@ Software architecture description
 
 #### Frontend
 
+1. `npm install`
+
 #### Backend
 
 #### CV Backend
