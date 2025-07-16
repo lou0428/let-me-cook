@@ -28,6 +28,4 @@ You probably want to check this Jordan
 
 ### Instructions
 
-1.  xxxx
-2.  xxxx
-3.  xxxx
+1.  `npm start`
