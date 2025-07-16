@@ -11,7 +11,8 @@ import ButtonModal from "@/components/ButtonModal";
 import MultiSelectComponent from "@/components/MultiDropdown";
 import Slider from "@/components/Slider";
 import { GlobalContext } from "@/context/global";
-import { useApi } from "@/hooks/useApi";
+import { useApi, useGet } from "@/hooks/useApi";
+import { UserFull } from "@/api/types";
 import GlobalColours from "@/styles/colours";
 import { useNavigation } from "@react-navigation/native";
 import { useRouter } from "expo-router";
@@ -33,7 +34,9 @@ export default function UserProfile() {
   const router = useRouter();
   const { setUuid } = useContext(GlobalContext);
   const logout = useApi<undefined, void>("/user/logout", "POST");
+  const { data, error } = useGet<UserFull | null>("/user", null);
 
+  console.warn(error);
   const navigation = useNavigation();
 
   // Calorie Range
@@ -93,7 +96,7 @@ export default function UserProfile() {
             color={GlobalColours.darkGreen}
             style={styles.accountIcon}
           />
-          <Text style={styles.usernameText}>Klaus</Text>
+          <Text style={styles.usernameText}>{data?.name}</Text>
         </View>
       </TouchableOpacity>
 
