@@ -1,12 +1,25 @@
 import { GlobalContext } from "@/context/global";
 import { useContext, useEffect, useState } from "react";
-import { Text, View, TouchableOpacity, StyleSheet, Image } from "react-native";
+import {
+  Text,
+  View,
+  TouchableOpacity,
+  StyleSheet,
+  Image,
+  ScrollView,
+} from "react-native";
 import GlobalColours from "../styles/colours";
 import MaterialIcons from "react-native-vector-icons/MaterialIcons";
 import { useNavigation } from "@react-navigation/native";
-import { useCvApi } from "@/hooks/useApi";
-import { ClassifyResponse, ImageReq, ScanReponse } from "@/api/types";
+import { useApi, useCvApi } from "@/hooks/useApi";
+import {
+  ClassifyResponse,
+  ImageReq,
+  IngredientAddReq,
+  ScanReponse,
+} from "@/api/types";
 import { ImageManipulator } from "expo-image-manipulator";
+import { useRouter } from "expo-router";
 
 function clamp(n: number) {
   return Math.min(Math.max(n, 0), 640);
@@ -31,6 +44,36 @@ function renderedRect(box: ScanReponse["boxes"][number]) {
   };
 }
 
+interface EditResultProps {
+  inits: [string, number][];
+}
+
+function EditResult({ inits }: EditResultProps) {
+  const add = useApi<IngredientAddReq, undefined>("/pantry/items", "POST");
+  const router = useRouter();
+
+  async function submit() {
+    const items = inits.map(([ingredient, quantity]) => ({
+      item_id: ingredient,
+      quantity,
+    }));
+    await add({ items });
+    router.push("/pantry");
+  }
+
+  return (
+    <View style={styles.buttonContainer}>
+      <TouchableOpacity style={styles.optionButton}>
+        <Text style={styles.optionText}>Replace</Text>
+      </TouchableOpacity>
+
+      <TouchableOpacity style={styles.optionButton} onPress={submit}>
+        <Text style={styles.optionText}>Update</Text>
+      </TouchableOpacity>
+    </View>
+  );
+}
+
 /**
  * Page the user is directed to when they finish scanning so they can manually adjust the
  * ingredients and choose whether to update or replace.
@@ -48,7 +91,10 @@ export default function ScanResult() {
   const [classifications, setClassifications] = useState<
     Record<number, ClassifyResponse>
   >({});
-  const [done, setDone] = useState(false);
+  const [classified, setClassified] = useState(0);
+  // const [done, setDone] = useState(false);
+
+  const [theInitThings, setTheInitThings] = useState<[string, number][]>([]);
 
   useEffect(() => {
     async function inner() {
@@ -65,6 +111,7 @@ export default function ScanResult() {
           const saved = await cropped.saveAsync({ base64: true });
           classifyItem({ image: saved.base64! }).then((res) => {
             setClassifications((prev) => ({ ...prev, [i]: res }));
+            setClassified((x) => x + 1);
           });
         } catch (err) {
           console.warn(i, err);
@@ -73,6 +120,18 @@ export default function ScanResult() {
     }
     inner();
   }, []);
+
+  useEffect(() => {
+    if (classified === boxes.length && theInitThings.length === 0) {
+      // setDone(true);
+      let fuck = new Map<string, number>();
+      for (const c of Object.values(classifications)) {
+        const old = fuck.has(c.ingredient) ? fuck.get(c.ingredient)! : 0;
+        fuck.set(c.ingredient, old + 1);
+      }
+      setTheInitThings([...fuck.entries()]);
+    }
+  }, [classified]);
 
   return (
     <View style={styles.container}>
@@ -89,28 +148,24 @@ export default function ScanResult() {
         <Text style={styles.headingText}>Adjust Scan Results</Text>
       </View>
 
-      <View style={styles.imageContainer}>
-        {uri && <Image source={{ uri }} style={styles.image} />}
-        {boxes.map((box, index) => (
-          <View key={index} style={[styles.box, renderedRect(box)]} />
-        ))}
-      </View>
+      <ScrollView>
+        <View style={styles.imageContainer}>
+          {uri && <Image source={{ uri }} style={styles.image} />}
+          {boxes.map((box, index) => (
+            <View key={index} style={[styles.box, renderedRect(box)]} />
+          ))}
+        </View>
 
-      {Object.entries(classifications).map(([index, ingredient]) => (
-        <Text key={index}>
-          {ingredient.ingredient} confidence {ingredient.confidence}
-        </Text>
-      ))}
+        <View>
+          {Object.entries(classifications).map(([index, ingredient]) => (
+            <Text key={index}>
+              {ingredient.ingredient} confidence {ingredient.confidence}
+            </Text>
+          ))}
+        </View>
 
-      <View style={styles.buttonContainer}>
-        <TouchableOpacity style={styles.optionButton}>
-          <Text style={styles.optionText}>Replace</Text>
-        </TouchableOpacity>
-
-        <TouchableOpacity style={styles.optionButton}>
-          <Text style={styles.optionText}>Update</Text>
-        </TouchableOpacity>
-      </View>
+        {theInitThings.length > 0 && <EditResult inits={theInitThings} />}
+      </ScrollView>
     </View>
   );
 }
