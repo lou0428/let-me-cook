@@ -30,7 +30,8 @@ function HorizontalScrollRecipes({
   }
 
   if (error) {
-    return <Text>Error: {error}</Text>;
+    return null;
+    // return <Text>Error: {error}</Text>;
   }
 
   return (
