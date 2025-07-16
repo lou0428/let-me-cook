@@ -61,7 +61,7 @@ function AddIngredient({ refresh }: { refresh: () => void }) {
                 form={form}
                 options={data.map((item) => item.name)}
                 name="ingredient"
-                label="Ingredient"
+                label="Select Ingredient"
               />
               <FormInput
                 name="amount"
