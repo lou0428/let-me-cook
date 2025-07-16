@@ -57,14 +57,15 @@ export default function RecipePage() {
     error,
   } = useGet<RecipeFull>(`/recipes/${id}`, null!);
   const cooked = useApi(`/recipes/${id}/cooked`, "POST");
-  // TODO: use actual data. Don't currently since don't have ids that work yet
   const router = useRouter();
 
   const [isModalVisible, setIsModalVisible] = useState(false);
 
   function handleFinished() {
     setIsModalVisible(true);
-    // cooked(undefined);
+    cooked(undefined)
+      .then((res) => console.log(id, res))
+      .catch(console.warn);
     // TODO: show a loading indicator before the ratings appear in the modal (but loading thing is in modal) until this returns
   }
 
