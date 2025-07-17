@@ -26,7 +26,7 @@ export default function Register() {
     const { session_token } = await apiLogin(values);
     setUuid(session_token);
     setItemAsync("session_token", session_token);
-    router.push("/home");
+    router.push("/profile");
   }
 
   return (

@@ -7,15 +7,16 @@ interface Props {
 }
 
 export default function RecipeCard({ recipe }: Props) {
+  console.log(Object.keys(recipe));
   return (
     <LinkView href={`/recipe/${recipe.id}`} style={styles.card}>
-      <Image style={styles.image} src={recipe.image} />
+      <Image style={styles.image} src={recipe.image_url} />
       <View>
         <Text style={styles.title}>{recipe.name}</Text>
         <Text>
           {recipe.cuisine} | {recipe.calories} Calories
         </Text>
-        <Text>{recipe.cooking_time} minutes</Text>
+        <Text>{recipe.time} minutes</Text>
         <Text>{recipe.difficulty}</Text>
       </View>
     </LinkView>
