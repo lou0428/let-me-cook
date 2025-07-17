@@ -34,9 +34,8 @@ export default function UserProfile() {
   const router = useRouter();
   const { setUuid } = useContext(GlobalContext);
   const logout = useApi<undefined, void>("/user/logout", "POST");
-  const { data, error } = useGet<UserFull | null>("/user", null);
+  const { data, error } = useGet<UserFull | null>("/user/user", null);
 
-  console.warn(error);
   const navigation = useNavigation();
 
   // Calorie Range
