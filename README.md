@@ -1,37 +1,64 @@
+
+
 # LetMeCookAI
 
-#### 介绍
-Cooking App for people who don't know what to cook from the ingredients in their fridge.
+## 介绍
+LetMeCookAI 是一个帮助用户根据现有食材和厨具推荐菜谱的应用程序。它结合了前端用户界面、后端逻辑处理以及计算机视觉技术，以提供全面的烹饪辅助体验。
 
-#### 软件架构
-软件架构说明
+## 软件架构
+本项目由三个主要部分组成：
+- **前端**: 使用 React Native 构建的移动端界面。
+- **后端**: 基于 Python 提供 API 接口。
+- **CV 后端**: 利用图像识别技术扫描冰箱内容和收据。
 
+## 安装教程
+### 后端
+1. 安装 Python 3.11。
+2. 安装依赖：`pip install -r requirements.txt`。
+3. 配置数据库：`config.ini` 中设置数据库参数。
+4. 运行服务器：`python run.py`。
 
-#### 安装教程
+### CV 后端
+1. 安装 Python 3.11。
+2. 安装依赖：`pip install -r requirements.txt`。
+3. 启动服务：`python run.py`。
 
-1.  xxxx
-2.  xxxx
-3.  xxxx
+### 客户端
+1. 确保已安装 Node.js 和 Expo CLI。
+2. 安装依赖：`npm install`。
+3. 启动应用：`npm start`。
 
-#### 使用说明
+## 使用说明
+### 用户功能
+- **注册和登录**: 创建账户或登录现有账户。
+- **更新用户信息**: 修改个人资料。
+- **获取厨具**: 查看当前用户拥有的厨具。
+- **添加或移除厨具**: 管理厨房设备。
 
-1.  xxxx
-2.  xxxx
-3.  xxxx
+### 食材管理
+- **获取食材**: 查看已有食材。
+- **添加食材**: 添加新食材到食材列表。
+- **修改或删除食材**: 编辑或删除食材。
 
-#### 参与贡献
+### 食谱功能
+- **搜索食谱**: 根据食材搜索可用食谱。
+- **查看食谱详情**: 获取特定食谱的详细信息。
+- **标记已烹饪**: 记录已经烹饪过的食谱。
+- **获取最近烹饪的食谱**: 查看最近烹饪的历史。
 
-1.  Fork 本仓库
-2.  新建 Feat_xxx 分支
-3.  提交代码
-4.  新建 Pull Request
+### 超市功能
+- **获取商品**: 获取超市所有商品的列表。
 
+### 计算机视觉功能
+- **扫描食材**: 上传冰箱照片以识别食材。
+- **识别食材**: 使用图像识别技术分类食材。
+- **扫描收据**: 上传收据照片以识别食材购买信息。
 
-#### 特技
+## 参与贡献
+- 提交 Issue 或 Pull Request。
+- 请遵循项目贡献指南。
 
-1.  使用 Readme\_XXX.md 来支持不同的语言，例如 Readme\_en.md, Readme\_zh.md
-2.  Gitee 官方博客 [blog.gitee.com](https://blog.gitee.com)
-3.  你可以 [https://gitee.com/explore](https://gitee.com/explore) 这个地址来了解 Gitee 上的优秀开源项目
-4.  [GVP](https://gitee.com/gvp) 全称是 Gitee 最有价值开源项目，是综合评定出的优秀开源项目
-5.  Gitee 官方提供的使用手册 [https://gitee.com/help](https://gitee.com/help)
-6.  Gitee 封面人物是一档用来展示 Gitee 会员风采的栏目 [https://gitee.com/gitee-stars/](https://gitee.com/gitee-stars/)
+## 特技
+- 利用图像识别技术自动识别食材。
+- 根据用户拥有的食材和厨具推荐个性化食谱。
+- 跟踪用户烹饪历史并推荐新食谱。
