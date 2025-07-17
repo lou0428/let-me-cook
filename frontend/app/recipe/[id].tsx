@@ -57,7 +57,7 @@ export default function RecipePage() {
     error,
   } = useGet<RecipeFull>(`/recipes/${id}`, null!);
   console.log(recipe);
-  const cooked = useApi(`/recipes/${id}/cooked`, "POST");
+  const cooked = useApi(`/recipes/${id} /cooked`, "POST");
   const router = useRouter();
 
   const [isModalVisible, setIsModalVisible] = useState(false);

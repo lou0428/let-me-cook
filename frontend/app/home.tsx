@@ -9,7 +9,7 @@ function RecipePreview({ recipe }: { recipe: Recipe }) {
   return (
     <LinkView style={styles.card} href={`/recipe/${recipe.id}`}>
       <Image src={recipe.image_url} style={styles.previewImage} />
-      <Text style={styles.previewText}>{recipe.name}</Text>
+      <Text style={styles.previewText}>{recipe.id}</Text>
     </LinkView>
   );
 }
