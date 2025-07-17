@@ -1,7 +1,7 @@
 // Base URL for the main (not CV) backend
 export const BACKEND_URL = "http://let-me-cook.trussable.xyz:5151/v1";
 // Base URL for the CV backend (have to change url every time)
-export const CV_BACKEND_URL = "http://192.168.238.1:5555/v1";
+export const CV_BACKEND_URL = "http://192.168.238.145:5555/v1";
 
 export type Method = "GET" | "POST" | "PATCH" | "DELETE";
 

@@ -254,8 +254,8 @@ export default function ScanResult() {
                 styles.box,
                 renderedRect(box),
                 classifications[index] && {
-                  borderColor: "red",
-                  backgroundColor: "rgba(255, 0, 0, 0.1)",
+                  borderColor: "rgb(0, 255, 0)",
+                  backgroundColor: "rgba(0, 255, 0, 0.1)",
                 },
               ]}
             >
@@ -268,14 +268,16 @@ export default function ScanResult() {
           ))}
         </View>
 
-        <View>
-          {theInitThings.length == 0 &&
-            Object.entries(classifications).map(([index, ingredient]) => (
-              <Text key={index}>
-                {ingredient.ingredient} confidence {ingredient.confidence}
-              </Text>
-            ))}
-        </View>
+        {theInitThings.length === 0 && (
+          <View style={styles.outerBar}>
+            <View
+              style={[
+                styles.innerBar,
+                { width: `${Math.round((classified / boxes.length) * 100)}%` },
+              ]}
+            />
+          </View>
+        )}
 
         {theInitThings.length > 0 && <EditResult inits={theInitThings} />}
       </ScrollView>
@@ -339,15 +341,15 @@ const styles = StyleSheet.create({
   },
   box: {
     borderWidth: 2,
-    borderColor: "purple",
+    borderColor: "red",
     position: "absolute",
-    backgroundColor: "rgba(255, 0, 255, 0.2)",
+    backgroundColor: "rgba(255, 0, 0, 0.2)",
   },
   boxText: {
     position: "absolute",
     fontSize: 10,
     top: -17,
-    color: "red",
+    color: "rgb(0,255,0)",
     width: 200,
   },
   ingredientContents: {
@@ -400,5 +402,19 @@ const styles = StyleSheet.create({
   editButtonText: {
     fontWeight: "bold",
     fontSize: 16,
+  },
+  outerBar: {
+    marginTop: 10,
+    height: 20,
+    width: "100%",
+    backgroundColor: GlobalColours.white,
+  },
+  innerBar: {
+    position: "absolute",
+    backgroundColor: GlobalColours.green,
+    height: 20,
+    zIndex: 2,
+    left: 0,
+    top: 0,
   },
 });
